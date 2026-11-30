@@ -713,6 +713,7 @@ html.stage-on .mb .mb-arrive svg{width:calc(16 * var(--u));height:calc(16 * var(
 .end-info .ei-lead{margin:0;font:500 clamp(18px,1.5vw,22px)/1.1 var(--f-disp);letter-spacing:-.02em;color:var(--nt-ink)}
 .end-info .ei-list{display:flex;gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}
 .end-info .ei-item{display:grid;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:copy}
+.end-info a.ei-item{cursor:pointer;text-decoration:none}
 .end-info.on .ei-item{pointer-events:auto}   /* 반쯤 넘게 드러났을 때만 누를 수 있다(층은 늘 그려 둔다) */
 .end-info .ei-k{position:relative;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--nt-3)}
 .end-info .ei-ok{position:absolute;left:0;top:0;opacity:0;color:var(--soft);transition:opacity .2s}
@@ -3274,7 +3275,10 @@ window.ticker = (() => {
     // 아래 줄 두 층(10-29 대표님 「A 목적별 두 층」, 구현명세 5절): 위층은 연락하기, 얇은 선 아래층은 다시 보기(See again — Cards · MacBook, Back to start ↑)
     const up = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     endInfo.innerHTML = `<div class="ei-body"><div class="ei-up"><p class="ei-lead">Let's make something.</p><ul class="ei-list">` +
-      rows.map(([k, v, c]) => `<li><button type="button" class="ei-item" data-copy="${c}" aria-label="${k} ${v} 복사"><span class="ei-k"><span class="ei-kt">${k}</span><span class="ei-ok" aria-hidden="true">Copied</span></span><span class="ei-v">${v}</span></button></li>`).join('') +
+      rows.map(([k, v, c]) => c.startsWith('http')
+        // 11-30 대표님: 인스타·링크드인은 복사 말고 바로 열리게. 메일·전화만 누르면 복사
+        ? `<li><a class="ei-item ei-link" href="${c}" target="_blank" rel="noopener" aria-label="${k} 열기"><span class="ei-k"><span class="ei-kt">${k} ↗</span></span><span class="ei-v">${v}</span></a></li>`
+        : `<li><button type="button" class="ei-item" data-copy="${c}" aria-label="${k} ${v} 복사"><span class="ei-k"><span class="ei-kt">${k}</span><span class="ei-ok" aria-hidden="true">Copied</span></span><span class="ei-v">${v}</span></button></li>`).join('') +
       `</ul></div><div class="ei-dn"><p class="ei-see">See again <i aria-hidden="true">—</i> <a class="ei-a" href="#work" data-go="work">Cards</a> <i aria-hidden="true">·</i> <a class="ei-a" href="#web" data-go="web">MacBook</a></p>` +
       `<a class="ei-a ei-top" href="#" data-go="top">Back to start ${up}</a></div></div><p class="ei-mark" aria-label="Thanks for watching.">Thanks for watching.</p><span class="ei-live" role="status" aria-live="polite"></span>`;
     document.body.appendChild(endInfo);
@@ -3283,7 +3287,7 @@ window.ticker = (() => {
       // 다시 보기: 그 정거장으로(이동 시간·곡선은 Stage 기본값). Back to start는 맨 위로 단추(totop.js)와 같은 동작
       const g = e.target.closest('.ei-a');
       if (g) { e.preventDefault(); const to = g.dataset.go; if (to === 'top') Stage.go(0); else Stage.go(to); return; }
-      const b = e.target.closest('.ei-item'); if (!b) return;
+      const b = e.target.closest('.ei-item'); if (!b || b.classList.contains('ei-link')) return;
       const done = () => { b.classList.add('ok'); live.textContent = 'Copied'; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('ok'); live.textContent = ''; }, 1600); };
       const t = b.dataset.copy;
       const legacy = () => { const a = el('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) done(); } catch (_) {} a.remove(); };
