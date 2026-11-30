@@ -3370,7 +3370,9 @@ window.ticker = (() => {
     info.style.setProperty('--scr-l', (l ?? ((innerWidth - Stage.frameW()) / 2 + 0.385 * Stage.frameW())).toFixed(1) + 'px');   // 11-30: 위쪽 띠의 사실 정보를 맥북 화면 왼쪽 끝 선에 맞춘다
     fitPanel();   // 글자 크기(k)가 바뀌면 본문 높이도 다시 잰다
   };
-  const guessGlass = () => { const h = 0.3298 * Stage.frameW(); setGlass(0.3756 * innerHeight - h / 2, h); };
+  // 11-30 실측(1800×932, 1440×757 같은 값): 맥북을 줄이고 올린 뒤 유리 높이 = 프레임 폭 × 0.2283, 세로 가운데 = 화면 높이 × 0.3664, 폭 0.3654, 왼쪽 0.383.
+  // 옛 식(0.3298·0.3756)이 남아 있어 처음 다가오는 동안 글자가 45% 크게 보였다가 도착하며 줄었다(대표님 제보)
+  const guessGlass = () => { const f = Stage.frameW(), h = 0.2283 * f; setGlass(0.3664 * innerHeight - h / 2, h, (innerWidth - f) / 2 + 0.383 * f, 0.3654 * f); };
   guessGlass(); addEventListener('resize', () => { infoKey = ''; guessGlass(); });
   Stage.ticker.add(() => {
     const key = innerWidth + 'x' + innerHeight, s = Stage.state, WEB = Stage.config.stations.findIndex(x => x.name === 'web');
@@ -3580,7 +3582,15 @@ window.ticker = (() => {
     const p = Stage.state.p, on = live(p);
     // 층 줄이기(10-21 조율 배정): 띠의 9칸 중 고른 칸(바꾸는 동안에는 앞 칸까지)만 그린다. 나머지 칸은 화면 밖이거나 검은 틈이라, 내려놓아도 모습이 같다(.mb-screen 바탕도 검정)
     panes.forEach((x, i) => { const v = i === sel || (!!anim && i === prev); if (x._v !== v) { x._v = v; x.pane.style.visibility = v ? '' : 'hidden'; } });
-    if (!narrow()) { panes.forEach((x, i) => { if (on && (i === sel || (anim && i === prev))) mount(x); else unmount(x); }); return; }
+    // 데스크톱도 다가오는 동안에는 새로 붙이지 않는다(11-30 대표님 「전환이 매끄럽지 않다」): 같은 출처 서비스(카나 스토리 등)는 붙인 뒤 0.4초쯤 지나 자기 초기화(ScrollTrigger 강제 레이아웃 237ms)가
+    // 부모와 같은 스레드에서 돌아, 카메라가 맥북에 닿기 직전 화면이 멈췄다. 맥북 정거장에 멈춘 뒤 붙인다(그 전에는 꺼진 화면). 이미 붙어 있는 화면과 서비스 바꾸기는 그대로
+    if (!narrow()) {
+      const atWeb = Stage.state.settled && Math.abs(p - WEB) < 0.02;
+      panes.forEach((x, i) => { const want = on && (i === sel || (anim && i === prev)); if (!want) unmount(x); else if (x.frame || anim) mount(x); });
+      const x = panes[sel];
+      if (on && atWeb && !x.frame && !mountT) mountT = setTimeout(() => { mountT = 0; const p2 = Stage.state.p; if (live(p2) && panes[sel] === x && Stage.state.settled && Math.abs(p2 - WEB) < 0.02) mount(x); }, 60);
+      return;
+    }
     const ready = on && !anim && Stage.state.settled && Math.abs(p - WEB) < 0.02;
     panes.forEach((x, i) => { if (!(on && i === sel)) unmount(x); });
     const x = panes[sel];
@@ -3732,7 +3742,8 @@ window.ticker = (() => {
     note.style.transform = `translate3d(calc(${x.toFixed(1)}px - 50%),calc(${y.toFixed(1)}px - ${below ? 0 : 100}%),0)`; note.classList.add('on');
   }
   Stage.ticker.add(() => {
-    const p = Stage.state.p; if (p !== lp || anim) { lp = p; update(p); }
+    const p = Stage.state.p, wait = Stage.state.settled && Math.abs(p - WEB) < 0.02 && !panes[sel].frame && !mountT;   // 멈춘 뒤 붙일 화면이 남아 있으면 p가 그대로여도 한 번 더 맞춘다
+    if (p !== lp || anim || wait) { lp = p; update(p); }
     if (hit.hidden === usable(p)) hit.hidden = !usable(p);   // 범위 밖에서는 덮개를 치워 누름이 책상·명함으로 간다
     placeNote(p); placeDim();
   });
@@ -4289,8 +4300,9 @@ if (window.Stage && Stage.enabled && Stage.webGeo) {
     Stage.ticker.add(frame);
     const idle = window.requestIdleCallback || (f => setTimeout(f, 50));
     Stage.ticker.add(() => {
+      // 11-30: 셰이더와 함께 구운 방 텍스처도 GPU에 미리 올린다(처음 보이는 프레임이 75ms 걸렸다)
       if (pre !== 1 || !Stage.state.settled) return; pre = 2;
-      idle(() => { if (pre !== 2) return; if (!Stage.state.settled) { pre = 1; return; } try { place(); renderer.compile(scene, cam); } catch (e) {} pre = 0; }, { timeout: 3000 });
+      idle(() => { if (pre !== 2) return; if (!Stage.state.settled) { pre = 1; return; } try { place(); renderer.compile(scene, cam); const seen = new Set(); scene.traverse(o => [].concat(o.material || []).forEach(m => ['map', 'emissiveMap', 'alphaMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'].forEach(k => { const t = m[k]; if (t && !seen.has(t)) { seen.add(t); renderer.initTexture(t); } }))); } catch (e) {} pre = 0; }, { timeout: 3000 });
     });
     addEventListener('resize', () => { key = ''; });
     frame();
