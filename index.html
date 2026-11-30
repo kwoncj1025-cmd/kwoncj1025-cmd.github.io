@@ -3120,7 +3120,7 @@ window.ticker = (() => {
   const lampI = r => r >= 1 ? 0 : (1 + r * r / 2.56) ** -2 * (1 - sstep(0.3, 0.98, r));   // 가운데 r<0.3은 거의 흰 책상, 그 밖에서 분명하게 떨어진다
   lampEl.style.background = 'radial-gradient(closest-side,' + Array.from({ length: 17 }, (_, i) => `rgba(255,255,255,${lampI(i / 16).toFixed(3)}) ${(i / 16 * 100).toFixed(1)}%`).join() + ')';
   const T1 = 0.24;                                   // work 정거장의 방 밝기(dk): 흰 방에서 남보라 밤색 쪽으로 24%
-  const lampOn = p => p <= 1 ? ease((p - 0.18) / 0.52) : 1 - ease((p - 1.3) / 0.5);
+  const lampOn = p => p <= 1 ? ease((p - 0.18) / 0.52) : 1 - ease((p - 1.25) / 0.35);   // 11-30: 맥북으로 갈 때 불이 더 빨리 꺼진다(아래 toneOf와 같은 구간)
   const LP = { cx: 0, cz: 0, rx: 1, rz: 1 };
   let poolS = '';
   // 책상 좌표(x는 책상 왼쪽에서, z는 모서리에서 깊이)의 조명 세기 0~1(켜진 정도는 뺀 공간 분포). 카드(table.js)와 명함(hero.js)이 같은 조명을 쓴다
@@ -3178,7 +3178,7 @@ window.ticker = (() => {
   };
 
   // 카드 테이블은 불이 낮아지는 동안(맥북으로 가는 구간 0.3~0.75) 어둠에 잠긴다. 카드 면(.f)·글줄 같은 잎 요소의 투명도만 바꾼다(조상 opacity는 3D를 평면으로 만든다)
-  const sinkOf = p => p <= 1 ? 1 : 1 - ease((p - 1.3) / 0.45);
+  const sinkOf = p => p <= 1 ? 1 : 1 - ease((p - 1.28) / 0.34);
   // 버튼 줄·작은 글 줄은 카메라가 움직이기 전(모으기·숨 1.02~1.17)에 걷는다. 카메라가 기우는 동안 남아 있으면 GPU에서 버튼이 화면 아래까지 긴 띠로 늘어져 그려졌다(10-21 대표님 제보)
   // 숙이기 시작할 때(p 0.2~0.5) 화면 아래 끝에 책상 버튼 줄이 먼저 비쳤다(10-21 점검): 명함이 더미를 친 뒤(0.55~0.7)에 나타난다
   const uiOf = p => { const a = 1.02 + pan(), w = pan() ? 0.05 : 0.15; return p < 0.7 ? Math.max(0, Math.min(1, (p - 0.55) / 0.15)) : p <= a ? 1 : Math.max(0, 1 - (p - a) / w); };
@@ -3200,7 +3200,8 @@ window.ticker = (() => {
     return Stage.webPath ? Stage.webPath(p) : st.work();
   }
   // 방 밝기: 숙이는 동안 한 단계(T1) 어두워지고, 맥북으로 가며 불이 마저 낮아져 맺음까지 어두운 방
-  const toneOf = p => p <= 1 ? T1 * ease((p - 0.18) / 0.52) : p <= WEB() ? T1 + (1 - T1) * ease((p - 1.3) / 0.5) : 1;
+  // 11-30 대표님 「카드에서 맥북 전환이 어색하다」: 방이 밝은 채로 맥북 방이 드러나 회색 판이 떴다. 불은 1.25~1.6에 다 꺼지고, 맥북 방은 그 끝(dk 0.7~1)에 어둠 속에서 드러난다(macbook3d.js)
+  const toneOf = p => p <= 1 ? T1 * ease((p - 0.18) / 0.52) : p <= WEB() ? T1 + (1 - T1) * ease((p - 1.25) / 0.35) : 1;
   // 밤 빛웅덩이(.pool, 남색)는 work 단계 밝기 위로 더 어두워진 만큼만 보인다
   const nightOf = dk => Math.max(0, (dk - T1) / (1 - T1));
   // 밤 빛웅덩이의 세기. 0이면 그리지 않는다(층을 내려놓는다). scene-web도 이것으로 쓴다
@@ -3531,6 +3532,7 @@ window.ticker = (() => {
   const workOf = sv => PARENT[sv.id] || sv.id;
   const WEB = Stage.config.stations.findIndex(x => x.name === 'web'), END = Stage.config.stations.length - 1;
   const ALIAS = { cases: 'bewhysee' };             // 옛 해시
+  const POSTER = { kana: 'kana', 'kana-store': 'kana_store', ourz: 'ourz', bewhysee: 'bewhysee', picketing: 'picketing', bible: 'bible', chuck: 'chuck', 'chuck-case': 'chuck_case', monthlens: 'ml_chat', 'monthlens-dark': 'ml_dark' };   // 독 썸네일(macbook.js DOCK)과 같은 그림
   // 띠에 서비스 칸을 깐다
   const panes = services.map(sv => {
     const pane = document.createElement('div'); pane.className = 'mb-pane'; pane.dataset.id = sv.id; pane.inert = true;
@@ -3538,6 +3540,8 @@ window.ticker = (() => {
       pane.classList.add('is-link');
       pane.innerHTML = `<p class="mb-off-name">${sv.name}</p><a class="mb-off-go" href="${sv.url}" target="_blank" rel="noopener">사이트 열기 ↗</a>`;
     }
+    // 11-30: 실제 화면을 붙이기 전(다가오는 동안·불러오는 동안)에는 그 서비스의 정지 화면을 깐다. 검은 화면이 다가오는 내내 보였다(대표님 「전환이 어색하다」)
+    const poster = POSTER[sv.id]; if (poster) pane.style.background = `#000 url(macbook/thumbs/${poster}.jpg) center top / cover no-repeat`;
     strip.appendChild(pane); return { sv, pane, frame: null };
   });
   // 바깥 서비스(바이블타이핑·척모드)는 ?from=portfolio로 연다: 이번 방문만 다크로 시작하고, 바이블타이핑은 첫 안내·로그인 안내를 띄우지 않는다(bizcopilot 세션, 두 사이트 쪽 처리)
@@ -4310,8 +4314,11 @@ if (window.Stage && Stage.enabled && Stage.webGeo) {
       // 방의 면(책상 톤·구석 그늘)은 불이 낮아진 만큼만(Stage.state.dk) 보인다: 흰 카드 테이블 위에 회색 그늘이 깔리지 않게(10-21 deploy-prep)
       const dk = Stage.state.dk || 0;
       const baked = room3.visible ? 1 : 0;
-      roomMats.forEach(m => { m.opacity = dk; });
-      wash.intensity = room3.visible ? 9 * dk : 0;
+      // 11-30 대표님 「카드에서 맥북 전환이 어색하다」: 구운 방(책상·벽·루버)을 dk 그대로 비추면 방이 아직 밝은 동안(dk 0.3~0.6) 밝은 바탕 위에 반투명 회색 판으로 떴다.
+      // 방은 바탕이 거의 밤색이 된 뒤(dk 0.7~1)에만 드러난다: 불이 꺼지며 어둠 속에서 방이 보이는 순서
+      const rv = (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (dk - 0.7) / 0.3)));
+      roomMats.forEach(m => { m.opacity = rv; });
+      wash.intensity = room3.visible ? 9 * rv : 0;
       deskTone.material.color.copy(deskMat.color); deskTone.material.opacity = (0.03 + 0.07 * lit) * dk * (1 - baked);   // (10-21 deploy-prep: 벽과 책상의 밝기 차를 한 단계 더)
       shadeMat.opacity = (0.5 + 0.3 * lit) * dk * (1 - 0.8 * baked);
       shadow.material.opacity = 0.92 * (1 - 0.45 * baked); shadowWide.material.opacity = 0.5 * (1 - 0.6 * baked);
