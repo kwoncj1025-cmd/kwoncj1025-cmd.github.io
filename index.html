@@ -681,17 +681,6 @@ html.stage-on body .web-info .wd-c:hover .wd-tip{opacity:1;transform:translate(-
   html.stage-on body .web-info .wi-name{margin:0}
 }
 
-/* 도착 알약(구현명세 3절): 맥북 화면 가운데 아래(1440 기준 x 943 가운데, y 512 = 유리 위끝에서 유리 높이의 86.7%). 화면 요소 안에 있어 화면과 함께 움직인다.
-   화면 요소는 카메라 배율로 줄어 보이므로 크기를 유리 높이 단위(--hi ÷ 474)로 적는다: 보이는 크기가 왼쪽 패널과 같은 k배가 된다.
-   이 장면에서 꽉 찬 칠과 움직임은 이것 하나다. 누르기는 아래 화면이 받는다 */
-html.stage-on .mb .mb-arrive{--u:calc(var(--hi,792px) / 474);position:absolute;left:50%;top:86.7%;z-index:3;transform:translateX(-50%);margin:0;pointer-events:none;
-  display:flex;align-items:center;gap:calc(8 * var(--u));height:calc(40 * var(--u));box-sizing:border-box;padding:0 calc(20 * var(--u)) 0 calc(16 * var(--u));border-radius:99px;white-space:nowrap;
-  font:600 calc(14 * var(--u))/1 var(--f-en);letter-spacing:0;color:var(--nt);background:var(--nt-ink);
-  box-shadow:0 calc(8 * var(--u)) calc(28 * var(--u)) rgba(8,6,20,.45),0 0 0 calc(6 * var(--u)) rgba(255,255,255,.14);
-  opacity:0;transition:opacity .2s}
-html.stage-on .mb .mb-arrive.on{opacity:1;transition-duration:.3s}
-html.stage-on .mb .mb-arrive svg{width:calc(16 * var(--u));height:calc(16 * var(--u));flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){html.stage-on .mb .mb-arrive{transition:none}}
 
 /* 끝 화면(10-21 대표님 결정 6, macbook.js .end-info): 히어로와 수미상관. 아래를 「Thanks for watching.」 한 줄이 글 영역 폭 그대로 가로지른다(크기는 macbook.js가 폭에 맞춰 넣는다).
    높이는 보이는 높이(macbook.js가 visualViewport로 재는 --vvh)라 휴대폰 Safari 아래 주소 막대 뒤로 큰 줄이 숨지 않는다.
@@ -863,6 +852,32 @@ html.stage-on[data-dock="t"] body .web-info .wd-k{width:calc(56px * var(--k,1));
 html.stage-on[data-dock="t"] body .web-info .wd-k:hover{filter:none;transform:translateY(calc(-3px * var(--k,1)))}
 html.stage-on[data-dock="t"] body .web-info .wd-k[aria-selected="true"]{filter:none;box-shadow:0 0 0 calc(1.5px * var(--k,1)) var(--soft)}
 html.stage-on[data-dock="t"] body .web-info .wd-c::after{display:none}
+/* 써 보기 안내(11-30 대표님 선택 B+C, web-live.js). 화면 안 요소는 카메라 배율로 줄어 보이므로 유리 높이 단위(--u = --hi ÷ 474)로 적는다 */
+.hv-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5be49b;box-shadow:0 0 0 3px rgba(91,228,155,.22);flex:none;animation:hvLive 1.8s ease-in-out infinite}
+@keyframes hvLive{50%{box-shadow:0 0 0 6px rgba(91,228,155,0)}}
+/* B 화면 덮개: 가운데가 진한 어둠, 가운데에 누르는 손 단추. 화면에 올리면 걷힌다 */
+html.stage-on .mb .hv-play{--u:calc(var(--hi,792px) / 474);position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(12 * var(--u));
+  background:radial-gradient(closest-side,rgba(8,7,20,.62),rgba(8,7,20,.3));opacity:0;transition:opacity .35s}
+html.stage-on .mb.hv-at .hv-play{opacity:1}
+html.stage-on .mb.hv-at:has(.mb-hit:hover) .hv-play,html.stage-on .mb.hv-glow .hv-play{opacity:0}
+html.stage-on .mb .hv-ring{display:grid;place-items:center;width:calc(100 * var(--u));height:calc(100 * var(--u));border-radius:50%;background:rgba(255,255,255,.96);color:#121124;
+  box-shadow:0 0 0 calc(12 * var(--u)) rgba(255,255,255,.16),0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(0,0,0,.45);animation:hvRing 2.4s ease-in-out infinite}
+@keyframes hvRing{50%{box-shadow:0 0 0 calc(22 * var(--u)) rgba(255,255,255,.05),0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(0,0,0,.45)}}
+html.stage-on .mb .hv-ring svg{width:calc(40 * var(--u));height:calc(40 * var(--u));fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html.stage-on .mb .hv-play p{display:flex;align-items:center;gap:calc(9 * var(--u));margin:calc(10 * var(--u)) 0 0;font:500 calc(17 * var(--u))/1 var(--f-en);color:rgba(255,255,255,.78)}
+html.stage-on .mb .hv-play .hv-dot{width:calc(9 * var(--u));height:calc(9 * var(--u))}
+html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);letter-spacing:-.015em;color:#fff}
+/* C 패널 단추(데스크톱): 설명 끝 주 단추. 올리면 맥북 화면 테두리가 빛난다 */
+.hv-try{display:none}
+@media (min-width:821px){
+  html.stage-on .hv-try{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 16px;margin:4px 0 24px;border-radius:99px;width:max-content;pointer-events:auto;
+    font:600 14px/1 var(--f-en);color:var(--nt);background:var(--nt-ink);box-shadow:0 8px 24px rgba(6,5,16,.4);transition:transform .2s,background-color .2s}
+  html.stage-on .hv-try:hover{transform:translateY(-1px);background:#fff}
+  html.stage-on .hv-try svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  html.stage-on .hv-try:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+  html.stage-on .mb.hv-glow .mb-screen{box-shadow:0 0 0 calc(3 * var(--hi,792px) / 474) rgba(168,175,229,.9),0 0 calc(40 * var(--hi,792px) / 474) rgba(168,175,229,.5)}
+}
+@media (prefers-reduced-motion:reduce){.hv-dot,html.stage-on .mb .hv-ring{animation:none}}
 /* ── 휴대폰 판(11-21 대표님 「3D 없애면 안 돼」 → 사원증 3D는 그대로, 그 아래 길을 연다) ──
    폭 820 이하: 첫 화면(사원증·큰 이름)은 지금처럼 머물고, 옛 「컴퓨터에서 열어 주세요」 자리에 문의·작업 보기 단추를 둔다.
    「작업 보기」나 위로 쓸기로 밤색 시트(.m-sheet)가 올라와 작업 목록·맡는 일·연락처를 세로로 보여 준다(mobile.js). 데스크톱은 건드리지 않는다 */
@@ -3633,16 +3648,25 @@ window.ticker = (() => {
   const note = mk('web-note'), dim = mk('web-dim');
   document.body.append(dim, note);
   if (!hit.getAttribute('aria-label')) hit.setAttribute('aria-label', '클릭해서 직접 사용해 보기');
-  // 도착 알약(10-29 구현명세 3절): 맥북 정거장에 처음 닿아 멈추면 화면 가운데 아래에 「Click the screen to try it」. 화면(.mb-screen)에 붙어 화면과 함께 움직이고,
-  // 누르기는 통과한다. 처음 화면을 눌러 써 보기에 들어가면 사라지고, 이 방문 동안 다시 띄우지 않는다(sessionStorage, 읽기·쓰기가 막혀도 동작)
-  const pill = document.createElement('p'); pill.className = 'mb-arrive'; pill.setAttribute('aria-hidden', 'true');
-  pill.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v2m0 0a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Click the screen to try it';
-  mb.querySelector('.mb-screen').appendChild(pill);
+  // 써 보기 안내(11-30 대표님 선택 B+C, 옛 도착 알약을 대신한다): 맥북 화면이 사진이 아니라 실제 사이트라는 것을 두 자리에서 알린다
+  //  · B 화면 덮개: 맥북 정거장에 멈추면 화면이 살짝 어두워지고 가운데에 누르는 손 단추와 「This is the live site / Click to try it」. 화면에 마우스를 올리면 걷힌다.
+  //    처음 써 보기 전까지는 도착할 때마다 뜬다(이 방문 동안, sessionStorage. 읽기·쓰기가 막혀도 동작). 누르기는 아래 화면(.mb-hit)이 받는다
+  //  · C 패널 단추(데스크톱): 설명 끝 「Try it live on the screen」. 누르면 써 보기, 올리면 화면 테두리가 연보라로 빛난다
+  const sc = mb.querySelector('.mb-screen'), dot = '<i class="hv-dot"></i>';
+  const hand = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v2m0 0a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>';
+  const cover = document.createElement('div'); cover.className = 'hv-play'; cover.setAttribute('aria-hidden', 'true');
+  cover.innerHTML = `<span class="hv-ring">${hand}</span><p>${dot}This is the live site</p><b>${HOVER.matches ? 'Click' : 'Tap'} to try it</b>`; sc.appendChild(cover);
+  const tryBtn = document.createElement('button'); tryBtn.type = 'button'; tryBtn.className = 'hv-try';
+  tryBtn.innerHTML = `${dot}<span>Try it live on the screen</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>`;
+  tryBtn.addEventListener('click', e => { e.stopPropagation(); enterUse(); });
+  tryBtn.addEventListener('mouseenter', () => mb.classList.add('hv-glow')); tryBtn.addEventListener('mouseleave', () => mb.classList.remove('hv-glow'));
+  { const site = info && info.querySelector('[data-k="site"]'); if (site) site.closest('dl').before(tryBtn); }
   const PILL_KEY = 'cj-arrive-done';
   let pillDone = false; try { pillDone = sessionStorage.getItem(PILL_KEY) === '1'; } catch (_) {}
-  const pillGone = () => { if (pillDone) return; pillDone = true; pill.classList.remove('on'); try { sessionStorage.setItem(PILL_KEY, '1'); } catch (_) {} };
+  const pillGone = () => { mb.classList.remove('hv-glow'); if (pillDone) return; pillDone = true; try { sessionStorage.setItem(PILL_KEY, '1'); } catch (_) {} };
   // 정착(settle)과 같은 조건을 매 프레임 본다: 해시로 맥북 정거장에 바로 들어오면 settle 이벤트가 오지 않는다
-  Stage.ticker.add(() => { if (!pillDone && !pill.classList.contains('on') && Stage.state.settled && Stage.state.station === 'web' && Math.abs(Stage.state.p - WEB) < 0.02) pill.classList.add('on'); });
+  let atStr = '';
+  Stage.ticker.add(() => { const at = !pillDone && !using && Stage.state.settled && Stage.state.station === 'web' && Math.abs(Stage.state.p - WEB) < 0.02; if (String(at) !== atStr) { atStr = String(at); mb.classList.toggle('hv-at', at); } });
   const noteText = () => { note.textContent = using ? (!HOVER.matches ? '화면 밖을 탭하면 나가기' : using.sv.external ? '화면 밖을 클릭하면 나가기' : 'Esc 또는 화면 밖을 클릭하면 나가기') : '탭해서 직접 사용해 보기'; note.classList.toggle('is-using', !!using); };
   note.addEventListener('animationend', () => note.classList.remove('is-cue'));
   let dimKey = '';
