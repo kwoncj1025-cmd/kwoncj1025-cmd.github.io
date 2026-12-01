@@ -2605,8 +2605,9 @@ window.ticker = (() => {
     ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
     for (let i = 1; i < N; i++) ctx.lineTo(P[i][0], P[i][1]);
     ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
-    ctx.lineWidth = STRAP_W * 0.8 * 1.9; ctx.strokeStyle = 'rgba(43,39,91,.035)'; ctx.stroke();
-    ctx.lineWidth = STRAP_W * 0.8 * 1.15; ctx.strokeStyle = 'rgba(43,39,91,.05)'; ctx.stroke();
+    // 흐림 대신 폭이 다른 옅은 선을 여러 겹 쌓아 가운데는 진하고 가장자리로 갈수록 빠지게 한다(두 겹이면 가장자리가 칼선처럼 보였다, 12-01 아이폰)
+    ctx.strokeStyle = 'rgba(43,39,91,.011)';
+    for (let i = 0; i < 8; i++) { ctx.lineWidth = STRAP_W * 0.8 * (0.6 + i * 0.27); ctx.stroke(); }
     const al = cs ? cs.al : 1;
     if (al > 0.005) {
       const E = P[N - 1], cw = Math.max(0.02, Math.abs(Math.cos(ry * Math.PI / 180))), spr = shadowSprite();
