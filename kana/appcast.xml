@@ -4,12 +4,12 @@
         <title>Kana</title>
         <item>
             <title>2026.12.02</title>
-            <pubDate>Wed, 02 Dec 2026 00:10:28 +0900</pubDate>
-            <sparkle:version>202612020008</sparkle:version>
+            <pubDate>Wed, 02 Dec 2026 00:32:03 +0900</pubDate>
+            <sparkle:version>202612020030</sparkle:version>
             <sparkle:shortVersionString>2026.12.02</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/kwoncj1025-cmd/kwoncj1025-cmd.github.io/releases/download/kana-updates/Kana-202612020008.dmg" length="88800774" type="application/octet-stream" sparkle:edSignature="fmA+jRpFwOD2e1sdPwpk1kFe7qV1WSL9rutltO0PhWonq0ApUGRGfwqj2Q4VV8xcN5w8JdqsaYXaihR+087bAw=="/>
+            <enclosure url="https://github.com/kwoncj1025-cmd/kwoncj1025-cmd.github.io/releases/download/kana-updates/Kana-202612020030.dmg" length="85906117" type="application/octet-stream" sparkle:edSignature="S5XhAgRrTTez+QV8+dkNO+YY20MQGTpV/FukTLXoEOLuGYuFdp6JvdcJhFEDSmult7F6TOKDkockivIyaTuXCQ=="/>
         </item>
     </channel>
 </rss>
