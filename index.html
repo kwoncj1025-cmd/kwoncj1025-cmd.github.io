@@ -1118,6 +1118,32 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
   .ms-tel{display:block;margin-top:18px;text-align:center;font:500 13px/1 var(--f-en);letter-spacing:.04em;color:var(--nt-2);text-decoration:none;padding:8px}
   .ms-foot{margin-top:36px;text-align:center;font-size:11.5px;color:var(--nt-3)}
 }
+/* 휴대폰 작업 시트 = 폴더 서랍(12-02 시안 A). 밝은 무대 회색(데스크톱 목차 정거장과 같은 #f0f2f5) 위에 데스크톱 목차 폴더(4-cards.css .fd)를 세로로 꽂는다.
+   자리·열림은 mobile.js. 폴더 모양 값은 데스크톱 .fd를 그대로 쓰고, 여기서는 서랍 자리(sticky)와 휴대폰 글 크기만 바꾼다 */
+@media (max-width:820px){
+  html.gate .m-sheet{background:#f0f2f5;color:#121218}
+  .ms-top{z-index:20;background:linear-gradient(#f0f2f5 78%,rgba(240,242,245,0))}
+  .m-sheet .ms-ey{color:rgba(18,18,24,.5)}
+  .m-sheet .ms-ey i{background:#5b57e0}
+  .ms-x{color:#121218}
+  .ms-x:focus-visible,.m-sheet a:focus-visible{outline-color:#5b57e0}
+  .ms-h{font:500 15.2vw/.9 var(--f-disp);letter-spacing:-.05em;color:#121218;margin:8px 0 0 -.02em}
+  .ms-meta{display:flex;justify-content:space-between;margin:14px 0 26px!important;font:500 12px/1.4 var(--f-en);color:rgba(18,18,24,.5)}
+  .ms-meta span+span{font-family:var(--f-ko)}
+  .m-sheet .ms-list[hidden]{display:none}
+  .ms-drawer{position:relative;padding-bottom:24px}
+  .ms-drawer .fd{position:sticky;left:auto;display:block;margin-inline:auto;transform-origin:50% 0;opacity:1;text-decoration:none}
+  .ms-drawer .fd::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0c0b18;opacity:var(--dim,0);pointer-events:none;z-index:5}
+  .ms-drawer .fd-no{font-size:calc(36px * var(--u))}
+  .ms-drawer .fd-txt b{font-size:calc(14.5px * var(--u))}
+  .ms-drawer .fd-txt span{font-size:max(12.5px,calc(9.6px * var(--u)))}
+  .m-sheet .ms-svc,.m-sheet .ms-ct{border-top-color:rgba(18,18,24,.1)}
+  .m-sheet .ms-big{color:#121218}
+  .m-sheet .ms-btn{color:#121218;box-shadow:inset 0 0 0 1px rgba(18,18,24,.22)}
+  .m-sheet .ms-btn.ms-pri{background:#121218;color:#fff;box-shadow:none}
+  .m-sheet .ms-tel{color:rgba(18,18,24,.55)}
+  .m-sheet .ms-foot{color:rgba(18,18,24,.4)}
+}
 </style>
 
 <!-- MacBook 3D model: MahdiEdits (ko-fi.com/s/d30d0dee5c) -->
@@ -1242,7 +1268,8 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
 <!-- 휴대폰 작업 시트(11-21): 폭 820 이하에서 첫 화면의 「작업 보기」나 위로 쓸기로 올라온다. 데스크톱의 카드 테이블·맥북 장면을 대신하는 세로 목록(7-mobile.css, mobile.js) -->
 <section class="m-sheet" id="mSheet" aria-label="작업과 연락처" data-stage-ignore hidden>
   <header class="ms-top"><span class="ms-ey"><i></i>Selected work</span><button class="ms-x" id="mClose" type="button" aria-label="닫기"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></header>
-  <h2 class="ms-h" lang="en">Work</h2>
+  <h2 class="ms-h" lang="en">Selected<br>work</h2>
+  <p class="ms-meta"><span lang="en">7 projects · 2026</span><span>누르면 프로젝트로 이동</span></p>
   <ul class="ms-list">
     <li><a href="https://heykana.app/story/" target="_blank" rel="noopener"><img src="macbook/thumbs/kana.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>유료 맥 앱 · 출시</em><b lang="en">Kana</b><span>캐릭터 · 제품 디자인 · 모션 페이지</span></span></a></li>
     <li><a href="https://www.behance.net/gallery/257627663/OURZ-Brand-Identity" target="_blank" rel="noopener"><img src="macbook/thumbs/ourz.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>DIAD 브랜딩 17기 대상</em><b lang="en">OURZ\</b><span>네이밍 · 아이덴티티 · 앱 UI · 캠페인</span></span></a></li>
@@ -3432,6 +3459,75 @@ window.ticker = (() => {
     const dy = e.changedTouches[0].clientY - py; py = null;
     if (dy > 96 && sheet.scrollTop <= 0) hide();
   }, { passive: true });
+})();
+
+// 휴대폰 작업 시트 = 폴더 서랍(12-02 대표님 시안 A 선택, 작업_포폴수정/디자인/모바일워크_시안/a.html).
+// 데스크톱 목차 폴더(folder-index.js, 레퍼런스 Card — Folder 값)를 세로 서랍에 꽂는다. 시트를 내리면 폴더가 한 장씩 올라오며
+// 덮개가 내려가고 물건이 솟고, 다음 장이 덮으면 다시 닫혀 위에 주머니 띠로 쌓인다. 목록(.ms-list)은 글만으로도 읽히게 HTML에 두고 이 서랍으로 바꿔 낀다
+(() => {
+  const sheet = document.getElementById('mSheet'), list = sheet && sheet.querySelector('.ms-list');
+  if (!list) return;
+  const NARROW = matchMedia('(max-width: 820px)'), root = document.documentElement;
+  // 목록 순서(맥북 독 순서)와 같은 차례: 주머니 색 두 개, 물건 그림, 주머니에 대한 물건 크기
+  const D = [['#e88aa8', '#3a2f8f', 'kana.webp', 1], ['#f3a9cf', '#6a52e8', 'ourz.webp', .96], ['#ff6a5c', '#b3121d', 'bewhysee.webp', 1],
+    ['#7cf0a8', '#14a352', 'picketing.svg', .6], ['#eef4ef', '#8fd2a8', 'bible.svg', .5, 1], ['#c9ced6', '#2b2e35', 'chuck.svg', .84], ['#e7c3a0', '#7a5236', 'monthlens.webp', .86]];
+  const AP = { aspect: .72, tab: .62, notch: 30, frame: 7, drop: .46, scale: .69, closed: .2, open: .53, ref: 240 }, STEP = 22, GAP = 18;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
+  const items = [...list.children].map(li => li.querySelector('a'));
+  const drawer = document.createElement('div'); drawer.className = 'ms-drawer';
+  const F = items.map((a, k) => {
+    const d = D[k] || D[0], el = document.createElement('a');
+    el.className = 'fd fd-' + ['light', 'dark', 'indigo'][k % 3];   // 데스크톱 줄과 같은 번갈음(00 명함이 남보라라 01은 밝은 색)
+    el.href = a.href; el.target = a.target; el.rel = a.rel;
+    const b = a.querySelector('.ms-b'), name = b.querySelector('b').textContent, kind = b.querySelector('em').textContent, what = b.querySelector('span').textContent;
+    el.setAttribute('aria-label', name + ' — ' + kind);
+    el.style.setProperty('--pk1', d[0]); el.style.setProperty('--pk2', d[1]);
+    el.innerHTML = `<div class="fd-pocket"><div class="fd-subj ob"><div class="fd-obj${d[4] ? ' icon' : ''}" style="--os:${d[3]}"><img src="macbook/obj/${d[2]}" alt="" loading="lazy" draggable="false"></div></div></div>
+      <div class="fd-flap"><b class="fd-no">${String(k + 1).padStart(2, '0')}</b><span class="fd-go">${ARROW}</span></div>
+      <div class="fd-txt"><b lang="en">${name}</b><span>${kind} · ${what}</span></div>`;
+    drawer.appendChild(el);
+    return { el, k, flap: el.querySelector('.fd-flap'), subj: el.querySelector('.fd-subj'), last: -1 };
+  });
+  list.after(drawer); list.hidden = true;
+
+  let W = 0, H = 0, TOP = 0, run = 0;
+  const layout = () => {
+    const top = sheet.querySelector('.ms-top');
+    TOP = top ? top.offsetHeight : 64;
+    const vh = sheet.clientHeight || innerHeight;
+    W = Math.floor(Math.min(sheet.clientWidth - 40, 400, (vh - TOP - STEP * (F.length - 1) - 24) * AP.aspect)); H = Math.round(W / AP.aspect);
+    const s = W / AP.ref, step = 18 * s, tw = W * AP.tab, n = AP.notch * s, r = 6 * s;
+    const clip = `path('M0 ${r} Q0 0 ${r} 0 L${tw - n / 2} 0 C${tw} 0 ${tw} ${step} ${tw + n / 2} ${step} L${W} ${step} L${W} ${H} L0 ${H} Z')`;
+    F.forEach(f => {
+      const st = f.el.style;
+      st.width = W + 'px'; st.height = H + 'px'; st.top = TOP + f.k * STEP + 'px'; st.marginBottom = GAP + 'px'; st.zIndex = f.k + 1;
+      st.setProperty('--u', s); st.setProperty('--r', 28 * s + 'px'); st.setProperty('--fw', AP.frame * s + 'px');
+      f.flap.style.clipPath = clip; f.last = -1;
+    });
+  };
+  const setOpen = (f, o) => {
+    o = Math.round(clamp(o, 0, 1) * 500) / 500; if (o === f.last) return; f.last = o;
+    f.flap.style.transform = `translateY(${((AP.closed + (AP.open - AP.closed) * o) * H).toFixed(1)}px)`;
+    f.subj.style.transform = `translate(-50%, ${((1 - o) * AP.drop * H).toFixed(1)}px) scale(${(AP.scale + (1 - AP.scale) * o).toFixed(4)})`;
+  };
+  const tick = () => {
+    run = 0;
+    if (!root.classList.contains('m-open') || !NARROW.matches) return;
+    const y = sheet.scrollTop, d0 = drawer.offsetTop, SH = H + GAP;
+    F.forEach((f, i) => {
+      const t = d0 + i * SH - (TOP + i * STEP);                    // 이 폴더가 서랍에 꽂히는 시트 스크롤 위치
+      const tn = i < F.length - 1 ? t + SH - STEP : Infinity;      // 다음 폴더가 꽂히는 위치
+      setOpen(f, sm((y - (t - 520)) / 380) * (1 - sm((y - (tn - 260)) / 220)));   // 올라오며 열리고, 다음 장이 덮으러 오면 닫힌다
+      const depth = clamp((y - t) / SH, 0, 4);                      // 뒤로 꽂힐수록 살짝 작고 어둡게
+      f.el.style.transform = depth > 0.001 ? `scale(${(1 - depth * 0.03).toFixed(4)})` : '';
+      f.el.style.setProperty('--dim', (depth * 0.07).toFixed(3));
+    });
+    run = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!run) { layout(); run = requestAnimationFrame(tick); } };
+  new MutationObserver(() => { if (root.classList.contains('m-open')) start(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', () => { if (root.classList.contains('m-open')) layout(); });
 })();
 </script>
 <script>
