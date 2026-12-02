@@ -29,6 +29,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 12-02 배포: 히어로 C(불 꺼진 남보라 벽)가 확정 방향이라 기본값. 다른 시안은 ?h=a·?h=b, 옛 흰 히어로는 ?h=0 -->
+<script>document.documentElement.dataset.hv=((location.search.match(/h=(\w)/)||[])[1]||"c");</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* SUIT: 페이지에 쓰인 글자(한글 699자·ASCII·기호)만 남긴 woff2(10-21 최적화, 350KB×2 → 57KB×2). 글자 모양은 원본과 같다.
@@ -380,6 +382,113 @@ html.stage-held .peek{visibility:hidden}   /* 맥북을 써 보는 동안 */
   .stage{min-height:740px}
 }
 @media (prefers-reduced-motion:reduce){.go{transition:none}}
+
+/* 부채꼴(12-02, table.js arcTick): 무대 데스크톱에서 카드 구역 버튼·안내는 쓰지 않는다. 카드 면 투명도는 잎 요소(.f)에만 */
+.table.arc .cg,.table.arc .ctips{display:none}
+html.stage-on [data-scene="table"] .table.arc .pc .f{opacity:calc(var(--sink,1) * var(--aop,1))}
+.arcinfo{position:absolute;inset:0;z-index:5;pointer-events:none;text-align:center;transition:opacity .2s}
+.arcinfo .ai-n{position:absolute;left:0;right:0;top:56.5%;margin:0;font:500 11px/1 var(--f-en);letter-spacing:.08em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.arcinfo .ai-t{position:absolute;left:0;right:0;top:60%;display:flex;justify-content:center;align-items:center;gap:28px}
+.arcinfo h3{margin:0;max-width:62%;font-family:var(--f-en);font-weight:400;font-size:clamp(28px,3.3vw,48px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);transition:color .22s,opacity .22s;word-break:keep-all;text-wrap:balance}
+.arcinfo h3.ko{font-family:var(--f-ko);font-weight:500;letter-spacing:-.04em;font-size:clamp(24px,2.6vw,38px)}
+.ai-a{all:unset;pointer-events:auto;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;color:var(--ink-3);border-radius:50%}
+.ai-a:hover{color:var(--ink)}
+.ai-a svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.arcinfo .ai-s{position:absolute;left:18%;right:18%;top:70.5%;margin:0;font-family:var(--f-ko);font-size:13px;color:var(--ink-3);transition:opacity .22s;word-break:keep-all}
+.ai-ig{position:absolute;left:50%;top:76%;transform:translateX(-50%);pointer-events:auto;height:30px;padding:0 15px;border-radius:99px;background:#16161a;color:#fff;font:500 12px/30px var(--f-en);text-decoration:none}
+.ai-ig svg{width:10px;height:10px;margin-left:3px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ai-p{position:absolute;left:8%;right:8%;top:86%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;pointer-events:auto}
+.ai-p button{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:4px;padding:5px 9px;border-radius:99px;font:500 12px/1 var(--f-en);color:var(--ink-3);transition:color .25s,background-color .25s}
+.ai-p button sup{font-size:9px;color:#c4c4cc}
+.ai-p button:hover{color:var(--ink-2)}
+.ai-p button.on{color:var(--ink);background:rgba(14,14,18,.06)}
+.arcinfo.chg h3{color:var(--ink-3);opacity:.7}
+.arcinfo.chg .ai-s{opacity:0}
+@media (max-width:820px){.arcinfo{display:none}}
+/* 목차(12-02, arc-index.js): 맥북 프로젝트 7장. 인스타그램 더미는 보이지 않게 둔다(명함 크기 재기에 쓰이므로 display는 그대로) */
+.table.ix-on #pile{visibility:hidden}
+.ixw{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ix{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;outline:none;will-change:transform}
+.ix .f{opacity:calc(var(--sink,1) * var(--aop,1))}
+.ix .im{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#eaebf5}
+.ix .im img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ix:focus-visible .f{outline:2px solid var(--dot);outline-offset:3px}
+.q{position:absolute;width:0;height:0;pointer-events:none}
+.q.tl{left:0;top:0}.q.tr{right:0;top:0}.q.br{right:0;bottom:0}.q.bl{left:0;bottom:0}
+.ixfly{position:fixed;left:0;top:0;z-index:60;transform-origin:0 0;overflow:hidden;pointer-events:none;visibility:hidden;box-shadow:0 30px 60px -20px rgba(10,8,30,.55)}
+.ixfly img{display:block;width:100%;height:100%;object-fit:cover}
+.ixinfo .ai-open{all:unset;position:absolute;left:50%;top:76%;transform:translateX(-50%);pointer-events:auto;cursor:pointer;height:30px;padding:0 15px;border-radius:99px;background:#16161a;color:#fff;font:500 12px/30px var(--f-en)}
+.ixinfo .ai-open svg{width:10px;height:10px;margin-left:4px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* 목차 카드가 맥북 화면으로 오는 동안 화면 내용을 비운다(arc-index.js --ixh 1 → 0) */
+html.stage-on .mb .mb-screen > :not(.q){opacity:calc(1 - var(--ixh,0))}
+/* 목차 폴더(12-02, folder-index.js): 레퍼런스 Card — Folder 그대로. 몸통 한 색 + 테(--fw) · 위 주머니(그라데이션과 빛줄기) · 왼쪽 62%가 높은 탭 덮개 */
+.fdw{position:absolute;inset:0;z-index:3;pointer-events:none}
+.fd{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;outline:none;border-radius:var(--r);background:var(--body);overflow:hidden;
+  box-shadow:0 calc(18px * var(--u)) calc(34px * var(--u)) calc(-14px * var(--u)) rgba(20,18,50,.38),0 2px 4px rgba(20,18,50,.08);
+  will-change:transform;--txt:#fff;--sub:rgba(255,255,255,.55)}
+.fd-indigo{--body:#1c1866}
+.fd-light{--body:#eef1f6;--txt:#121218;--sub:rgba(18,18,24,.5);box-shadow:inset 0 0 0 var(--fw) #c9d6e6,0 calc(18px * var(--u)) calc(34px * var(--u)) calc(-14px * var(--u)) rgba(20,18,50,.28)}
+.fd-dark{--body:#121419}
+.fd .f, .fd{opacity:calc(var(--sink,1) * 1)}
+.fd-pocket{position:absolute;left:var(--fw);right:var(--fw);top:var(--fw);height:62%;border-radius:calc(var(--r) - var(--fw)) calc(var(--r) - var(--fw)) 0 0;overflow:hidden;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 46%,rgba(255,255,255,0) 58%),linear-gradient(160deg,var(--pk1),var(--pk2))}
+.fd-subj{position:absolute;left:50%;top:calc(4% + var(--fw));width:84%;aspect-ratio:16/10;transform-origin:50% 100%;border-radius:calc(6px * var(--u));overflow:visible;
+  box-shadow:0 calc(10px * var(--u)) calc(22px * var(--u)) rgba(0,0,0,.35);transition:none}
+.fd-subj img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 0 0 calc(3px * var(--u)) rgba(255,255,255,.92)}
+.fd-flap{position:absolute;left:0;right:0;top:0;height:100%;background:var(--body);will-change:transform}
+.fd-light .fd-flap{box-shadow:inset var(--fw) 0 0 #c9d6e6,inset calc(var(--fw) * -1) 0 0 #c9d6e6}
+.fd-no{position:absolute;left:calc(16px * var(--u) + var(--fw));top:calc(22px * var(--u));font:700 calc(46px * var(--u))/1 var(--f-en);letter-spacing:-.03em;color:var(--txt)}
+.fd-go{position:absolute;right:calc(18px * var(--u) + var(--fw));top:calc(34px * var(--u));width:calc(14px * var(--u));height:calc(14px * var(--u));color:var(--txt);opacity:.8}
+.fd-go svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fd-txt{position:absolute;left:calc(16px * var(--u) + var(--fw));right:calc(16px * var(--u) + var(--fw));bottom:calc(18px * var(--u) + var(--fw));display:flex;flex-direction:column;gap:calc(5px * var(--u))}
+.fd-txt b{font:600 calc(15px * var(--u))/1.2 var(--f-en);color:var(--txt)}
+.fd-txt span{font:500 calc(12.5px * var(--u))/1.4 var(--f-ko);color:var(--sub);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fd:focus-visible{outline:2px solid var(--dot);outline-offset:4px}
+/* 00 폴더: 사원증(연락처 면 복제)이 주머니에 꽂힌다 */
+.fd-me .fd-subj{width:52%;aspect-ratio:300/430;box-shadow:0 calc(8px * var(--u)) calc(18px * var(--u)) rgba(0,0,0,.3);border-radius:calc(10px * var(--u));overflow:hidden;background:#fff}
+.fd-badge{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.fd-bin{position:absolute;left:0;top:0;width:300px;height:430px;transform-origin:0 0;pointer-events:none}
+.fd-bin>.face,.bdfly>.face{position:absolute;inset:0;transform:none!important;backface-visibility:visible!important;opacity:1!important}
+.bdfly{position:fixed;left:0;top:0;width:300px;height:430px;z-index:58;transform-origin:0 0;pointer-events:none;visibility:hidden;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,18,50,.45)}
+html.badge-in .carry,html.badge-in .carry *{visibility:hidden!important}
+/* 정거장 구성(12-02): 세운 「Selected Work」와 위 줄 머리글·버튼을 거두고, 시안마다 머리글·배경을 바꾼다 */
+.table.ix-on .tmark,.table.ix-on .tbar .ey{display:none}
+.ixhead{position:absolute;z-index:4;pointer-events:none;color:var(--ink)}
+.ixhead p{margin:0;display:flex;align-items:baseline;gap:12px}
+/* a: 레퍼런스 무대 — 밝은 회색 한 판, 왼쪽 위 작은 머리글(번호 · 굵은 제목 · 회색 안내) */
+/* (12-02 대표님 「경계가 뚜렷해서 이상해」) 회색은 책상 층 사각형에 칠하지 않는다: 공간 바탕(body --bg)이 스크롤을 따라 흰색에서 회색으로 물든다(folder-index.js). 가운데 밝음은 책상 갓 조명 빛웅덩이가 맡는다 */
+.v-a .ixhead{left:32px;top:28px;font:500 12px/1 var(--f-en)}
+.v-a .ixhead .n{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.v-a .ixhead b{font-weight:600;font-size:13px}
+.v-a .ixhead span:last-child{color:var(--ink-3)}
+/* b: 책상 위 — 갓 조명 빛웅덩이를 살리고 따뜻한 책상 면, 줄 시작선 위 작은 인쇄 라벨 */
+.table.v-b{background:radial-gradient(58% 52% at 50% 57%,rgba(255,244,228,.75) 0%,rgba(255,244,228,0) 72%)}
+.v-b .ixhead{left:var(--x0);top:calc(var(--y0) - 34px);font:600 11px/1 var(--f-en);letter-spacing:.1em;text-transform:uppercase}
+.v-b .ixhead span{color:var(--ink-3);font-weight:500}
+/* c: 큰 가로 제목 + 내려가는 빛 — 위는 첫 화면 벽의 밝음, 아래로 맥북 방의 남보라가 옅게 스민다 */
+.table.v-c{background:linear-gradient(180deg,#f6f6fa 0%,#eeedf5 48%,#d8d5e8 100%)}
+.v-c .ixhead{left:var(--x0);right:72px;top:calc(var(--y0) - 150px);display:flex;justify-content:space-between;align-items:flex-end}
+.v-c .ixhead h2{margin:0;font:500 clamp(48px,5.6vw,84px)/.95 var(--f-disp);letter-spacing:-.04em}
+.v-c .ixhead p{flex-direction:column;align-items:flex-end;gap:8px;font:500 13px/1.4 var(--f-en);color:var(--ink-2);text-align:right;max-width:280px}
+.v-c .ixhead p span{font-size:11px;letter-spacing:.1em;color:var(--ink-3)}
+/* A안 확정(12-02): 폴더 안 글자는 폴더 크기를 따르되 아래로는 멈춘다(10-21 「9px 아래로 내리지 않는다」). 아래 줄은 화면 양끝 32에 */
+.fd-no{font-size:max(30px,calc(46px * var(--u)))}
+.fd-txt b{font-size:max(12.5px,calc(15px * var(--u)))}
+.fd-txt span{font-size:max(10.5px,calc(12.5px * var(--u)));line-height:1.35}
+.fd-go{width:max(11px,calc(14px * var(--u)));height:max(11px,calc(14px * var(--u)))}
+.table.ix-on .tmeta{left:32px;right:32px}
+/* 폴더에서 솟는 물건(12-02 대표님 「호버 카드가 폴더랑 안 어울림」 → 레퍼런스처럼 배경 없는 물건 하나): 테·그림자 사각형 없이, 물건 모양 그대로 그림자 */
+.fd-subj.ob{width:86%;height:82%;aspect-ratio:auto;box-shadow:none;border-radius:0}
+.fd-obj{position:absolute;inset:0;display:grid;place-items:end center}
+.fd-obj img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;border-radius:0!important;box-shadow:none!important;
+  filter:drop-shadow(0 calc(10px * var(--u)) calc(14px * var(--u)) rgba(10,8,30,.35))}
+.fd-fr{position:absolute;left:0;right:0;top:50%;aspect-ratio:16/10;transform:translateY(-50%);pointer-events:none}
+.fd-obj img{width:calc(100% * var(--os,1));height:calc(100% * var(--os,1))}
+.fd-obj.icon{place-items:center}
+.fd-obj.icon img{aspect-ratio:1;width:auto;border-radius:22%!important;object-fit:cover;margin-top:-6%}
+
+/* 12-02: 불이 꺼질 때 폴더는 투명해지지 않고 어두워진다(회색 안개 위에 유령처럼 떴다). --sink는 world.js가 불빛만큼 1 → 0 */
+html.stage-on [data-scene="table"] .fd{opacity:1;filter:brightness(calc(0.12 + 0.88 * var(--sink,1)))}
 /* ── B안 구도: 명함이 화면 가운데에서 내려오고, 아래에 이름을 화면 폭 가득 깐다. 글은 네 구석으로 ── */
 .page{display:block;position:relative;max-width:none;min-height:0;padding:0}
 .stage{min-height:max(700px,100vh)}
@@ -434,6 +543,49 @@ html.stage-held .peek{visibility:hidden}   /* 맥북을 써 보는 동안 */
   .card3d{top:calc(70.8px * var(--hs));scale:var(--hs);transform-origin:150px 0}
   .ring,.clasp{scale:var(--hs)}
 }
+
+/* ── 히어로 시안(12-02, ?h=a·b·c). 사원증·목줄·물리는 그대로, 구성·활자·색만 ── */
+/* A 큰 문장: 왼쪽에 크고 검은 한 문장, 오른쪽 아래 한국어 소개 한 문단, 큰 이름 없음. 바탕은 목차 무대와 같은 회색 */
+html[data-hv="a"] .copy .mark{display:none}
+html[data-hv="a"] .copy h1{grid-row:3;align-self:center;margin:0;font-family:var(--f-ko);font-weight:700;font-size:clamp(52px,5.6vw,92px);line-height:1.08;letter-spacing:-.055em;max-width:none;color:var(--ink);word-break:keep-all}
+html[data-hv="a"] .copy h1 span{color:var(--ink)}
+html[data-hv="a"] .copy .intro{grid-row:4;align-self:end;margin:0 0 18px;max-width:300px}
+html[data-hv="a"] .copy .intro .en{display:none}
+html[data-hv="a"] .copy .intro .ko{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
+html[data-hv="a"] .copy .meta{grid-row:5;margin:0}
+/* B 큰 이름: 바닥 이름을 먹색 주인공으로, 위 글은 한 단계 낮춘다(소개는 한국어 한 문단) */
+html[data-hv="b"] .copy .mark{color:var(--ink);font-size:15.2vw;letter-spacing:-.06em}
+html[data-hv="b"] .copy h1{font-family:var(--f-ko);font-weight:700;letter-spacing:-.045em;font-size:clamp(26px,2.4vw,36px)}
+html[data-hv="b"] .copy h1 span{color:var(--ink-2)}
+html[data-hv="b"] .copy .intro .en{display:none}
+html[data-hv="b"] .copy .intro .ko{margin:0;font-size:14px}
+/* C 어두운 벽: 불 꺼진 남보라 벽, 사원증만 위에서 빛을 받는다. 글은 흰색, 이름은 벽에 새긴 듯 아주 옅게 */
+html[data-hv="c"] .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(34% 58% at 50% 46%,rgba(214,216,255,.20) 0%,rgba(214,216,255,.07) 45%,rgba(214,216,255,0) 75%)}
+html[data-hv="c"] .copy{color:#eef0fa}
+html[data-hv="c"] .copy .eyebrow{color:rgba(238,240,250,.5)}
+html[data-hv="c"] .copy h1{grid-row:3;align-self:center;margin:0;font-family:var(--f-ko);font-weight:700;font-size:clamp(52px,5.6vw,92px);line-height:1.08;letter-spacing:-.055em;max-width:none;color:#f4f5fb;word-break:keep-all}
+html[data-hv="c"] .copy h1 span{color:rgba(244,245,251,.42)}
+html[data-hv="c"] .copy .intro{grid-row:3;align-self:end;margin:0 0 18px;max-width:300px}
+html[data-hv="c"] .copy .intro .en{display:none}
+html[data-hv="c"] .copy .intro .ko{margin:0;font-size:15px;line-height:1.65;color:rgba(238,240,250,.62)}
+html[data-hv="c"] .copy .meta{grid-row:4;margin:0 0 28px;color:rgba(238,240,250,.5)}   /* 이름 줄 위로(부푼 글자가 덮었다) */
+html[data-hv="c"] .copy .meta a{color:#fff}
+/* 이름: 벽보다 한 톤 밝은 불투명 남보라(입체 글자는 이 색을 RGB로만 쓴다. 투명한 흰색이면 부풀 때 새하얀 풍선이 됐다). 평소엔 벽에 새긴 글자, 부풀면 같은 색이 빛을 받아 솟는다 */
+html[data-hv="c"] .copy .mark{color:#24223f}
+/* C 보강(12-02 대표님 「오른쪽이 허전」): 오른쪽 가운데 정보 칸(머리글 + 값, 맥북 왼쪽·맺음과 같은 문법)을 큰 문장과 같은 높이에,
+   오른쪽 위에는 왼쪽 머리글과 짝인 작은 줄. 오른쪽 글은 장면 점(화면 끝)에서 48 띄운다 */
+.copy .hmeta,.copy .eyebrow-r{display:none}
+html[data-hv="c"] .copy .eyebrow-r{display:block;grid-column:2;grid-row:1;justify-self:end;align-self:center;line-height:1;margin:0 48px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(238,240,250,.5)}
+html[data-hv="c"] .copy .hmeta{display:grid;grid-column:2;grid-row:3;align-self:center;justify-self:end;margin:0 48px 0 0;width:300px;gap:0;pointer-events:auto}
+html[data-hv="c"] .copy .hmeta div{display:grid;grid-template-columns:76px 1fr;align-items:baseline;padding:13px 0;border-top:1px solid rgba(238,240,250,.12)}
+html[data-hv="c"] .copy .hmeta div:last-child{border-bottom:1px solid rgba(238,240,250,.12)}
+html[data-hv="c"] .copy .hmeta dt{font:500 10.5px/1 var(--f-en);letter-spacing:.1em;text-transform:uppercase;color:rgba(238,240,250,.42)}
+html[data-hv="c"] .copy .hmeta dd{margin:0;font:500 14px/1.4 var(--f-ko);color:rgba(244,245,251,.88);word-break:keep-all}
+html[data-hv="c"] .copy .hmeta dd i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--live,#3ccf8e);margin-right:8px;vertical-align:1px}
+html[data-hv="c"] .copy .intro,html[data-hv="c"] .copy .meta{margin-right:48px}
+html[data-hv="c"] .copy .meta{color:transparent}
+html[data-hv="c"] .copy .meta > i{display:none}
 /* 무대 골격: 문서 스크롤을 없애고 100dvh 무대 하나에 장면 층을 쌓는다.
    stage-off(움직임 줄이기, GSAP 실패)에서는 무대 요소가 보통 블록이라 지금의 문서 스크롤 판이 그대로 보인다 */
 html.stage-on, html.stage-on body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -682,50 +834,58 @@ html.stage-on body .web-info .wd-c:hover .wd-tip{opacity:1;transform:translate(-
 }
 
 
-/* 끝 화면(10-21 대표님 결정 6, macbook.js .end-info): 히어로와 수미상관. 아래를 「Thanks for watching.」 한 줄이 글 영역 폭 그대로 가로지른다(크기는 macbook.js가 폭에 맞춰 넣는다).
-   높이는 보이는 높이(macbook.js가 visualViewport로 재는 --vvh)라 휴대폰 Safari 아래 주소 막대 뒤로 큰 줄이 숨지 않는다.
-   서체·색·행간·자간은 히어로 「Chanjun Kwon」(.tmark)과 같다. 그 바로 위에 작은 줄과 연락처(16px, 누르면 복사). 맥북과 명함은 그 위 가운데에 남는다 */
-.end-info{position:fixed;left:0;right:0;top:0;height:100vh;height:var(--vvh,100svh);box-sizing:border-box;z-index:40;display:grid;grid-template-rows:1fr auto auto;padding:0 32px calc(28px + env(safe-area-inset-bottom,0px));color:var(--nt-ink);pointer-events:none;opacity:0;will-change:opacity}
-.end-info .ei-body{grid-row:2;display:flex;flex-direction:column;margin-bottom:clamp(40px,6.2vh,56px)}
-/* 두 층(10-29 대표님 「A 목적별 두 층」, 구현명세 5절): 위층은 연락하기, 얇은 선 아래층은 다시 보기. 아래층은 연락처 머리글과 같은 11px 대문자 한 문법이고,
-   링크는 연보라 없이 같은 색에 밑줄로만 알린다(Back to start는 ↑로) */
-.end-info .ei-up{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--nt-line)}
-.end-info .ei-dn{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:16px;font:500 11px/1 var(--f-en);letter-spacing:.08em;text-transform:uppercase;color:var(--nt-3)}
-.end-info .ei-see{display:flex;align-items:center;gap:16px;margin:0}
-.end-info .ei-see i{font-style:normal}
-.end-info .ei-a{color:var(--nt-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(234,235,245,.24);transition:color .2s,text-decoration-color .2s}
-.end-info .ei-a:hover{color:var(--nt-ink);text-decoration-color:currentColor}
-.end-info .ei-a:focus{outline:none}
-.end-info .ei-a:focus-visible{outline:2px solid var(--nt-2);outline-offset:4px;border-radius:2px}
-.end-info .ei-top{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.end-info .ei-top svg{width:11px;height:11px}
-.end-info.on .ei-a{pointer-events:auto}
-.end-info .ei-lead{margin:0;font:500 clamp(18px,1.5vw,22px)/1.1 var(--f-disp);letter-spacing:-.02em;color:var(--nt-ink)}
-.end-info .ei-list{display:flex;gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}
-.end-info .ei-item{display:grid;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:copy}
+/* 끝 화면(macbook.js .end-info). 12-02 대표님 「히어로랑 맞춰야지」: 히어로 C와 같은 격자·글 문법(5-hero-layout.css html[data-hv="c"] .copy)으로 다시 짰다.
+   장면(책상 위 명함·잠든 맥북, scene-web cam.end)은 그대로다. 두 칸 격자: 1줄 작은 머리글 · 2줄 큰 문장(왼쪽)과 연락처 칸(오른쪽) · 3줄 다시 보기 · 4줄 바닥 큰 줄.
+   큰 줄 크기는 macbook.js가 글 영역 폭에 맞춰 넣고, 색은 히어로 이름과 같은 남보라(입체 글자는 이 색을 RGB로만 쓴다). 높이는 보이는 높이(--vvh) */
+.end-info{position:fixed;left:0;right:0;top:0;height:100vh;height:var(--vvh,100svh);box-sizing:border-box;z-index:40;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;
+  padding:calc(32px + env(safe-area-inset-top,0px)) max(32px,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(32px,env(safe-area-inset-left,0px));
+  color:#eef0fa;pointer-events:none;opacity:0;will-change:opacity}
+.end-info .ei-ey{grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;margin:0;font:500 11px/1 var(--f-en);letter-spacing:.08em;text-transform:uppercase;color:rgba(238,240,250,.5)}
+.end-info .ei-ey i{width:5px;height:5px;border-radius:50%;background:var(--dot)}
+.end-info .ei-ey-r{grid-column:2;grid-row:1;justify-self:end;align-self:center;margin:0 48px 0 0;font:500 11px/1 var(--f-en);letter-spacing:.08em;text-transform:uppercase;color:rgba(238,240,250,.5)}
+/* 큰 문장: 히어로 h1과 같은 크기·행간·색, 둘째 줄은 42%. 영어라 서체만 표시 서체 */
+.end-info .ei-lead{grid-column:1;grid-row:2;align-self:center;margin:0;font:500 clamp(52px,5.6vw,92px)/1.02 var(--f-disp);letter-spacing:-.045em;color:#f4f5fb}
+.end-info .ei-lead span{display:block;color:rgba(244,245,251,.42)}
+/* 연락처 칸: 히어로 .hmeta와 같은 폭 300 · 줄 13px · 얇은 선(머리글 칸은 「INSTAGRAM ↗」이 한 줄에 들게 100px). 메일·전화는 누르면 복사, 인스타·링크드인은 바로 열린다 */
+.end-info .ei-list{grid-column:2;grid-row:2;align-self:center;justify-self:end;margin:0 48px 0 0;padding:0;list-style:none;width:300px}
+.end-info .ei-list li{border-top:1px solid rgba(238,240,250,.12)}
+.end-info .ei-list li:last-child{border-bottom:1px solid rgba(238,240,250,.12)}
+.end-info .ei-item{display:grid;grid-template-columns:100px 1fr;align-items:baseline;width:100%;padding:13px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:copy}
 .end-info a.ei-item{cursor:pointer;text-decoration:none}
 .end-info.on .ei-item{pointer-events:auto}   /* 반쯤 넘게 드러났을 때만 누를 수 있다(층은 늘 그려 둔다) */
-.end-info .ei-k{position:relative;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--nt-3)}
-.end-info .ei-ok{position:absolute;left:0;top:0;opacity:0;color:var(--soft);transition:opacity .2s}
+.end-info .ei-k{position:relative;white-space:nowrap;font:500 10.5px/1 var(--f-en);letter-spacing:.1em;text-transform:uppercase;color:rgba(238,240,250,.42)}
+.end-info .ei-ok{position:absolute;left:0;top:0;opacity:0;color:var(--live,#3ccf8e);transition:opacity .2s}
 .end-info .ei-kt{transition:opacity .2s}
 .end-info .ei-item.ok .ei-kt{opacity:0}
 .end-info .ei-item.ok .ei-ok{opacity:1}
-.end-info .ei-v{font-size:16px;line-height:1.2;color:var(--nt-ink);transition:color .2s}
-.end-info .ei-item:hover .ei-v{color:var(--soft)}
-.end-info .ei-item:focus-visible{outline:2px solid var(--soft);outline-offset:4px;border-radius:2px}
-.end-info .ei-mark{grid-row:3;margin:0;font-family:var(--f-disp);font-weight:500;line-height:.78;letter-spacing:-.055em;color:var(--soft);white-space:nowrap;width:max-content}
-/* 두 층 묶음과 큰 줄 사이 56은 글자 윗선(대문자 T 위끝)부터 잰다(구현명세 5절, 1440×900 묶음 y 620–704). 글자 윗선은 줄 상자 위끝보다 0.063em 아래라,
-   그만큼 큰 줄의 행 높이를 줄여 묶음을 내린다. 큰 줄 자체는 바닥에 붙어 있어 자리가 그대로다 */
-.end-info .ei-mark{margin-top:-.063em}
+.end-info .ei-v{font:500 14px/1.4 var(--f-en);color:rgba(244,245,251,.88);transition:color .2s;overflow-wrap:anywhere}
+.end-info .ei-item:hover .ei-v{color:#fff}
+.end-info .ei-item:focus-visible{outline:2px solid rgba(244,245,251,.6);outline-offset:4px;border-radius:2px}
+/* 다시 보기 줄: 히어로 .meta 자리(이름 줄 바로 위)와 같은 11px 대문자. 링크는 밑줄로만 알린다 */
+.end-info .ei-see,.end-info .ei-top{grid-row:3;margin:0 0 28px;font:500 11px/1 var(--f-en);letter-spacing:.08em;text-transform:uppercase;color:rgba(238,240,250,.5)}
+.end-info .ei-see{grid-column:1;display:flex;align-items:center;gap:16px}
+.end-info .ei-see i{font-style:normal}
+.end-info .ei-top{grid-column:2;justify-self:end;margin-right:48px;display:inline-flex;align-items:center;gap:6px}
+.end-info .ei-top svg{width:11px;height:11px}
+.end-info .ei-a{color:rgba(244,245,251,.8);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(234,235,245,.24);transition:color .2s,text-decoration-color .2s}
+.end-info .ei-top.ei-a{text-decoration:none}
+.end-info .ei-a:hover{color:#fff;text-decoration-color:currentColor}
+.end-info .ei-a:focus{outline:none}
+.end-info .ei-a:focus-visible{outline:2px solid rgba(244,245,251,.6);outline-offset:4px;border-radius:2px}
+.end-info.on .ei-a{pointer-events:auto}
+/* 바닥 큰 줄: 히어로 이름(.copy .mark)과 같은 서체·굵기·행간·자간·남보라. 부풀기는 hero.js weightText */
+.end-info .ei-mark{grid-column:1 / -1;grid-row:4;margin:0;font-family:var(--f-disp);font-weight:500;line-height:.78;letter-spacing:-.055em;color:#24223f;white-space:nowrap;width:max-content;justify-self:start}
 .end-info .ei-mark .mk{display:inline-block;text-align:center;transform-origin:50% 80%}
 .end-info .ei-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:820px){
-  .end-info{padding:0 20px calc(22px + env(safe-area-inset-bottom,0px))}
-  .end-info .ei-up{flex-direction:column;align-items:flex-start;gap:16px}
-  .end-info .ei-dn{flex-wrap:wrap;row-gap:12px}
-  .end-info .ei-list{flex-direction:column;gap:10px}
-  .end-info .ei-item{grid-template-columns:84px auto;align-items:baseline;gap:0}
-  .end-info .ei-v{font-size:15px}
+  .end-info{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px))}
+  .end-info .ei-ey-r{display:none}
+  .end-info .ei-lead{grid-row:2;align-self:end;margin-bottom:20px;font-size:clamp(40px,11vw,56px)}
+  .end-info .ei-list{grid-column:1;grid-row:3;justify-self:stretch;width:auto;margin:0 0 20px}
+  .end-info .ei-see{grid-row:4;margin-bottom:12px}
+  .end-info .ei-top{grid-column:1;grid-row:5;justify-self:start;margin:0 0 20px}
+  .end-info .ei-mark{grid-row:6}
 }
 html:not(.stage-on) .end-info{display:none}
 @media (prefers-reduced-motion:reduce){.end-info .ei-a{transition:none}}
@@ -984,6 +1144,13 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
     <p class="intro"><span class="en" lang="en">I'm Chanjun Kwon, a designer who builds with AI. I design brands and ship the product myself. My latest is Kana, a paid AI agent for Mac. Open to full-time roles and projects.</span><span class="ko">AI로 직접 만드는 디자이너 권찬준입니다. 브랜드를 디자인하고 제품까지 만들어 내놓습니다. 최근작은 유료 맥 앱 카나입니다. 채용 제안과 프로젝트 문의를 모두 받습니다.</span></p>
     <p class="meta"><i></i>Open to roles &amp; projects<a class="meta-go" href="https://www.linkedin.com/in/chanjun-kwon-miyajuni/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
     <div class="gate-note"><p class="gn-ko">채용 제안과 프로젝트 문의를 모두 받습니다.</p><div class="gn-act"><a class="gn-btn gn-pri" href="https://www.linkedin.com/in/chanjun-kwon-miyajuni/" target="_blank" rel="noopener">LinkedIn</a><button class="gn-btn" id="mOpen" type="button" aria-controls="mSheet" aria-expanded="false">작업 보기<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <p class="eyebrow-r" aria-hidden="true">Seoul · 2026</p>
+    <dl class="hmeta">
+      <div><dt>Now</dt><dd>카나 — 유료 맥 앱 출시</dd></div>
+      <div><dt>Work</dt><dd>브랜드 · 웹사이트 · 제품</dd></div>
+      <div><dt>Based</dt><dd>서울</dd></div>
+      <div><dt>Status</dt><dd><i></i>채용 · 프로젝트 문의 받는 중</dd></div>
+    </dl>
     <p class="mark" aria-hidden="true">Chanjun Kwon</p>
   </section>
 
@@ -999,11 +1166,11 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
 <section class="work" id="work" aria-label="인스타그램 작업">
   <div class="table">
     <div class="tbar">
-      <span class="ey"><i></i>Selected work · Instagram</span>
+      <span class="ey"><i></i>Selected work</span>
       <span class="r"><span class="cg" role="group" aria-label="Card controls"><button class="cg-b cg-pri" id="flipAll" type="button" aria-pressed="false" aria-label="Flip all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="10" height="13" rx="2"/><path d="M10.5 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5"/><path d="M5 5.5A4.5 4.5 0 0 1 9.5 3M9.5 3 8 1.6M9.5 3 8 4.4"/></svg><span class="cg-t">Show details</span></button><span class="cg-div" aria-hidden="true"></span><button class="cg-b" id="shuffle" type="button" aria-label="Shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c4.5 0 4.5 10 9 10H20M17 14l3 3-3 3M4 17h3.5c1.6 0 2.6-1.3 3.4-3M13.1 10c.8-1.7 1.8-3 3.4-3H20M17 4l3 3-3 3"/></svg><span class="cg-t">Shuffle</span></button><button class="cg-b" id="sort" type="button" aria-pressed="false" aria-label="Sort"><svg class="i-grid" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><svg class="i-scatter" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="7" height="7" rx="1.2" transform="rotate(-14 7 8.5)"/><rect x="13" y="3.5" width="7" height="7" rx="1.2" transform="rotate(10 16.5 7)"/><rect x="8" y="13" width="7" height="7" rx="1.2" transform="rotate(6 11.5 16.5)"/></svg><span class="cg-t">Sort</span></button></span></span>
     </div>
     <div class="tfoot">
-      <p class="tmeta"><span>20 posts · 2026</span><a href="https://instagram.com/chanjun.kwon" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dt"/></svg>@chanjun.kwon ↗</a></p>
+      <p class="tmeta"><span>7 projects · 2026</span><a href="https://instagram.com/chanjun.kwon" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dt"/></svg>@chanjun.kwon ↗</a></p>
       <p class="tmark" aria-hidden="true">Selected Work</p>
     </div>
     <div class="pile" id="pile"></div>
@@ -1052,12 +1219,12 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
   <h2 class="ms-h" lang="en">Work</h2>
   <ul class="ms-list">
     <li><a href="https://heykana.app/story/" target="_blank" rel="noopener"><img src="macbook/thumbs/kana.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>유료 맥 앱 · 출시</em><b lang="en">Kana</b><span>캐릭터 · 제품 디자인 · 모션 페이지</span></span></a></li>
-    <li><a href="web/picketing/v2/" target="_blank" rel="noopener"><img src="macbook/thumbs/picketing.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>클라이언트 작업</em><b lang="en">Picketing</b><span>브랜딩 · 웹사이트 · 디자인 시스템</span></span></a></li>
     <li><a href="https://www.behance.net/gallery/257627663/OURZ-Brand-Identity" target="_blank" rel="noopener"><img src="macbook/thumbs/ourz.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>DIAD 브랜딩 17기 대상</em><b lang="en">OURZ\</b><span>네이밍 · 아이덴티티 · 앱 UI · 캠페인</span></span></a></li>
-    <li><a href="https://kingjesus.kr/" target="_blank" rel="noopener"><img src="macbook/thumbs/bible.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>운영 중 · 월 방문 약 2,000명</em><b lang="en">Bible Typing</b><span>기획 · 디자인 · 개발</span></span></a></li>
-    <li><a href="web/monthlens/PickAds_랜딩/결과물/monthlens_상호작용_모바일.html" target="_blank" rel="noopener"><img src="macbook/thumbs/ml_chat.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>클라이언트 작업</em><b lang="en">Monthlens</b><span>브랜드 랜딩 페이지 2종</span></span></a></li>
     <li><a href="https://www.behance.net/gallery/257308573/bewhysee-BYC-rebranding-%28concept-project%29" target="_blank" rel="noopener"><img src="macbook/thumbs/bewhysee.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>컨셉 리브랜딩</em><b lang="en">bewhysee</b><span>네이밍 · 아이덴티티 · 패키지 · 웹</span></span></a></li>
+    <li><a href="web/picketing/v2/" target="_blank" rel="noopener"><img src="macbook/thumbs/picketing.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>클라이언트 작업</em><b lang="en">Picketing</b><span>브랜딩 · 웹사이트 · 디자인 시스템</span></span></a></li>
+    <li><a href="https://kingjesus.kr/" target="_blank" rel="noopener"><img src="macbook/thumbs/bible.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>운영 중 · 월 방문 약 2,000명</em><b lang="en">Bible Typing</b><span>기획 · 디자인 · 개발</span></span></a></li>
     <li><a href="https://chuckmode.com/app/" target="_blank" rel="noopener"><img src="macbook/thumbs/chuck.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>운영 중</em><b lang="en">CHUCK MODE</b><span>기획 · 디자인 · 개발</span></span></a></li>
+    <li><a href="web/monthlens/PickAds_랜딩/결과물/monthlens_상호작용_모바일.html" target="_blank" rel="noopener"><img src="macbook/thumbs/ml_chat.jpg" alt="" width="640" height="400" loading="lazy"><span class="ms-b"><em>클라이언트 작업</em><b lang="en">Monthlens</b><span>브랜드 랜딩 페이지 2종</span></span></a></li>
   </ul>
   <div class="ms-svc"><p class="ms-ey"><i></i>Services</p><ul><li>브랜드 아이덴티티</li><li>웹사이트 기획 · 디자인 · 구현</li><li>AI 콘텐츠</li></ul></div>
   <div class="ms-ct"><p class="ms-ey"><i></i>Contact</p><p class="ms-big" lang="en">Let's make something.</p>
@@ -1095,12 +1262,18 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
     // 구간별 스크롤 거리(화면 높이의 몇 배가 진행값 1인가). null은 free의 화면 수. 카드 → 맥북 2.5 · 맥북 → 맺음 2.5
     seg: [2.2, 2.5, 2.5],
     notchGain: 1.5,          // 노치 휠 한 칸(약 100px)을 진행값으로 적분할 때의 배율. 빠지면 노치 입력이 NaN이 되어 버려진다(10-21 발견)
-    follow: 11,
-    maxScreensPerSec: 0.9,   // 마우스·트랙패드 입력을 따라갈 때의 최고 속도(스크롤 화면 장/초). 장면 전환(1~1.5장)이 1.1~1.7초 아래로 줄지 않는다              // p가 target을 따라오는 빠르기(1/초, 지수 보간). 120Hz에서 프레임당 약 0.09
-    snapIdleMs: 450,         // 입력이 이만큼 멈추면 스냅을 따진다
-    snapWithin: 0.12, snapMaxScreens: 0.25,   // 마지막 이동 방향 쪽 정거장이 0.12 안(그리고 화면 0.25장 안)이면 마저 붙는다. 되돌리는 쪽으로는 끌지 않는다
+    // 12-02 스크롤 사용감(대표님 「트랙패드가 불편, 속도·가속도가 이상」, 실측): 센 쓸기는 상한 0.9장/초에 걸려 손을 뗀 뒤에도 1.0초를 더 갔고,
+    // 상한이 걸리는 순간 속도가 꺾였다. 구간 길이를 화면 움직임에 맞춰 고르게 한 뒤(world.js)라 상한을 1.5장/초로 올리고 부드럽게(tanh) 건다. 따라오기도 11 → 16
+    follow: 16,              // p가 target을 따라오는 빠르기(1/초, 지수 보간)
+    maxScreensPerSec: 1.5,   // 마우스·트랙패드 입력을 따라갈 때의 최고 속도(스크롤 화면 장/초). 넘치는 만큼은 tanh로 눌러 꺾이지 않게
+    // 12-02: 450ms·화면 0.25장 → 300ms·0.15장. 쓸기가 정거장 조금 앞에서 멈추면 0.45초 서 있다가 혼자 0.25장을 더 가서(실측: 손 뗀 뒤 +0.83초) 손과 따로 놀았다
+    snapIdleMs: 300,         // 입력이 이만큼 멈추면 스냅을 따진다
+    snapWithin: 0.12, snapMaxScreens: 0.15,   // 마지막 이동 방향 쪽 정거장이 0.12 안(그리고 화면 0.15장 안)이면 마저 붙는다. 되돌리는 쪽으로는 끌지 않는다
     snapSec: 0.6,
-    goSec: [1.4, 2.0],       // 키보드·Stage.go: 거리에 비례한 이동 시간(정거장 하나 1.4초, 셋 이상 2초)
+    // 키보드·클릭·장면 점·스냅 이동(12-02): 진행값이 아니라 스크롤 거리(화면 장) 위에서 사인 곡선으로 간다. 시간 = goBase + goPerScreen × 화면 장, goSec 안.
+    // 예전에는 진행값 위의 3차 곡선이라 ↓ 한 번(0→1, 1.4초)의 앞 0.4초·뒤 0.5초는 멈춰 있고 움직임이 0.35초에 몰려 프레임당 270~390px 튀었다
+    // 실측 뒤 조정: 0.42장/초 → 0.5(↓ 0→1 폴더가 날아 나가는 0.7 부근이 프레임당 140~170px였다), 먼 이동(Home) 상한 2.2 → 2.6초
+    goSec: [0.9, 2.6], goBase: 0.55, goPerScreen: 0.5,
     rubber: 0.2,             // 양 끝 고무줄 최대 넘침(진행값)
     touchGlide: 0.32,        // 손가락을 뗄 때 속도를 이어 가는 시간(초). iOS는 관성 이벤트를 보내지 않는다
     wake: 0.5,
@@ -1121,8 +1294,7 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
 
   const state = { p: 0, target: 0, v: 0, dir: 1, station: 'hero', settled: true, input: false };
   let x = 0, target = 0, lastInput = -1e9, snapTimer = 0;
-  let tw = null;                                     // 진행 중인 이동 { from, to, t0, dur } (키보드·Stage.go·스냅·고무줄 되돌림)
-  let fly = 0;                                       // 정거장 점 이동(go follow) 중의 속도 상한(화면 장/초). 0이면 스크롤 기본값(maxScreensPerSec)
+  let tw = null;                                     // 진행 중인 이동 { s0, s1, to, t0, dur, ease } (키보드·Stage.go·스냅·고무줄 되돌림). s는 스크롤 거리(화면 장)
 
   const scenes = [];
   const listeners = { settle: [], station: [] };
@@ -1184,16 +1356,30 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
   }
 
   // a에서 b까지 스크롤 화면 장 수(조각마다 진행값 1의 px가 다르다)
-  const screensBetween = (a, b) => { const lo = Math.min(a, b), hi = Math.max(a, b); let n = 0; pieces().forEach(([p0, p1, L]) => { const o = Math.min(hi, p1) - Math.max(lo, p0); if (o > 0) n += o * L; }); return n / innerHeight; };
-  function tween(to, dur, ease = easeIO){
-    fly = 0;
-    tw = { from: x, to, t0: performance.now(), dur: Math.max(0.05, dur) * 1000, ease };
+  const screensBetween = (a, b) => Math.abs(sOf(b) - sOf(a));
+  // 진행값 ↔ 스크롤 거리(0에서부터 화면 장). 양 끝 너머는 끝 조각 빠르기로 잇는다(고무줄 되돌림)
+  function sOf(v){
+    const ps = pieces(); let s = 0;
+    if (v < 0) return v * ps[0][2] / innerHeight;
+    for (const [a, b, L] of ps) { if (v <= a) break; s += (Math.min(v, b) - a) * L; }
+    if (v > last()) s += (v - last()) * ps[ps.length - 1][2];
+    return s / innerHeight;
+  }
+  function pOfS(S){
+    const ps = pieces(); let s = S * innerHeight;
+    if (s < 0) return s / ps[0][2];
+    for (const [a, b, L] of ps) { const len = (b - a) * L; if (s <= len) return a + s / L; s -= len; }
+    return last() + s / ps[ps.length - 1][2];
+  }
+  // 이동은 스크롤 거리 위에서 곡선을 탄다: 화면이 멈춘 짧은 조각은 빨리, 장면이 움직이는 긴 조각은 천천히 지나 손으로 굴린 것과 같은 결이 된다
+  function tween(to, dur, ease = EASE.glide){
+    tw = { s0: sOf(x), s1: sOf(to), to, t0: performance.now(), dur: Math.max(0.05, dur) * 1000, ease };
   }
   // 입력: 델타(트랙패드 관성 포함)를 target에 연속으로 더한다. 진행 중인 이동은 그 자리에서 손에 넘긴다
   // stop: 휠 쓸기 하나가 정거장을 지나치면 그 정거장에서 멈추고 true를 돌려준다(남은 관성은 onWheel이 버린다)
   function input(px, stop = false){
     if (holds.size || !px) return false;
-    tw = null; fly = 0;
+    tw = null;
     const t0 = target, dir = Math.sign(px), n = dir > 0 ? Math.floor(t0 + 1e-6) + 1 : Math.ceil(t0 - 1e-6) - 1;
     let t1 = advance(t0, px), hit = false;
     if (stop && n >= 0 && n <= last() && (dir > 0 ? t1 >= n : t1 <= n)) { t1 = n; hit = true; }
@@ -1210,19 +1396,18 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
     if (target < 0 || target > last()) { tween(clamp(target, 0, last()), 0.5); return; }
     const n = state.dir > 0 ? Math.ceil(target - 1e-9) : Math.floor(target + 1e-9), d = Math.abs(target - n);
     const lim = Math.min(config.snapWithin, config.snapMaxScreens * innerHeight / pieceLen(n, state.dir > 0 ? -1 : 1));
-    if (d > 1e-4 && d <= lim) tween(n, config.snapSec);
+    if (d > 1e-4 && d <= lim) tween(n, config.snapSec);   // 곡선은 사인(12-02: 3차 곡선은 가운데 빠르기가 평균의 3배)
   }
-  // follow: tween 대신 스크롤과 같은 길(target만 옮기고 지수 보간 + 속도 상한이 p를 끌고 간다). 정거장 점(stations.js)이 쓴다.
-  //  상한은 speed(기본: 스크롤 기본값)에서 시작해, 멀어서 maxSec 안에 못 닿을 때만 그만큼 올린다(끝의 지수 보간 꼬리 약 0.6초를 뺀 시간으로 나눈다)
-  function go(to, { instant = false, sec = 0, ease = 'io', follow = false, maxSec = 3.5, speed = config.maxScreensPerSec } = {}){   // sec·ease: 부르는 쪽이 이동 시간과 곡선을 정할 때(스크롤 화살표)
+  // 12-02: 키보드·장면 점·폴더 클릭·화살표 모두 같은 이동(스크롤 거리 위의 사인 곡선)이다. 예전 follow(지수 보간 + 속도 상한)는 첫 프레임부터
+  //  상한 속도로 튀어 나가고(가속 없음) 끝은 지수 꼬리로 늘어졌다. follow·speed는 옛 호출을 위해 받기만 한다. maxSec는 먼 이동의 시간 상한
+  function go(to, { instant = false, sec = 0, ease = 'glide', follow = false, maxSec = config.goSec[1], speed = 0 } = {}){   // sec·ease: 부르는 쪽이 이동 시간과 곡선을 정할 때
     const i = typeof to === 'number' ? to : config.stations.findIndex(s => s.name === to);
     if (i < 0 || root.classList.contains('gate')) return;   // 휴대폰 안내 중에는 첫 화면에 머문다
     clearTimeout(snapTimer); state.input = false;
     const t = clamp(i, 0, last()); state.dir = Math.sign(t - x) || state.dir;
     if (instant) { tw = null; x = target = t; return; }
     const dist = Math.abs(t - x); if (dist < 1e-4) return;
-    if (follow) { tw = null; fly = Math.max(speed, screensBetween(x, t) / Math.max(0.5, maxSec - 0.6)); target = t; return; }
-    tween(t, sec || clamp(config.goSec[0] + (config.goSec[1] - config.goSec[0]) * (dist - 1) / 2, config.goSec[0], config.goSec[1]), EASE[ease] || easeIO);
+    tween(t, sec || clamp(config.goBase + config.goPerScreen * screensBetween(x, t), config.goSec[0], Math.max(config.goSec[0], maxSec)), EASE[ease] || EASE.glide);
   }
 
   // 휠·트랙패드: 노치 휠 한 칸은 진행값의 작은 걸음(약 100px)이고, 트랙패드는 손과 관성이 그대로 p를 민다.
@@ -1316,7 +1501,7 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
     const dt = Math.min(0.05, deltaMs / 1000), now = performance.now();
     if (tw) {
       const u = clamp((now - tw.t0) / tw.dur, 0, 1);
-      target = tw.from + (tw.to - tw.from) * tw.ease(u);
+      target = u >= 1 ? tw.to : pOfS(tw.s0 + (tw.s1 - tw.s0) * tw.ease(u));
       x = target;                                    // 이징이 곧 움직임이다(지수 보간을 겹치지 않는다)
       if (u >= 1) tw = null;
     } else if (x !== target) {
@@ -1324,10 +1509,10 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
       let step = (target - x) * k;
       // 속도 제한(마우스·트랙패드만): 세게 쓸어도 p는 스크롤 화면 maxScreensPerSec장/초보다 빨리 가지 않는다(10-21 대표님: 장면 전환이 휙휙).
       // 조각마다 진행값 1의 px가 달라, 화면이 멈춘 짧은 조각은 빨리 지나고 장면이 움직이는 긴 조각만 천천히 흐른다. 손가락은 1:1이라 걸지 않는다
-      if (FINE.matches || fly) { const cap = (fly || config.maxScreensPerSec) * innerHeight * dt / pieceLen(x, Math.sign(step)); if (Math.abs(step) > cap) step = Math.sign(step) * cap; }
+      // 12-02: 자르지 않고 tanh로 누른다(상한에 닿는 순간 속도가 꺾이지 않게. 작은 걸음은 거의 그대로)
+      if (FINE.matches) { const cap = config.maxScreensPerSec * innerHeight * dt / pieceLen(x, Math.sign(step)); step = cap * Math.tanh(step / cap); }
       x += step;
       if (Math.abs(target - x) < 1e-4) x = target;
-      if (x === target) fly = 0;
     }
     const moving = x !== px;
     state.v = moving && dt ? (x - (isNaN(px) ? x : px)) / dt : 0;
@@ -1453,7 +1638,7 @@ window.ticker = (() => {
 </script>
 <script>
 (() => {
-  const ITEMS = [{"c": "De-0YR2zdq_", "t": "OURZ\\ — Rebranding", "s": "Brand Identity · Motion · App UI · 3D", "d": "Oct 27, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DeqOA8QT1Lq", "t": "bewhysee — Concept Rebrand", "s": "Brand Identity · Packaging · Campaign · Web", "d": "Oct 19, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DegYwaPzQjM", "t": "OURZ\\ — First Address in Korea", "s": "Brand identity · motion", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DegI_tnTouO", "t": "Monthlens — Interactive Landing Template", "s": "Web Design · Interaction · Chat UI", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DegIk8mzAt-", "t": "Monthlens — Landing Page Template", "s": "Web Design · Landing Page · Dark UI", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "Def2RmSzCky", "t": "BizCopilot — Brand Identity Concept", "s": "Brand Identity · Brand Story · Design System", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DeerEJ0zFCp", "t": "BeCanvas — Behance projects as canvas", "s": "Chrome extension · design and build", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "Ded7nqRTNGB", "t": "Bible Typing — Web Design & Build", "s": "Web Design · Typography · Themes", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DedwSsDTXzT", "t": "A dashboard for looking busy at work", "s": "Web dashboard · UI design · Front-end", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DedZAVnTInU", "t": "Picketing — Design System Concept", "s": "Colour · Typography · Layout · Components", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DedSsqXzPoc", "t": "Picketing — Brand Renewal", "s": "Brand Identity · Character · Design System · Web", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DebPl7vzX5A", "t": "알트먼 형, 혹시 작년 12월에 내 폴더 뒤져 봤어?", "s": "파란색. 눈 두 개. 입 없음. 짧은 팔.", "d": "Oct 13, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DebJVSZigkG", "t": "척모드가 업그레이드됐습니다.", "s": "이제 화면에 보이는 건 전부 눌려요.", "d": "Oct 13, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DeaT8hCCaYm", "t": "픽켓팅 디자인 시스템", "s": "Logo · Colour · Typography", "d": "Oct 12, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "Ddg7YGwkwm_", "t": "전라남도 영암 F1 사업 1조 288억.", "s": "논 한가운데 서킷만 덩그러니.", "d": "Sep 20, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "DdV2wdUk5HR", "t": "토스에 얼굴이 있다면.", "s": "이름은 토비.", "d": "Sep 16, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "DdPNAD7Ezct", "t": "디자인은 문제를 풀어내는 일,", "s": "이번 문제는 게임.", "d": "Sep 13, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "Dc-AJVQzOZl", "t": "일하는 척. 바쁜 척. 주소는 척모드 닷컴.", "s": "chuckmode.com 하나 켜 두면 끝납니다.", "d": "Sep 07, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DcvS6oPk-Ra", "t": "소리 내어 읽어보세요.", "s": "1946년입니다. 그때부터 80년 동안 한국에서 가장 많이", "d": "Sep 01, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "DcIc61UPya-", "t": "“이게 비전공자의 브랜딩 결과물이라고요?😲”", "s": "DIAD 브랜딩 17기 권찬준님의 거주 호스피탈리티 플랫폼 ‘OURZI’ 브랜딩입니다.", "d": "Aug 17, 2026", "k": "Reel", "r": "9/16", "o": "dgodwonchan"}];
+  const ITEMS = [{"c": "DgR-3nKzk4P", "t": "Kana — One line, a whole Tokyo weekend", "s": "Flights · Stay · Calendar · Reminder · Message, in your real Chrome", "d": "Nov 28, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DgQ6Sq2ztIq", "t": "Kana — Desktop Tsūshin", "s": "New face of the week · 142 files into 13 folders, one tap", "d": "Nov 27, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DgPkZ9Cz89Q", "t": "Kana — Meet Kana", "s": "macOS character agent · Asks before it sends", "d": "Nov 27, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "De-0YR2zdq_", "t": "OURZ\\ — Rebranding", "s": "Brand Identity · Motion · App UI · 3D", "d": "Oct 27, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DeqOA8QT1Lq", "t": "bewhysee — Concept Rebrand", "s": "Brand Identity · Packaging · Campaign · Web", "d": "Oct 19, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DegYwaPzQjM", "t": "OURZ\\ — First Address in Korea", "s": "Brand identity · motion", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DegI_tnTouO", "t": "Monthlens — Interactive Landing Template", "s": "Web Design · Interaction · Chat UI", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DegIk8mzAt-", "t": "Monthlens — Landing Page Template", "s": "Web Design · Landing Page · Dark UI", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "Def2RmSzCky", "t": "BizCopilot — Brand Identity Concept", "s": "Brand Identity · Brand Story · Design System", "d": "Oct 15, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DeerEJ0zFCp", "t": "BeCanvas — Behance projects as canvas", "s": "Chrome extension · design and build", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "Ded7nqRTNGB", "t": "Bible Typing — Web Design & Build", "s": "Web Design · Typography · Themes", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DedwSsDTXzT", "t": "A dashboard for looking busy at work", "s": "Web dashboard · UI design · Front-end", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DedZAVnTInU", "t": "Picketing — Design System Concept", "s": "Colour · Typography · Layout · Components", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DedSsqXzPoc", "t": "Picketing — Brand Renewal", "s": "Brand Identity · Character · Design System · Web", "d": "Oct 14, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DebPl7vzX5A", "t": "알트먼 형, 혹시 작년 12월에 내 폴더 뒤져 봤어?", "s": "파란색. 눈 두 개. 입 없음. 짧은 팔.", "d": "Oct 13, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DebJVSZigkG", "t": "척모드가 업그레이드됐습니다.", "s": "이제 화면에 보이는 건 전부 눌려요.", "d": "Oct 13, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DeaT8hCCaYm", "t": "픽켓팅 디자인 시스템", "s": "Logo · Colour · Typography", "d": "Oct 12, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "Ddg7YGwkwm_", "t": "전라남도 영암 F1 사업 1조 288억.", "s": "논 한가운데 서킷만 덩그러니.", "d": "Sep 20, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "DdV2wdUk5HR", "t": "토스에 얼굴이 있다면.", "s": "이름은 토비.", "d": "Sep 16, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "DdPNAD7Ezct", "t": "디자인은 문제를 풀어내는 일,", "s": "이번 문제는 게임.", "d": "Sep 13, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "Dc-AJVQzOZl", "t": "일하는 척. 바쁜 척. 주소는 척모드 닷컴.", "s": "chuckmode.com 하나 켜 두면 끝납니다.", "d": "Sep 07, 2026", "k": "Reel", "r": "9/16", "o": "chanjun.kwon"}, {"c": "DcvS6oPk-Ra", "t": "소리 내어 읽어보세요.", "s": "1946년입니다. 그때부터 80년 동안 한국에서 가장 많이", "d": "Sep 01, 2026", "k": "Carousel", "r": "4/5", "o": "chanjun.kwon"}, {"c": "DcIc61UPya-", "t": "“이게 비전공자의 브랜딩 결과물이라고요?😲”", "s": "DIAD 브랜딩 17기 권찬준님의 거주 호스피탈리티 플랫폼 ‘OURZI’ 브랜딩입니다.", "d": "Aug 17, 2026", "k": "Reel", "r": "9/16", "o": "dgodwonchan"}];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (document.documentElement.classList.contains('still')) return;
   const work = document.getElementById('work'), table = work.querySelector('.table'), pile = document.getElementById('pile'), sortBtn = document.getElementById('sort');
@@ -1482,7 +1667,8 @@ window.ticker = (() => {
   // 해시로 다른 정거장에 바로 들어오면 첫 순간 p=0이라 카드 더미가 비쳤다가 사라진다: 그때는 전환 없이 처음부터 감춘다
   if (STAGE && location.hash.length > 1) { peek.style.transition = 'none'; peek.classList.add('gone'); peek.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { peek.style.transition = ''; })); }
   else peekState();
-  peek.addEventListener('click', () => STAGE ? Stage.go(Math.min(Stage.config.stations.length - 1, Math.floor(Stage.state.p + 0.04) + 1), { sec: 3.2, ease: 'glide' }) : work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+  // 12-02 스크롤 사용감: 3.2초 고정 → 키보드와 같은 이동(스크롤 거리 위 사인 곡선이라 휙 넘어가지 않는다)
+  peek.addEventListener('click', () => STAGE ? Stage.go(Math.min(Stage.config.stations.length - 1, Math.floor(Stage.state.p + 0.04) + 1)) : work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
   const N = ITEMS.length;
   // 모바일 세로 책상(10-21 대표님 선택, 16_모바일_연출 3항): 무대 + 820 이하. 데스크톱 흩뿌림·조작은 그대로다
   const MOB = () => STAGE && innerWidth <= 820;
@@ -2037,12 +2223,134 @@ window.ticker = (() => {
     else if (u <= 0) { fold = null; dealtAt = performance.now(); }
     wake();
   };
+  // ── 부채꼴(Arc Focus Carousel, 12-02 대표님 선택 레퍼런스 그대로) ──
+  // 데스크톱 무대에서만 켠다(모바일 세로 책상은 이번 범위 밖, 그대로). 수치는 레퍼런스 패널 값.
+  // 연결: 명함이 더미를 치는 0.5부터 0.78까지 더미가 원 중심 쪽에서 부채꼴 자리로 펼쳐지고(스크롤에 묶임, 되감으면 다시 더미),
+  // 맥북으로 떠날 때(1.04~1.15, scene-table의 접기 구간) 같은 길로 더미로 접힌다. 그 뒤 불 끄기·고개 들기는 그대로
+  const ARCON = () => STAGE && !MOB();
+  const AP = { radius: .49, spacing: 21.5, arcTop: .27, reach: 4, cardWidth: .132, activeScale: 1.34, inactiveScale: .86, inactiveOpacity: .92, duration: 720 };
+  // 부채꼴 순서: 프로젝트끼리 붙인다(카드 번호 = ITEMS 번호)
+  const AORD = [0, 1, 2, 3, 5, 22, 4, 6, 7, 8, 9, 10, 11, 15, 20, 13, 12, 16, 14, 17, 18, 19, 21];
+  const PROJ = [['Kana', 3], ['OURZ\\', 3], ['bewhysee', 1], ['Monthlens', 2], ['BizCopilot', 1], ['BeCanvas', 1], ['Bible Typing', 1], ['CHUCK MODE', 3], ['Picketing', 3], ['Notes', 5]];
+  const projAt = []; { let k = 0; PROJ.forEach(([n, c], g) => { for (let j = 0; j < c; j++) projAt[k++] = g; }); }
+  const slotOf = new Map(AORD.map((i, k) => [i, k]));
+  const AN = AORD.length;
+  const headOf = k => { const it = ITEMS[AORD[k]], g = PROJ[projAt[k]][0]; if (g === 'Notes') return { t: it.t, s: it.s }; const m = it.t.split(' — '); return { t: g, s: (m.length > 1 ? m[1] : it.t) + ' · ' + it.s }; };
+  let apos = 9, aidx = 9, aanim = null, aspread = -1, aHold = 0;
+  const AW = () => TW * 0.8;                       // 레퍼런스 무대 폭(조절판을 뺀 폭)에 맞춘 기준 폭
+  const ease4 = t => 1 - Math.pow(1 - t, 4), sm = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const geo = () => { const R = AP.radius * AW(), apexY = (AP.arcTop + .045) * TH; return { R, cy: apexY + R, cx: TW / 2 }; };
+  const slot = (k, pos) => {
+    const d = k - pos, ad = Math.abs(d), g = geo(), kk = Math.min(1, ad);
+    const a = Math.max(-(AP.reach + 1), Math.min(AP.reach + 1, d)) * AP.spacing * Math.PI / 180;   // 보이지 않을 바깥 카드는 한 칸 밖까지만 간다
+    let op = 1 + (AP.inactiveOpacity - 1) * kk; if (ad > AP.reach) op *= Math.max(0, 1 - (ad - AP.reach));
+    return { a, ad, op, s: (AP.activeScale + (AP.inactiveScale - AP.activeScale) * kk) * AP.cardWidth * AW() / cw, ...g };
+  };
+  // 글 묶음: 원 중심 쪽(더미가 있던 자리)에 제목 · 설명 · Instagram · 몇 번째 · 프로젝트 이름
+  const info = document.createElement('div'); info.className = 'arcinfo';
+  info.innerHTML = `<p class="ai-n"></p><div class="ai-t"><button class="ai-a" data-d="-1" aria-label="이전"><svg viewBox="0 0 12 12"><path d="M7.5 2 3.5 6l4 4"/></svg></button><h3></h3><button class="ai-a" data-d="1" aria-label="다음"><svg viewBox="0 0 12 12"><path d="M4.5 2l4 4-4 4"/></svg></button></div><p class="ai-s"></p><a class="ai-ig" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a><div class="ai-p"></div>`;
+  table.appendChild(info);
+  const [aiN, aiH, aiS, aiIG, aiP] = ['.ai-n', 'h3', '.ai-s', '.ai-ig', '.ai-p'].map(q => info.querySelector(q));
+  let k0 = 0; PROJ.forEach(([n, c]) => { const from = k0; k0 += c; const b = document.createElement('button'); b.innerHTML = `${n}${c > 1 ? `<sup>${c}</sup>` : ''}`; b.onclick = () => { const at = aidx - from; aGo(at >= 0 && at < c ? from + (at + 1) % c : from); }; aiP.appendChild(b); });
+  info.querySelectorAll('.ai-a').forEach(b => b.onclick = () => aGo(aidx + +b.dataset.d));
+  const aText = k => { const h = headOf(k); aiH.textContent = h.t; aiH.classList.toggle('ko', /[가-힣]/.test(h.t)); aiS.textContent = h.s; aiN.textContent = `${String(k + 1).padStart(2, '0')} / ${AN}`;
+    [...aiP.children].forEach((b, g) => b.classList.toggle('on', g === projAt[k])); };
+  let txtT = 0;
+  const aChange = k => { aiIG.href = `https://www.instagram.com/p/${ITEMS[AORD[k]].c}/`; info.classList.add('chg'); clearTimeout(txtT); txtT = setTimeout(() => { aText(k); info.classList.remove('chg'); }, AP.duration * .5); };
+  const aGo = k => { k = Math.max(0, Math.min(AN - 1, Math.round(k))); if (k !== aidx) { cards.forEach(c => { if (c.flT) setFlip(c, false); }); aChange(k); } aidx = k; aanim = { from: apos, to: k, t0: performance.now() }; Stage.ticker.wake && Stage.ticker.wake(); };
+  aText(aidx); aiIG.href = `https://www.instagram.com/p/${ITEMS[AORD[aidx]].c}/`;
+  // 펼침 정도(스크롤 진행값의 순수 함수): 0 = 더미, 1 = 부채꼴
+  const spreadOf = p => p <= 1 ? sm((p - 0.5) / 0.36) : 1 - sm((p - 1.04) / 0.11);   // 펼치기는 명함이 미끄러져 멈추는 0.86까지(스크롤 약 1.2장)
+  const pileAt = (c, k) => ({ x: TW / 2 - k * 1.2, y: pileY() + k * 1.6, r: (k ? c.j1 * 3 : 0) * Math.PI / 180 });
+  let pileMap = null;
+  function arcTick(){
+    if (!ARCON()) { table.classList.remove('arc'); return; }
+    table.classList.add('arc');
+    const p = Stage.state.p, u = spreadOf(p), now = performance.now();
+    if (aanim) { const t = Math.min(1, (now - aanim.t0) / AP.duration); apos = aanim.from + (aanim.to - aanim.from) * ease4(t); if (t >= 1) { apos = aanim.to; aanim = null; } }
+    const ui = Math.max(0, Math.min(1, (u - 0.75) / 0.25)) * (p <= 1 ? 1 : Math.max(0, 1 - (p - 1.02) / 0.06));
+    info.style.opacity = ui.toFixed(3); info.style.visibility = ui < .01 ? 'hidden' : '';
+    if (u <= 0) {
+      // 접혀 더미가 되면 마지막으로 보던 카드가 맨 위에 온다(되감아 다시 펼칠 때도 그 카드부터)
+      if (aspread !== 0) { aspread = 0; pileMap = null; dealt = false; regather(); cards.forEach(c => { c.sz = 1; c.el.style.removeProperty('--aop'); }); restack(); wake(); }
+      return;
+    }
+    // 다 펼쳐진 동안에는 더미 자리를 버려 둔다: 나갈 때(p>1) 다시 잡으면서 보던 카드를 맨 위 자리로 올린다(다 펼친 자리는 더미 자리와 상관없어 튀지 않는다)
+    if (u >= 1) pileMap = null;
+    if (!pileMap) { if (p > 1) { const act = cards[AORD[aidx]]; order = order.filter(c => c !== act); order.push(act); } pileMap = new Map(); order.slice().reverse().forEach((c, k) => pileMap.set(c, pileAt(c, k))); }
+    dealt = true; aspread = u;
+    cards.forEach(c => {
+      const k = slotOf.get(c.i), sl = slot(k, apos), pa = pileMap.get(c);
+      // 더미 → 부채꼴: 원 중심을 축으로 반지름이 늘고 각도가 벌어진다. 가운데 카드부터, 바깥 카드일수록 조금 늦게
+      const e = sm(u * 1.25 - Math.min(sl.ad, AP.reach + 1) * 0.05);   // 처음과 끝이 모두 느린 곡선: 스크롤을 넘기는 첫 순간에 카드가 튀지 않는다
+      const r0 = sl.cy - pa.y, rr = r0 + (sl.R - r0) * e, aa = sl.a * e;
+      c.x = sl.cx + rr * Math.sin(aa) + (pa.x - sl.cx) * (1 - e); c.y = sl.cy - rr * Math.cos(aa);
+      c.r = pa.r + (sl.a - pa.r) * e; c.sz = 1 + (sl.s - 1) * e;
+      c.vx = c.vy = c.vr = 0; c.home = null; c.toss = 0;
+      const eo = sl.ad > AP.reach ? Math.min(1, e * 2) : e;   // 보이지 않게 될 바깥 카드는 반쯤 가서 이미 사라진다
+      c.el.style.setProperty('--aop', (1 + (sl.op - 1) * eo).toFixed(3));
+      c.el.style.zIndex = 200 - Math.round(sl.ad * 4);
+      c.el.style.visibility = 1 + (sl.op - 1) * eo < .01 ? 'hidden' : '';
+    });
+    wake();
+  }
+  // 12-02: 인스타그램 23장 부채꼴은 목차(arc-index.js, 맥북 프로젝트 7장)로 바뀌었다. 이 부채꼴은 돌리지 않고, 쏟기·모으기는 계속 막아 둔다
+  info.style.display = 'none';
+  // 손: 부채꼴이 다 펼쳐졌을 때만. 끌면 넘기고, 가운데 카드를 누르면 뒤집고, 다른 카드를 누르면 그 카드로
+  const stepPx = () => AP.radius * AW() * AP.spacing * Math.PI / 180;
+  let ad0 = null;
+  table.addEventListener('pointerdown', ev => {
+    if (!ARCON() || aspread < 1 || ev.button > 0 || ev.target.closest('a,button')) return;
+    ev.stopPropagation(); ev.preventDefault();
+    const cel = ev.target.closest('.pc'), c = cel && cards.find(x => x.el === cel);
+    if (!Stage.held(aHold)) aHold = Stage.hold('arc');
+    const [px] = local(ev);
+    ad0 = { x: px, sx: ev.clientX, sy: ev.clientY, p0: apos, moved: 0, lx: px, lt: performance.now(), v: 0, c, id: ev.pointerId };
+    table.setPointerCapture(ev.pointerId); aanim = null;
+  }, true);
+  table.addEventListener('pointermove', ev => {
+    if (!ad0 || ev.pointerId !== ad0.id) return;
+    const [px] = local(ev), now = performance.now();
+    ad0.v = ad0.v * .6 + ((px - ad0.lx) / Math.max(8, now - ad0.lt)) * .4; ad0.lx = px; ad0.lt = now;
+    ad0.moved = Math.max(ad0.moved, Math.abs(px - ad0.x)); if (ad0.moved < 4) return;
+    apos = Math.max(-.35, Math.min(AN - .65, ad0.p0 - (px - ad0.x) / stepPx()));
+    const near = Math.max(0, Math.min(AN - 1, Math.round(apos))); if (near !== aidx) { aidx = near; aChange(near); }
+  }, true);
+  const aUp = ev => {
+    if (!ad0 || ev.pointerId !== ad0.id) return; const d = ad0; ad0 = null;
+    if (aHold) { Stage.release(aHold); aHold = 0; }
+    if (d.moved < 4) {
+      let c = d.c;
+      if (!c) { let bd = 1e9; cards.forEach(x => { if (x.el.style.visibility === 'hidden') return; const r = x.el.getBoundingClientRect(), dx = r.x + r.width / 2 - d.sx, dy = r.y + r.height / 2 - d.sy, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; c = x; } });
+        if (c) { const r = c.el.getBoundingClientRect(); if (Math.sqrt(bd) > Math.max(r.width, r.height) * .75) c = null; } }
+      if (!c) return;
+      const k = slotOf.get(c.i); if (k === aidx) { setFlip(c, !c.flT); wake(); } else aGo(k);
+      return;
+    }
+    aGo(apos - Math.max(-5, Math.min(5, d.v * 220 / stepPx())));
+  };
+  table.addEventListener('pointerup', aUp, true); table.addEventListener('pointercancel', aUp, true);
+  // 트랙패드 좌우 쓸기(무대는 가로 휠을 받지 않는다) · ←/→ · Home/End: 카드 정거장에 있을 때만
+  const atWork = () => ARCON() && aspread >= 1 && Math.abs(Stage.state.p - 1) < 0.03;
+  let wT = 0;
+  addEventListener('wheel', ev => {
+    if (!atWork() || ev.ctrlKey || ev.metaKey || Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
+    ev.preventDefault(); aanim = null;
+    apos = Math.max(-.35, Math.min(AN - .65, apos + ev.deltaX / stepPx()));
+    const near = Math.max(0, Math.min(AN - 1, Math.round(apos))); if (near !== aidx) { aidx = near; aChange(near); }
+    clearTimeout(wT); wT = setTimeout(() => aGo(apos), 120);
+  }, { passive: false });
+  addEventListener('keydown', ev => {
+    if (!atWork() || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const m = { ArrowLeft: aidx - 1, ArrowRight: aidx + 1 }[ev.key]; if (m === undefined) return;
+    ev.preventDefault(); aGo(m);
+  });
   window.Table = {
-    deal(){ if (sorted) return; deal(); wake(); },
-    gather(){ if (drag) return; fold = null; unsort(); regather(); wake(); },
-    fold: foldTo,
-    get folding(){ return !!fold; },
-    get dealt(){ return dealt; },
+    deal(){ if (ARCON()) return; if (sorted) return; deal(); wake(); },
+    gather(){ if (ARCON()) return; if (drag) return; fold = null; unsort(); regather(); wake(); },
+    fold(u){ if (ARCON()) return; foldTo(u); },
+    get folding(){ return !ARCON() && !!fold; },
+    get dealt(){ return ARCON() ? aspread > 0 : dealt; },
     get pileAt(){ return { x: TW / 2, y: pileY() }; },          // 한 벌이 놓이는 자리(테이블 좌표)
   };
 })();
@@ -2238,7 +2546,17 @@ window.ticker = (() => {
 
   // 책상 위 명함 자세(hero 층 좌표: x 오른쪽, z 시청자 쪽). 사용자가 S1에서 옮기거나 뒤집으면 여기 남고, 착지 경로의 끝이 된다
   const desk = { x: 0, z: 0, b: 186 * Math.PI / 180, f: 0, ft: 0, vf: 0, vx: 0, vz: 0, vb: 0, moved: false, ck: 0, fk: 0, vk: 1, ek: 0 };
+  // 12-02 스크롤 사용감: geo()는 매 프레임(pose) 불리는데 offsetHeight 등이 배치를 강제 계산해 히어로 쓸기 중 프레임의 27%가 25ms를 넘었다(1회 약 3.4ms).
+  // 값은 배치(창 크기·책상 깊이)에만 달려 있으므로 창 크기·책상 깊이가 바뀌거나 load·글꼴 준비 때만 다시 잰다
+  let geoC = null, geoK = '';
   const geo = () => {
+    const Wd = Stage.world && Stage.world.dims, k = innerWidth + 'x' + innerHeight + ':' + (Wd && Wd.Dt);
+    if (!geoC || geoK !== k) { geoC = geoRaw(); geoK = k; }
+    return geoC;
+  };
+  const geoDrop = () => { geoC = null; };
+  addEventListener('resize', geoDrop); addEventListener('load', geoDrop); if (document.fonts) document.fonts.ready.then(geoDrop);
+  const geoRaw = () => {
     const tb = document.querySelector('#work .table'), Wd = Stage.world && Stage.world.dims;
     const Hw = heroLayer.parentElement.offsetHeight || innerHeight, Dt = (Wd && Wd.Dt) || innerHeight;
     const tl = tb ? tb.offsetLeft : 0, TW = tb ? tb.clientWidth : innerWidth;
@@ -2274,6 +2592,9 @@ window.ticker = (() => {
   const SPIN = () => innerWidth > 820 ? -0.14 - 2 * (186 * Math.PI / 180 - Math.PI) : 0.14;   // 귀퉁이로 밀리며 도는 각도. 데스크톱은 오른쪽(186° + 0.14)의 거울각(180° 기준)에 닿게 반대로 돈다
   const sideCorner = g => {
     const a = desk.b + SPIN(), bh = g.hw * Math.abs(Math.cos(a)) + g.hh * Math.abs(Math.sin(a));
+    // 부채꼴(12-02): 위쪽 가운데와 양옆 아래는 카드 자리라, 비어 있는 오른쪽 위 귀퉁이(카드 버튼이 있던 자리)에 쉰다
+    // 목차 폴더(12-02): 사원증은 00 폴더 쪽으로 미끄러지고, 그 주머니에 꽂힌다(folder-index.js가 넘겨받는다)
+    if (innerWidth > 820 && window.Index && Index.badgeSpot) { const sp = Index.badgeSpot; return { x: g.tl + sp.x, z: sp.y }; }
     if (innerWidth > 820) { const mk = document.querySelector('#work .tmark'), r = mk ? mk.offsetLeft + mk.offsetHeight : 0; return { x: g.tl + r + 24 + bh, z: g.zMeta }; }
     return { x: g.tl + g.TW - 16 - bh, z: g.zMeta };
   };
@@ -2828,8 +3149,10 @@ window.ticker = (() => {
     };
     return { id, set };
   }
-  // 파도(10-21 대표님 「이름이 3D라는 힌트가 없어. 호버 없이도 한 번씩 파도타기처럼」): wave면 첫 화면에 머무는 동안 6~8초마다
-  // 부풀기 마루(글자 2~3개 폭)가 왼쪽에서 오른쪽으로 한 번 지나간다. 커서가 이름 근처에 있거나 2초 안에 있었으면 쉰다
+  // 파도(10-21 대표님 「이름이 3D라는 힌트가 없어. 호버 없이도 한 번씩 파도타기처럼」): wave면 그 화면에 머무는 동안
+  // 부풀기 마루(글자 2~3개 폭)가 왼쪽에서 오른쪽으로 한 번 지나간다. 커서가 이름 근처에 있거나 2초 안에 있었으면 쉰다.
+  // 12-02 대표님 「풍선 효과가 더 자주 나왔으면, 사람들이 호버를 안 할 수도 있다」: 6~8초 → 3.2~4.2초마다(파도 1.7초 + 쉼 1.5~2.5초),
+  // 화면이 드러나면 0.7초 뒤 첫 파도. 맺음 큰 줄(「Thanks for watching.」)에도 같은 파도. wave = true(히어로: 첫 화면에 있을 때) 또는 함수(그 화면이 다 드러났는가)
   function weightText(mark, isOn, cardOn, wave){
     if (!mark || reduce) return;
     const W0 = 500, W1 = 600, txt = mark.textContent; mark.textContent = '';
@@ -2904,9 +3227,21 @@ window.ticker = (() => {
       if (gl) Inflate3D.frame(mark, ls.map(l => l.shown && l.shown !== '-' ? Math.max(0, l.k) : 0), busy);   // 출렁이는 동안(파도 포함)은 경로 추적을 쌓지 않는다
       const moved = p && (Math.abs(p[0] - lx) > 0.3 || Math.abs(p[1] - ly) > 0.3); if (p) { lx = p[0]; ly = p[1]; }
       idle = busy || moved ? 0 : idle + 1;
-      if (idle < 20) raf = requestAnimationFrame(step); else lt = 0;
+      if (idle < 20) raf = sched(); else lt = 0;
     };
-    function kick(){ idle = 0; if (!raf) raf = requestAnimationFrame(step); }
+    // 12-02 스크롤 사용감: 따로 건 rAF는 무대 ticker(장면이 transform을 쓴다) 뒤에 돌아, 아래 글자·명함 자리 읽기가 매번 배치를 강제 계산했다(1회 약 9ms).
+    // GSAP ticker 맨 앞에서 한 번 돌리면 지난 프레임 배치 그대로 읽는다(쓰기는 그 뒤 장면들과 같은 프레임)
+    //  12-02 고침: 처음에는 부를 때마다 ticker 맨 앞에 일회용 처리기를 넣었는데, step이 다시 예약하면 같은 프레임 안에서 곧바로 또 불려
+    //  커서가 이름 위에 있으면(파도가 바빠 idle이 0으로 돌아감) 한 프레임이 끝나지 않았다(대표님 「히어로에서 버벅이고 스크롤이 안 된다」).
+    //  맨 앞 처리기는 하나만 두고, 예약은 깃발만 세운다(다음 프레임에 한 번)
+    let want = false, preOn = false;
+    function sched(){
+      if (!window.gsap) return requestAnimationFrame(step);
+      want = true;
+      if (!preOn) { preOn = true; gsap.ticker.add(() => { if (!want) return; want = false; step(); }, false, true); }
+      return 1;
+    }
+    function kick(){ idle = 0; if (!raf) raf = sched(); }
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) { px = e.clientX; py = e.clientY; haveP = true; } kick(); }, { passive: true });
     // 터치(10-21): 명함은 줄에 매달려 이름까지 내려오지 못하므로, 손가락이 닿아 있는 동안은 손가락 밑 글자가 부푼다. 떼면 바람이 빠진다
     addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { px = e.clientX; py = e.clientY; haveP = true; kick(); } }, { passive: true });
@@ -2918,16 +3253,23 @@ window.ticker = (() => {
     if (wave) {
       // 데스크톱은 첫 파도를 WebGL 입체로 보이려고 로드 직후 미리 깨우고, 거리장이 준비될 때까지(최대 2.5초 더) 기다린다
       const gl3 = () => fine && window.Inflate3D && window.WebGL2RenderingContext;
-      if (window.Hero) Hero.wave = () => { wv0 = performance.now(); kick(); };   // 검수용: 파도 한 번 바로
+      if (window.Hero && wave === true) Hero.wave = () => { wv0 = performance.now(); kick(); };   // 검수용: 파도 한 번 바로(히어로 이름)
+      const GAP = () => 3200 + Math.random() * 1000;
+      let nextAt = 0;
       const tryWave = () => {
-        const calm = isOn() && ct === 0 && !document.hidden && performance.now() - nearT > 2000;
-        if (calm && !wv0) { wv0 = performance.now(); kick(); }
-        setTimeout(tryWave, 6000 + Math.random() * 2000);
+        const now = performance.now(), here = isOn() && (wave === true ? ct === 0 : wave()) && !document.hidden;
+        if (!here) nextAt = 0;
+        else if (!nextAt) nextAt = now + 700;                                   // 막 드러났다: 곧 첫 파도
+        else if (now >= nextAt && !wv0) {
+          if (now - nearT > 2000) { wv0 = now; kick(); nextAt = now + GAP(); }  // 커서가 이름을 만지고 있으면 미룬다
+          else nextAt = nearT + 2000;
+        }
+        setTimeout(tryWave, 250);
       };
       const first = () => {
         if (gl3()) Inflate3D.warm();
         const t0 = performance.now();
-        const wait = () => (!gl3() || (Inflate3D.ok && Inflate3D.has(mark)) || performance.now() - t0 > 2500) ? tryWave() : setTimeout(wait, 150);
+        const wait = () => (!gl3() || (Inflate3D.ok && (wave !== true || Inflate3D.has(mark))) || performance.now() - t0 > 2500) ? tryWave() : setTimeout(wait, 150);
         setTimeout(wait, 1500);
       };
       if (document.readyState === 'complete') first(); else addEventListener('load', first, { once: true });
@@ -2936,10 +3278,20 @@ window.ticker = (() => {
   { const hm = document.querySelector('.copy .mark'); if (hm) hm.addEventListener('mk-fit', () => { if (innerWidth <= 820) resize(); }); }   // 세로 화면 이름 크기·목줄 길이는 이름 폭에 달려 있다
   // 무대에서 벽을 넘어가면(ct 1) hero 층이 아직 화면에 걸려 있어도 이름은 끈다: 맥북 WebGL과 함께 돌지 않게 이름 WebGL을 바로 재운다
   weightText(document.querySelector('.copy .mark'), () => heroIn && !(STG && ct >= 1), () => (drag || press) && ct === 0, true);
-  if (window.Hero) Hero.weightText = (el, isOn) => weightText(el, isOn, () => false);
+  if (window.Hero) Hero.weightText = (el, isOn, wave) => weightText(el, isOn, () => false, wave);
 
   new IntersectionObserver(es => { const e = es[es.length - 1]; heroIn = e.isIntersecting && e.intersectionRatio > 0; if (heroIn) wakeBadge(); }, { threshold: [0, 0.001] }).observe(hero);
-  addEventListener('scroll', () => { if (STG && ct >= 1) return; const r = hero.getBoundingClientRect(); heroIn = r.bottom > 0 && r.top < innerHeight; if (heroIn) wakeBadge(); }, { passive: true });   // 관찰자가 늦을 때를 위한 보조. 벽을 넘어간 뒤(무대 ct 1)에는 world.js가 보내는 scroll마다 배치를 강제하지 않게 건너뛴다(bizcopilot 측정 40ms)
+  // 12-02 스크롤 사용감: 무대에서는 world.js가 p가 바뀌는 프레임마다 scroll을 보내는데, 장면들이 transform을 쓴 직후라 여기 읽기가 배치를 강제 계산했다(1회 약 3.4ms).
+  // 무대에서는 다음 GSAP ticker 맨 앞(지난 프레임 배치 그대로)에서 한 번만 읽는다
+  const heroChk = () => { const r = hero.getBoundingClientRect(); heroIn = r.bottom > 0 && r.top < innerHeight; if (heroIn) wakeBadge(); };
+  //  (ticker 도는 중에 맨 앞에 처리기를 끼우면 GSAP 목록이 밀려 같은 프레임에 다른 처리기가 두 번 돈다: 맨 앞 처리기는 하나만 두고 깃발만 세운다)
+  let heroChkQ = false;
+  if (STG && window.gsap) gsap.ticker.add(() => { if (!heroChkQ) return; heroChkQ = false; heroChk(); }, false, true);
+  addEventListener('scroll', () => {
+    if (STG && ct >= 1) return;
+    if (!(STG && window.gsap)) { heroChk(); return; }
+    heroChkQ = true;
+  }, { passive: true });   // 관찰자가 늦을 때를 위한 보조. 벽을 넘어간 뒤(무대 ct 1)에는 world.js가 보내는 scroll마다 배치를 강제하지 않게 건너뛴다(bizcopilot 측정 40ms)
   ['pointerdown', 'pointermove'].forEach(t => hero.addEventListener(t, wakeBadge, { capture: true, passive: true }));
   addEventListener('resize', wakeBadge);
   ['toBack', 'toFront'].forEach(id => document.getElementById(id).addEventListener('click', wakeBadge));
@@ -3068,7 +3420,8 @@ window.ticker = (() => {
   const btns = [...nav.querySelectorAll('button')];
   // 점 이동은 스크롤과 같은 길로 간다(10-30 대표님 「스크롤처럼 연속된 움직임이 아니라 휙 가버림」): Stage.go follow. 가까우면 1.15화면/초(스크롤 0.9보다 조금 빠르게, 10-30 대표님 「굼떠 아주 살짝」),
   // 멀면 3초 안에 닿을 만큼만 상한을 올린다. 키보드·스크롤·goSec 기본값은 그대로
-  const go = b => { const i = +b.dataset.i; if (Math.abs(i - Stage.state.p) < 1e-3) return; Stage.go(i, { follow: true, maxSec: 3, speed: 1.15 }); };
+  // 12-02 스크롤 사용감: follow(첫 프레임부터 상한 속도, 끝은 지수 꼬리) 대신 키보드·폴더 클릭과 같은 이동(stage.js go)
+  const go = b => { const i = +b.dataset.i; if (Math.abs(i - Stage.state.p) < 1e-3) return; Stage.go(i); };
   nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b); });
   // 무대 키보드(stage.js)가 스페이스를 다음 정거장으로 쓰므로, 점에 초점이 있을 때의 스페이스·엔터는 여기서 받고 무대로 넘기지 않는다
   nav.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; const b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); go(b); });
@@ -3120,7 +3473,7 @@ window.ticker = (() => {
   const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const lampI = r => r >= 1 ? 0 : (1 + r * r / 2.56) ** -2 * (1 - sstep(0.3, 0.98, r));   // 가운데 r<0.3은 거의 흰 책상, 그 밖에서 분명하게 떨어진다
   lampEl.style.background = 'radial-gradient(closest-side,' + Array.from({ length: 17 }, (_, i) => `rgba(255,255,255,${lampI(i / 16).toFixed(3)}) ${(i / 16 * 100).toFixed(1)}%`).join() + ')';
-  const T1 = 0.24;                                   // work 정거장의 방 밝기(dk): 흰 방에서 남보라 밤색 쪽으로 24%
+  const T1 = 0.05;   // 12-02 목차 A안(레퍼런스 무대): 카드 정거장은 밝은 회색 무대라 방을 거의 어둡히지 않는다(전 0.24). 맥북 쪽 어둠은 그대로                                   // work 정거장의 방 밝기(dk): 흰 방에서 남보라 밤색 쪽으로 24%
   const lampOn = p => p <= 1 ? ease((p - 0.18) / 0.52) : 1 - ease((p - 1.25) / 0.35);   // 11-30: 맥북으로 갈 때 불이 더 빨리 꺼진다(아래 toneOf와 같은 구간)
   const LP = { cx: 0, cz: 0, rx: 1, rz: 1 };
   let poolS = '';
@@ -3146,8 +3499,24 @@ window.ticker = (() => {
     // 히어로 앞 정지(0~0.18, 명함 흔들림과 집게만 움직인다)는 데스크톱에서 화면 0.15장으로 줄인다(10-30 대표님: 히어로에서 내려갈 때 딜레이)
     // 맥북에서 물러나는 앞쪽(web~web+0.35, 카메라가 맺음 자리로 가고 패널이 사라진다)은 데스크톱에서 화면 1.6장(원래 0.875장)으로 늘린다(10-30 대표님: 조금만 쓸어도 마무리로 넘어간다)
     // 카드가 접히는 1.04~1.15(scene-table)는 화면 0.6장으로 늘린다(10-30 대표님: 카드가 너무 확 접힌다). 앞뒤 조각은 원래 빠르기(0.25에 0.3장)
-    const fold = [[1, 1.04, 0.048], [1.04, 1.15, 0.6], [1.15, BR, 0.12]];
-    Stage.config.split = (W.mobile ? [] : [[0, 0.18, 0.15]]).concat(a ? [[1, 1 + a, (W.Dt - W.H) / W.H], [1 + a, BR, 0.3]] : fold).concat(W.mobile ? [] : [[E - 1, E - 0.65, 1.6]]).concat([[E - 0.65, E, 0.5]]);
+    // 12-02 목차 폴더판(대표님 「휙 가버린다」, 실측: 1.0~1.25는 아무것도 안 움직이는데 화면 0.77장, 카메라가 드는 1.4~1.5는 첫 화면 전환의 2.2배 빠르기):
+    // 폴더는 접히지 않으므로 숨은 0.25장으로 줄이고, 카메라가 오른쪽으로 미끄러지며 고개를 드는 1.25~1.65에 2.2장을 준다(첫 화면 전환과 같은 빠르기)
+    // 12-02 「카드에서 맥북까지 스크롤 너무 길어」: 합계 약 3.3장 → 2.4장(첫 화면 → 폴더 2.2장과 비슷하게). 카메라 구간 빠르기는 첫 화면 전환 최대치 안쪽
+    // 12-02 「아직 길고 느리적」: 실측 앞 숨(1.0~1.25)은 정지, 끝(1.6~2.0)은 거의 안 움직이는데 0.5장 넘게 남았다 → 숨 0.06장, 카메라 1.5장, 끝 0.3장(합계 약 1.9장)
+    // 12-02 스크롤 사용감(대표님 「속도·가속도가 이상」): 스크롤 1px당 화면 움직임(기준 물체·책상 탐침, 0.01 간격 실측)을 히어로 → 목차(평균 1.5, 대표님 「딱 좋다」)에 맞춘다.
+    //  예전 값: 카메라가 드는 1.25~1.62가 0.06 → 3.4 → 1.0 → 3.0으로 두 번 몰아치고, 맥북 → 맺음 2.0~2.35는 0.25로 1,800px 내내 느렸고, 맺음 글이 뜨는 2.35~2.75는 350px 정지였다.
+    //  0.05 칸마다 그 칸의 화면 움직임 ÷ 1.5 만큼 스크롤을 준다(처음·끝 칸은 살살 출발하게 조금 더). 칸 값은 화면 장
+    const cam = [[BR, 1.3, 0.071], [1.3, 1.35, 0.1], [1.35, 1.4, 0.24], [1.4, 1.45, 0.21], [1.45, 1.5, 0.145], [1.5, 1.55, 0.11], [1.55, 1.6, 0.142],
+      [1.6, 1.65, 0.081], [1.65, 1.7, 0.053], [1.7, 1.75, 0.053], [1.75, 1.8, 0.044], [1.8, 2, 0.106]];
+    const fold = [[1, BR, 0.06]].concat(cam);
+    //  맥북 → 맺음(카메라가 물러나며 숙인다, 화면 움직임 합계 약 390px): 0.6장, 같은 방식으로 칸마다 나눈다(예전 1.6장). 맺음 글 떠오르기 0.18장, 명함 뒤집기 0.155장(예전 합계 0.5장)
+    const out = [[E - 1, E - 0.95, 0.054], [E - 0.95, E - 0.9, 0.109], [E - 0.9, E - 0.85, 0.118], [E - 0.85, E - 0.8, 0.118], [E - 0.8, E - 0.75, 0.101], [E - 0.75, E - 0.7, 0.069], [E - 0.7, E - 0.65, 0.031]];
+    const tail = [[E - 0.65, E - 0.25, 0.177], [E - 0.25, E - 0.1, 0.12], [E - 0.1, E, 0.035]];
+    //  사원증 → 00 폴더 주머니(0.84~0.98, folder-index.js IN): 화면 움직임 약 230px에 0.29장(평균 0.6) → 0.2장. 꽂힌 뒤 0.98~1은 정지라 0.02장
+    const badge = [[0.84, 0.98, 0.2], [0.98, 1, 0.02]];
+    Stage.config.split = W.mobile
+      ? (a ? [[1, 1 + a, (W.Dt - W.H) / W.H], [1 + a, BR, 0.3]] : [[1, BR, 0.06], [BR, 1.62, 1.5], [1.62, 2, 0.3]]).concat([[E - 0.65, E, 0.5]])   // 휴대폰 판은 첫 화면에 묶여 있어(stage.js gate) 예전 값 그대로
+      : [[0, 0.18, 0.15]].concat(badge, a ? [[1, 1 + a, (W.Dt - W.H) / W.H], [1 + a, BR, 0.3]] : fold, out, tail);
   }
   // 정거장별 카메라(08 2절 표). 장면 파일도 이 값을 경계에서 그대로 쓴다
   const P = () => Stage.camera.P();
@@ -3227,7 +3596,9 @@ window.ticker = (() => {
       if (!Stage.state._toneSet) Stage.tone(toneOf(p));
       // 빛웅덩이: 소등 뒤 책상 면이 조금 밝다(08 4절). 가운데는 카메라가 바라보는 점을 따른다. 맥북 구간은 scene-web이 화면 빛으로 바꾼다
       if (pool && !Stage.state._poolSet) { pool.style.transform = `translate3d(${(cam.Tx || 0).toFixed(1)}px,${(cam.Tz - W.H * 0.7).toFixed(1)}px,-1px)` + poolS; poolOp(0.5 * nightOf(Stage.state.dk)); }
-      lastP = p; dispatchEvent(new Event('scroll'));
+      // 12-02 스크롤 사용감: window에 바로 쏘면 target이 window라, 크롬 확장(scroll 처리기에서 e.target.contains를 부르는 것)이 프레임마다 예외를 던졌다(한 번 오가며 1,000건 넘음).
+      // 진짜 스크롤처럼 document에서 쏘아 window까지 올라가게 한다(사이트의 scroll 처리기는 모두 window에 걸려 있어 그대로 받는다)
+      lastP = p; document.dispatchEvent(new Event('scroll', { bubbles: true }));
     }
     cam.setThisFrame = false; Stage.state._toneSet = false; Stage.state._poolSet = false;
   }
@@ -3429,13 +3800,17 @@ window.ticker = (() => {
     const rows = [['Email', 'kwoncj1025@gmail.com', 'kwoncj1025@gmail.com'], ['Phone', '010-6343-4110', '010-6343-4110'], ['Instagram', '@chanjun.kwon', 'https://instagram.com/chanjun.kwon'], ['LinkedIn', 'in/chanjun-kwon-miyajuni', 'https://www.linkedin.com/in/chanjun-kwon-miyajuni/']];
     // 아래 줄 두 층(10-29 대표님 「A 목적별 두 층」, 구현명세 5절): 위층은 연락하기, 얇은 선 아래층은 다시 보기(See again — Cards · MacBook, Back to start ↑)
     const up = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    endInfo.innerHTML = `<div class="ei-body"><div class="ei-up"><p class="ei-lead">Let's make something.</p><ul class="ei-list">` +
+    // 12-02 대표님 「마지막 화면도 히어로랑 맞춰야지」(A안: 장면은 그대로, 글 층만 히어로 C 문법, 큰 문장은 영어 유지):
+    //  왼쪽 위·오른쪽 위 작은 머리글 = 히어로 .eyebrow·.eyebrow-r, 왼쪽 큰 문장(둘째 줄 흐리게) = 히어로 h1, 오른쪽 연락처 칸 = 히어로 .hmeta(머리글 76px + 값, 얇은 선),
+    //  다시 보기 줄 = 히어로 .meta 자리, 바닥 큰 줄 = 히어로 이름과 같은 남보라 입체(Hero.weightText)
+    endInfo.innerHTML = `<p class="ei-ey"><i></i>Chanjun Kwon · Contact</p><p class="ei-ey-r" aria-hidden="true">Seoul · 2026</p>` +
+      `<h2 class="ei-lead">Let's make<span>something.</span></h2><ul class="ei-list">` +
       rows.map(([k, v, c]) => c.startsWith('http')
         // 11-30 대표님: 인스타·링크드인은 복사 말고 바로 열리게. 메일·전화만 누르면 복사
         ? `<li><a class="ei-item ei-link" href="${c}" target="_blank" rel="noopener" aria-label="${k} 열기"><span class="ei-k"><span class="ei-kt">${k} ↗</span></span><span class="ei-v">${v}</span></a></li>`
         : `<li><button type="button" class="ei-item" data-copy="${c}" aria-label="${k} ${v} 복사"><span class="ei-k"><span class="ei-kt">${k}</span><span class="ei-ok" aria-hidden="true">Copied</span></span><span class="ei-v">${v}</span></button></li>`).join('') +
-      `</ul></div><div class="ei-dn"><p class="ei-see">See again <i aria-hidden="true">—</i> <a class="ei-a" href="#work" data-go="work">Cards</a> <i aria-hidden="true">·</i> <a class="ei-a" href="#web" data-go="web">MacBook</a></p>` +
-      `<a class="ei-a ei-top" href="#" data-go="top">Back to start ${up}</a></div></div><p class="ei-mark" aria-label="Thanks for watching.">Thanks for watching.</p><span class="ei-live" role="status" aria-live="polite"></span>`;
+      `</ul><p class="ei-see">See again <i aria-hidden="true">—</i> <a class="ei-a" href="#work" data-go="work">Cards</a> <i aria-hidden="true">·</i> <a class="ei-a" href="#web" data-go="web">MacBook</a></p>` +
+      `<a class="ei-a ei-top" href="#" data-go="top">Back to start ${up}</a><p class="ei-mark" aria-label="Thanks for watching.">Thanks for watching.</p><span class="ei-live" role="status" aria-live="polite"></span>`;
     document.body.appendChild(endInfo);
     const live = endInfo.querySelector('.ei-live');
     endInfo.addEventListener('click', e => {
@@ -3463,7 +3838,8 @@ window.ticker = (() => {
   document.fonts.ready.then(fitMark, () => {});
   const endOf = p => { const e = Stage.config.stations.length - 1; return Math.max(0, Math.min(1, (p - (e - 0.35)) / 0.25)); };
   let endStr = '', endV = 0;
-  if (window.Hero && Hero.weightText) Hero.weightText(eMark, () => endV > 0.01);
+  // 12-02 대표님 「풍선 효과가 더 자주」: 맺음 큰 줄도 히어로 이름처럼 호버 없이 파도가 지나간다(글 층이 다 드러났을 때만)
+  if (window.Hero && Hero.weightText) Hero.weightText(eMark, () => endV > 0.01, () => endV > 0.99);
   Stage.ticker.add(() => {
     const v = endOf(Stage.state.p), str = v.toFixed(3); if (str === endStr) return; endStr = str; endV = v;
     // 숨김(visibility)을 켜고 끄면 처음 드러나는 순간 큰 글 층을 새로 그리느라 휴대폰에서 한 번 멈춘다(10-21 측정 296ms). 층은 늘 그려 두고 투명도만 바꾼다
@@ -4045,6 +4421,237 @@ window.ticker = (() => {
   measure();   // 보이기·숨기기는 wake·sleep만 한다(Stage.add가 지금 진행값으로 바로 부른다). 해시로 바로 들어오면 state.p가 아직 0이라 여기서 판정하면 숨겨진다
 })();
 </script>
+<script>
+(() => {
+  // 목차 = 폴더 일곱 개(12-02 대표님: 레퍼런스 영상 Card — Folder를 그대로, 나란히. 폴더를 누르면 실행되어 맥북 화면이 된다)
+  // 레퍼런스 패널 값: Aspect 0.72 · Tab width 0.62 · Notch 30px · Corner radius 28px · Frame width 7px ·
+  //   Subject Top 0.04 · Height 0.50 · Drop 0.46 · Scale 0.69 · Closed offset 0.20 · 몸통 색은 One of each(남보라·밝은·검정 번갈아)
+  // 움직임: 올리면 덮개가 내려가고(번호·↗가 함께), 주머니 속 그림이 커지며 솟는다. 아래 제목·설명은 제자리
+  // 연결: 들어오기 = 명함이 친 더미에서 폴더가 줄 자리로 놓인다(0.5~0.86) · 나가기 = 고른 폴더가 열리고 그 그림이 맥북 화면으로 날아가 화면이 된다
+  if (!window.Stage || !Stage.enabled) return;
+  const table = document.querySelector('#work .table');
+  const IX = [
+    ['me', 'Chanjun Kwon', 'Designer · AI Maker', '명함 · 연락처', null, ['#d9dcf7', '#8b8ade']],
+    ['kana', 'Kana', '유료 맥 앱 · 출시', '캐릭터 · 제품 디자인 · 모션', 'kana', ['#e88aa8', '#3a2f8f'], 'kana.webp'],
+    ['ourz', 'OURZ\\', 'DIAD 브랜딩 17기 대상', '네이밍 · 아이덴티티 · 앱 UI · 캠페인', 'ourz', ['#f3a9cf', '#6a52e8'], 'ourz.webp'],
+    ['bewhysee', 'bewhysee', '컨셉 리브랜딩', '네이밍 · 아이덴티티 · 패키지 · 웹', 'bewhysee', ['#ff6a5c', '#b3121d'], 'bewhysee.webp'],
+    ['picketing', 'Picketing', '클라이언트 작업', '브랜딩 · 웹사이트 · 디자인 시스템', 'picketing', ['#7cf0a8', '#14a352'], 'picketing.svg'],
+    ['bible', 'Bible Typing', '운영 중 · 월 방문 약 2,000명', '기획 · 디자인 · 개발', 'bible', ['#eef4ef', '#8fd2a8'], 'bible.svg'],
+    ['chuck', 'CHUCK MODE', '운영 중', '기획 · 디자인 · 개발', 'chuck', ['#c9ced6', '#2b2e35'], 'chuck.svg'],
+    ['monthlens', 'Monthlens', '클라이언트 작업', '브랜드 랜딩 페이지 2종', 'ml_chat', ['#e7c3a0', '#7a5236'], 'monthlens.webp'],
+  ];
+  const N = IX.length;
+  const BODY = ['indigo', 'light', 'dark'];                  // One of each
+  const PEEK = /peek/.test(location.search);   // 확인용: 모든 폴더를 연 채로
+  const V = ((location.search.match(/v=(\w)/) || [])[1] || 'a');   // 정거장 구성 시안: a 레퍼런스 무대 · b 책상 위 · c 큰 가로 제목
+  const AP = { aspect: .72, tab: .62, notch: 30, radius: 28, frame: 7, subTop: .04, subH: .5, drop: .46, scale: .69, closed: .20, open: .53, ref: 240 };
+  const WEB = Stage.config.stations.findIndex(s => s.name === 'web');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+  const wrap = document.createElement('div'); wrap.className = 'fdw'; table.appendChild(wrap);
+  const corners = '<i class="q tl"></i><i class="q tr"></i><i class="q br"></i><i class="q bl"></i>';
+  const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
+  const cards = IX.map(([id, name, kind, what, th, pk, obj], k) => {
+    const el = document.createElement('div'); el.className = 'fd fd-' + BODY[k % 3]; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `${name} — 맥북에서 열기`);
+    el.style.setProperty('--pk1', pk[0]); el.style.setProperty('--pk2', pk[1]);
+    // 물건마다 크기 맞춤(주머니에 대한 비율). 앱 아이콘(Bible Typing)은 작은 둥근 아이콘으로
+    const OS = { kana: 1, ourz: .96, bewhysee: 1, picketing: .6, bible: .5, chuck: .84, monthlens: .86 }[id] || 1;
+    const sub = th ? `<div class="fd-obj${id === 'bible' ? ' icon' : ''}" style="--os:${OS}"><img src="macbook/obj/${obj}" alt="" draggable="false"></div><div class="fd-fr">` : '<div class="fd-badge"></div>';
+    const end = th ? '</div>' : '';
+    if (!th) el.classList.add('fd-me');
+    el.innerHTML = `<div class="fd-pocket"><div class="fd-subj${th ? ' ob' : ''}">${sub}${corners}${end}</div></div>
+      <div class="fd-flap"><b class="fd-no">${String(k).padStart(2, '0')}</b><span class="fd-go">${ARROW}</span></div>
+      <div class="fd-txt"><b>${name}</b><span>${kind} · ${what}</span></div>`;
+    wrap.appendChild(el);
+    return { el, k, q: [...el.querySelectorAll('.fd-subj .q')], subj: el.querySelector('.fd-subj'), obj: el.querySelector('.fd-obj'), flap: el.querySelector('.fd-flap') };
+  });
+
+  // 치수: 일곱 개가 「Selected Work」 세운 글자 오른쪽부터 정거장 점 앞까지 한 줄로
+  let TW = 0, TH = 0, W = 150, H = 208, X0 = 0, GAP = 16, Y = 0;
+  const flapPath = (w, h) => {
+    const s = w / AP.ref, step = 18 * s, tw = w * AP.tab, n = AP.notch * s, r = 6 * s;
+    return `path('M0 ${r} Q0 0 ${r} 0 L${tw - n / 2} 0 C${tw} 0 ${tw} ${step} ${tw + n / 2} ${step} L${w} ${step} L${w} ${h} L0 ${h} Z')`;
+  };
+  const measure = () => {
+    TW = table.clientWidth; TH = table.clientHeight;
+    const left = 72, right = TW - 72;
+    GAP = Math.round(clamp(TW * 0.011, 12, 22));
+    W = Math.floor(Math.min((right - left - GAP * (N - 1)) / N, 230)); H = Math.round(W / AP.aspect);
+    X0 = left + ((right - left) - (W * N + GAP * (N - 1))) / 2; Y = TH * ({ a: 0.53, b: 0.57, c: 0.63 }[V] || 0.55);
+    const s = W / AP.ref;
+    cards.forEach(c => {
+      const st = c.el.style;
+      st.width = W + 'px'; st.height = H + 'px';
+      st.setProperty('--r', (AP.radius * s) + 'px'); st.setProperty('--fw', (AP.frame * s) + 'px'); st.setProperty('--u', s);
+      c.flap.style.clipPath = flapPath(W, H);
+    });
+  };
+  measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
+
+  // 열림 정도 0~1(덮개 내려감·그림 솟음). 손으로 올린 폴더, 그리고 맥북으로 떠날 때 고른 폴더
+  let idx = 1, hov = -1, held = 0;   // 떠날 때 맥북에 여는 작업(사원증 폴더는 고르지 않는다)
+  const openK = new Array(N).fill(0), openT = new Array(N).fill(0);
+  const applyOpen = (c, o) => {
+    const fTop = (AP.closed + (AP.open - AP.closed) * o) * H;
+    c.flap.style.transform = `translateY(${fTop.toFixed(1)}px)`;
+    if (!IX[c.k][4]) { c.subj.style.transform = `translate(-50%, ${((1 - o) * 0.09 * H).toFixed(1)}px)`; return; }   // 사원증: 주머니에 꽂혀 윗부분이 보이고, 열면 솟는다
+    c.subj.style.transform = `translate(-50%, ${((1 - o) * AP.drop * H).toFixed(1)}px) scale(${(AP.scale + (1 - AP.scale) * o).toFixed(4)})`;
+  };
+  const pick = k => { const w = Stage.web; if (w && w.select) w.select(IX[k][0], { instant: true, noHash: true }); };
+  // 누르면 스크롤과 같은 길(follow)로 간다: 구간별 스크롤 배정(world.js)을 그대로 따라, 카메라가 드는 구간에서 천천히(12-02 대표님 「카드 누르면 휙」).
+  // 빠르기는 장면 점(stations.js)과 같은 1.15장/초, 멀면 4.5초 안에 닿을 만큼만 올린다
+  // 12-02 「느리적거린다」: 4.5초 → 2.4초 안에. 12-02 스크롤 사용감: 키보드·장면 점과 같은 이동(stage.js go, 스크롤 거리 위 사인 곡선, 거리에 비례한 시간)
+  const travel = to => Stage.go(to);
+  const open = k => { if (!IX[k][4]) { travel(Stage.config.stations.length - 1); return; } idx = k; pick(k); travel('web'); };   // 사원증 폴더 = 연락처(맺음)
+  cards.forEach(c => {
+    c.el.addEventListener('pointerenter', () => { hov = c.k; if (IX[c.k][4]) idx = c.k; });
+    c.el.addEventListener('pointerleave', () => { if (hov === c.k) hov = -1; });
+    c.el.addEventListener('focus', () => { hov = c.k; if (IX[c.k][4]) idx = c.k; });
+    c.el.addEventListener('blur', () => { if (hov === c.k) hov = -1; });
+    c.el.addEventListener('click', () => { if (atWork()) open(c.k); });
+    c.el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c.k); } });
+  });
+  const atWork = () => innerWidth > 820 && Math.abs(Stage.state.p - 1) < 0.03;
+  addEventListener('keydown', e => {
+    if (!atWork() || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); const k = clamp((hov >= 0 ? hov : idx) + (e.key === 'ArrowRight' ? 1 : -1), 0, N - 1); cards[k].el.focus();
+  });
+  // 카드 위에서 시작한 누르기는 무대 끌기가 아니다(클릭이 폴더로 가게)
+  table.addEventListener('pointerdown', e => { if (atWork() && e.target.closest('.fd')) e.stopPropagation(); }, true);
+
+  // 자리: 더미(명함이 치는 자리) → 줄
+  const pileAt = k => ({ x: TW / 2 - k * 1.4, y: TH * 0.62 + k * 1.8, r: (k ? ((k * 37) % 11 - 5) / 5 * 4 : 0) * Math.PI / 180 });
+  const slotAt = k => ({ x: X0 + W / 2 + k * (W + GAP), y: Y, r: 0 });
+  const spreadIn = p => p <= 1 ? sm((p - 0.5) / 0.36) : 1;
+  const foldOut = p => p <= 1 ? 0 : sm((p - 1.0) / 0.12);
+  // 맥북으로 들어가기(12-02 「어설프다」 → 측정: 맥북 카메라는 화면 유리에 붙어 있다가(1.5에서 유리 폭 1,617px) 뒤로 빠진다).
+  // 그래서 꺼낸 화면을 뷰포트 가득 키워 카메라가 크게 움직이는 구간(1.2~1.45)을 가리고, 1.45~1.53에 진짜 유리 네 모서리로 맞춘 뒤 1.53에 넘겨준다
+  const FLY = [1.08, 1.53], SWAP = 1.08, GROW = [1.18, 1.40], FIT = [1.40, 1.53];   // 맞추는 구간을 늘려 넘겨받은 뒤 화면 속도와 고르게
+
+  // 날아가는 그림: 화면 위 고정 층에 같은 그림, 네 모서리를 원근 변형으로(출발 = 폴더에서 솟은 그림 모서리, 도착 = 맥북 화면 유리 모서리)
+  const fly = document.createElement('div'); fly.className = 'ixfly'; fly.innerHTML = '<img alt="">'; document.body.appendChild(fly);
+  const flyImg = fly.firstChild;
+  const mbEl = document.querySelector('.mb'), scr = document.querySelector('.mb .mb-screen'), sq = [];
+  if (scr) ['tl', 'tr', 'br', 'bl'].forEach(n => { const i = document.createElement('i'); i.className = 'q ' + n; i.setAttribute('aria-hidden', 'true'); scr.appendChild(i); sq.push(i); });
+  const pt = el => { const r = el.getBoundingClientRect(); return [r.left, r.top]; };
+  const quad = (w, h, q) => {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1 || 1e-9, g = (dx3 * dy2 - dx2 * dy3) / den, h2 = (dx1 * dy3 - dx3 * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + h2 * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h2 * y3;
+    return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, h2 / h, 0, 0, 1, 0, x0, y0, 0, 1].map(v => +v.toFixed(6)).join(',')})`;
+  };
+
+
+  // ── 사원증 → 00 폴더(12-02): 히어로에서 떨어져 미끄러지던 사원증이 0.72~0.86에 00 폴더 주머니로 들어가 꽂힌다 ──
+  // 진짜 사원증(hero.js, 연락처 면)은 그동안 감추고, 같은 면을 복제한 판이 네 모서리 원근 변형으로 주머니까지 간다. 되감으면 같은 길로 나온다.
+  // 맥북 쪽으로 떠나 사원증이 어둠에 다 잠긴 뒤(1.35)에야 진짜 사원증을 돌려준다(맺음 장면은 hero.js 그대로)
+  const card = document.getElementById('card'), card3d = card && card.parentElement, me = cards.find(c => !IX[c.k][4]);
+  const backFace = card && card.querySelector('.face.back');
+  const bq = [];
+  if (card) ['tl', 'tr', 'br', 'bl'].forEach(n => { const i = document.createElement('i'); i.className = 'q ' + n; i.setAttribute('aria-hidden', 'true'); card.appendChild(i); bq.push(i); });
+  const cloneBack = () => { const c = backFace.cloneNode(true); c.removeAttribute('aria-label'); c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); c.querySelectorAll('button,a').forEach(n => { n.tabIndex = -1; }); c.setAttribute('aria-hidden', 'true'); return c; };
+  const BW = 300, BH = 430;                                   // 사원증 면 크기(hero.js translate(-150px,-215px))
+  const slotBadge = me && me.el.querySelector('.fd-badge');
+  if (backFace && slotBadge) { const inner = document.createElement('div'); inner.className = 'fd-bin'; inner.appendChild(cloneBack()); slotBadge.appendChild(inner); }
+  const bfly = document.createElement('div'); bfly.className = 'bdfly'; if (backFace) bfly.appendChild(cloneBack()); document.body.appendChild(bfly);
+  const fitBadge = () => { const b = me && me.el.querySelector('.fd-bin'); if (!b) return; b.style.transform = `scale(${(me.subj.offsetWidth / BW).toFixed(4)})`; };
+  addEventListener('resize', () => requestAnimationFrame(fitBadge)); requestAnimationFrame(fitBadge);
+  const IN = [0.84, 0.98];   // 폴더가 다 놓인 뒤(0.86), 미끄러져 멈춘 사원증이 마지막으로 꽂힌다
+  // 12-02 스크롤 사용감: 모서리 읽기를 장면들이 transform을 쓴 뒤(이 tick)에 하면 매번 배치를 강제 계산해 한 프레임이 최대 20ms였다.
+  // 날아가는 동안은 GSAP ticker 맨 앞(지난 프레임 배치)에서 미리 읽어 둔다. 한 프레임 늦지만 사원증은 0.86부터 멈춰 있어 보이지 않는다
+  let bqPre = null;
+  if (card && me && window.gsap) gsap.ticker.add(() => {
+    const p = Stage.state.p, t = (p - IN[0]) / (IN[1] - IN[0]);
+    bqPre = t > -0.15 && t < 1.05 ? { a: bq.map(pt), b: me.q.map(pt) } : null;
+  }, false, true);
+  function badgeTick(p){
+    if (!card || !me) return;
+    const t = (p - IN[0]) / (IN[1] - IN[0]), inFolder = p >= IN[1] && p < 1.35, moving = t > 0 && t < 1;
+    document.documentElement.classList.toggle('badge-in', inFolder || moving);   // 사원증과 그 그림자(.carry 안 .dsh)를 함께 감춘다
+    me.subj.style.visibility = inFolder ? '' : 'hidden';
+    if (moving) {
+      const a0 = (bqPre && bqPre.a) || bq.map(pt), A = [a0[1], a0[0], a0[3], a0[2]], B = (bqPre && bqPre.b) || me.q.map(pt), e = sm(t);   // 위로 보이는 면은 뒷면(좌우가 뒤집힘): 모서리 순서를 좌우로 바꾼다
+      const Q = A.map((a, i) => [a[0] + (B[i][0] - a[0]) * e, a[1] + (B[i][1] - a[1]) * e - Math.sin(e * Math.PI) * innerHeight * 0.05]);
+      bfly.style.transform = quad(BW, BH, Q); bfly.style.visibility = 'visible';
+    } else bfly.style.visibility = 'hidden';
+  }
+  // 정거장 머리글(시안 a·b·c)
+  const head = document.createElement('div'); head.className = 'ixhead';
+  head.innerHTML = V === 'c'
+    ? `<h2>Selected work</h2><p><span>00 — 07</span>Hover a folder to peek. Click to open it on the MacBook.</p>`
+    : V === 'b' ? `<p><b>Selected work</b><span>00 — 07 · Hover a folder, click to open</span></p>`
+    : `<p><span class="n">02</span><b>Selected work</b><span>Hover a folder · click to open</span></p>`;
+  table.appendChild(head); table.classList.add('v-' + V);
+  const placeHead = () => { head.style.setProperty('--x0', X0 + 'px'); head.style.setProperty('--y0', (Y - H / 2) + 'px'); };
+
+  let picked = -1, last = performance.now(), bgNow = '', heroO = '';
+  const heroTxt = [...document.querySelectorAll('.copy > :not(.mark)')];
+  function tick(){
+    if (innerWidth <= 820) return;
+    table.classList.add('arc', 'ix-on');
+    const p = Stage.state.p, now = performance.now(), dt = Math.min(50, now - last) / 16.67; last = now;
+    // 공간 바탕: 첫 화면 흰 벽(#fff)에서 카드 정거장의 레퍼런스 무대 회색(#eceef2)으로, 숙이는 동안(0.2~0.9) 공간 전체가 함께 물든다.
+    // 벽·책상·허공이 모두 같은 바탕(body)을 쓰므로 경계가 생기지 않는다. 맥북 쪽 어둠은 Stage.tone이 이 색 위에 섞는다
+    // 히어로 시안(?h=): a·b는 처음부터 무대 회색, c는 불 꺼진 남보라 벽에서 불이 켜지며 회색으로
+    if (V === 'a') { const hv = document.documentElement.dataset.hv, S0 = hv === 'c' ? [19, 18, 36] : hv === 'a' || hv === 'b' ? [240, 242, 245] : [255, 255, 255], k = sm((p - 0.2) / 0.7), c = [0, 1, 2].map(j => S0[j] + ([240, 242, 245][j] - S0[j]) * k).map(Math.round); const v = `rgb(${c})`; if (v !== bgNow) { bgNow = v; document.documentElement.style.setProperty('--bg', v); } }
+    // 히어로 C(?h=c): 벽이 밝아지기 전에(0.2~0.34) 글은 먼저 걷힌다. 바닥 이름은 남아 밝아지는 벽에 새긴 글자가 된다
+    if (document.documentElement.dataset.hv === 'c') { const o = (1 - sm((p - 0.2) / 0.14)).toFixed(3); if (o !== heroO) { heroO = o; heroTxt.forEach(e => { e.style.opacity = o; }); } }
+    placeHead(); badgeTick(p); head.style.opacity = (p <= 1 ? sm((p - 0.7) / 0.2) : 1 - sm((p - 1.02) / 0.06)).toFixed(3);
+    if (p > 1.03 && picked !== idx) { picked = idx; pick(idx); }
+    if (p < 1.0) picked = -1;
+    const uIn = spreadIn(p), uOut = foldOut(p);
+    cards.forEach((c, i) => {
+      // 열림: 손으로 올린 폴더는 레퍼런스 속도(스프링)로, 떠날 때 고른 폴더는 스크롤을 따라 열린다
+      const leave = i === idx ? sm((p - 1.0) / 0.08) : 0;
+      openT[i] = Math.max(atWork() && (hov === i || PEEK) ? 1 : 0, leave);
+      openK[i] += (openT[i] - openK[i]) * (p > 1.0 ? 1 : Math.min(1, 0.16 * dt));
+      applyOpen(c, openK[i]);
+      // 자리: 들어올 때는 가운데에서 바깥으로 차례로 놓인다. 나갈 때 다른 폴더는 양옆으로 비켜나며 옅어진다(더미로 모으지 않는다)
+      const mid = (N - 1) / 2, pa = pileAt(Math.round(Math.abs(i - mid))), sl = slotAt(i), order = Math.abs(i - mid) / mid;
+      // 12-02 「전환 자체가 잘못됨」: 나갈 때 폴더는 책상 위 제자리에 남는다. 카메라가 오른쪽(맥북 쪽)으로 미끄러지며 고개를 들면 화면 왼쪽으로 흘러 나가고, 불이 낮아지며 어둠에 잠긴다(world.js)
+      const e = sm(uIn * 1.35 - order * 0.35), away = 0;
+      const x = pa.x + (sl.x - pa.x) * e + Math.sign(i - idx) * away * (W * 0.6), y = pa.y + (sl.y - pa.y) * e + away * H * 0.06, r = pa.r * (1 - e), s = 0.8 + 0.2 * e - away * 0.04;
+      c.el.style.opacity = '';
+      const hoverLift = 0;
+      c.el.style.transform = `translate3d(${(x - W / 2).toFixed(1)}px,${(y - H / 2 - hoverLift).toFixed(1)}px,0) rotate(${r.toFixed(4)}rad) scale(${s.toFixed(4)})`;
+      c.el.style.zIndex = i === idx ? 20 : 10 - Math.round(Math.abs(i - mid));
+      const gone = (p < 0.5 && Math.abs(i - mid) > 0.6) || (i !== idx && away >= 0.999);
+      c.el.style.visibility = gone ? 'hidden' : '';
+      if (c.obj) c.obj.style.opacity = '';   // 고른 폴더는 물건이 솟은 채로 책상에 남는다
+    });
+    wrap.style.visibility = p < 0.3 ? 'hidden' : '';
+    // 들어가기: ① 1.08~1.18 주머니 자리(16:10 틀)에서 물건이 실행 화면으로 바뀐다 ② 1.20~1.45 그 화면이 다가와 뷰포트를 덮는다(뒤에서 카메라가 고개를 든다)
+    //          ③ 1.45~1.53 진짜 맥북 유리 네 모서리로 맞춘다 ④ 1.53 진짜 화면에 넘겨준다(같은 자리 같은 그림)
+    const inFly = false;   // 화면 위에 띄우던 판(2D)은 쓰지 않는다
+    if (inFly) {
+      const A = cards[idx].q.map(pt), W0 = innerWidth, H0 = innerHeight;
+      const cw = Math.max(W0, H0 * 1.6) * 1.04, ch = cw / 1.6, cx = W0 / 2, cy = H0 / 2;
+      const COVER = [[cx - cw / 2, cy - ch / 2], [cx + cw / 2, cy - ch / 2], [cx + cw / 2, cy + ch / 2], [cx - cw / 2, cy + ch / 2]];
+      const lerpQ = (P, Q2, e) => P.map((a, i) => [a[0] + (Q2[i][0] - a[0]) * e, a[1] + (Q2[i][1] - a[1]) * e]);
+      let Q;
+      if (p < GROW[0]) Q = A;
+      else if (p < FIT[0]) Q = lerpQ(A, COVER, sm((p - GROW[0]) / (GROW[1] - GROW[0])));
+      else Q = lerpQ(COVER, sq.map(pt), sm((p - FIT[0]) / (FIT[1] - FIT[0])));
+      if (flyImg.dataset.k !== String(idx)) { flyImg.src = `macbook/thumbs/${IX[idx][4]}.jpg`; flyImg.dataset.k = idx; }
+      fly.style.width = '640px'; fly.style.height = '400px';
+      fly.style.transform = quad(640, 400, Q);
+      fly.style.borderRadius = (p < GROW[0] ? 6 : 6 * (1 - sm((p - GROW[0]) / 0.1))) + 'px';
+      fly.style.opacity = sm((p - SWAP) / 0.1).toFixed(3);
+      fly.style.boxShadow = p < GROW[0] ? '' : 'none';
+      fly.style.visibility = 'visible';
+    } else fly.style.visibility = 'hidden';
+    // 맥북 화면은 넘겨받는 순간(1.53)까지 비워 둔다. 같은 그림이 겹쳐 보이지 않게 넘김은 한 프레임에 바꾼다
+    // 맥북 화면: 다가가는 동안(카메라가 유리에 바짝 붙는 1.4~1.55)은 꺼진 검은 유리로 두고, 자리를 잡는 1.55~1.75에 켜진다(작은 포스터가 화면 가득 늘어나 번졌다)
+    const hold = p > 1.0 && p < WEB - 0.2 ? 1 - sm((p - 1.55) / 0.2) : 0;
+    if (mbEl) mbEl.style.setProperty('--ixh', hold.toFixed(3));
+  }
+  Stage.ticker.add(tick);
+  window.Index = { get badgeSpot(){ return me ? { x: X0 + W / 2, y: Y - H * 0.12 } : null; }, open, get idx(){ return idx; }, set idx(k){ idx = clamp(k, 0, N - 1); } };
+})();
+</script>
 <script type="module">
 // MacBook 3D model: MahdiEdits (ko-fi.com/s/d30d0dee5c)
 // Reflection HDRI: studio_small_09 by Poly Haven (polyhaven.com, CC0), 256×128로 줄임(macbook/studio.hdr)
@@ -4317,7 +4924,10 @@ if (window.Stage && Stage.enabled && Stage.webGeo) {
       const baked = room3.visible ? 1 : 0;
       // 11-30 대표님 「카드에서 맥북 전환이 어색하다」: 구운 방(책상·벽·루버)을 dk 그대로 비추면 방이 아직 밝은 동안(dk 0.3~0.6) 밝은 바탕 위에 반투명 회색 판으로 떴다.
       // 방은 바탕이 거의 밤색이 된 뒤(dk 0.7~1)에만 드러난다: 불이 꺼지며 어둠 속에서 방이 보이는 순서
-      const rv = (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (dk - 0.7) / 0.3)));
+      // 12-02 대표님 「전환에서 미감 떨어짐」: 구운 방의 책상 끝이 카드(폴더) 책상과 맞닿지 않아, 카메라가 아직 폴더 쪽을 볼 때(p 1.4 부근) 어둠 속에 판으로 떴다.
+      // 어두워진 것(dk)에 더해, 카메라가 맥북 쪽으로 돌아선 뒤(p 1.5~1.65)에만 드러난다
+      const sm3 = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t)), web0 = Stage.config.stations.findIndex(x => x.name === 'web');
+      const rv = sm3((dk - 0.7) / 0.3) * (Stage.state.p > web0 - 0.05 ? 1 : sm3((Stage.state.p - (web0 - 0.5)) / 0.15));
       roomMats.forEach(m => { m.opacity = rv; });
       wash.intensity = room3.visible ? 9 * rv : 0;
       deskTone.material.color.copy(deskMat.color); deskTone.material.opacity = (0.03 + 0.07 * lit) * dk * (1 - baked);   // (10-21 deploy-prep: 벽과 책상의 밝기 차를 한 단계 더)

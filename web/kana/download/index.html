@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta name="copyright" content="© 2026 YOOANPAPA. All rights reserved.">
+<meta name="author" content="YOOANPAPA">
+<title>Download Kana · 7-day free trial</title>
+<meta name="title-ko" content="카나 내려받기 · 7일 무료 체험">
+<meta name="title-en" content="Download Kana · 7-day free trial">
+<meta name="description" content="Download Kana for Mac and try it free for 7 days. No card needed.">
+<link rel="canonical" href="https://heykana.app/download/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../site.css">
+<style>.dl ol{padding-left:1.3em}.dl ol li{margin:.4em 0}.dl .btns{margin:20px 0 8px}</style>
+</head>
+<body>
+<main class="pan doc">
+<nav class="nav solid"><a class="logo" href="../index.html" data-keeplang aria-label="Kana">仮</a>
+  <span class="lang" role="group" aria-label="Language"><button type="button" data-setlang="ko">한국어</button><button type="button" data-setlang="en">EN</button></span></nav>
+<div class="body dl">
+  <h1><span lang="ko">카나를 내려받고 있어요</span><span lang="en">Downloading Kana</span></h1>
+  <div class="sum"><p><span lang="ko"><b>7일 동안 무료예요. 카드도 가입도 필요 없어요.</b> 내려받기가 시작되지 않으면 아래 단추를 누르세요.</span><span lang="en"><b>Free for 7 days. No card, no sign-up.</b> If the download doesn't start, use the button below.</span></p></div>
+  <div class="btns"><a class="pill dark" id="dmg" href="https://github.com/kwoncj1025-cmd/kwoncj1025-cmd.github.io/releases/download/kana-updates/Kana-202611302146.dmg"><span lang="ko">카나 내려받기 (DMG)</span><span lang="en">Download Kana (DMG)</span></a><a class="pill" href="../index.html#buy" data-keeplang><span lang="ko">구매하기 · 19달러</span><span lang="en">Buy · $19</span></a></div>
+  <h2><span lang="ko">설치</span><span lang="en">Install</span></h2>
+  <ol>
+    <li><span lang="ko">받은 DMG 를 열고 Kana 를 응용 프로그램 폴더로 끌어 놓아요.</span><span lang="en">Open the DMG and drag Kana into your Applications folder.</span></li>
+    <li><span lang="ko">Kana 를 켜면 7일 체험이 바로 시작돼요.</span><span lang="en">Open Kana. The 7-day trial starts right away.</span></li>
+    <li><span lang="ko">체험이 끝나면 라이선스 키를 넣어 이어 써요. 만든 파일과 기억은 그대로 남아요.</span><span lang="en">When the trial ends, enter a license key to keep going. Your files and memories stay.</span></li>
+  </ol>
+  <h2><span lang="ko">필요한 것</span><span lang="en">What you need</span></h2>
+  <p><span lang="ko">macOS 13 이상, Apple 실리콘 맥, 그리고 Claude Pro·Max 구독이나 API 키로 로그인한 Claude Code. 아직 없다면 <a href="https://code.claude.com/docs/en/setup" rel="noopener" target="_blank">Anthropic 설치 안내</a>를 따라 주세요.</span><span lang="en">macOS 13 or later on Apple silicon, and Claude Code signed in with a Claude Pro or Max plan or an API key. Don't have it yet? Follow <a href="https://code.claude.com/docs/en/setup" rel="noopener" target="_blank">Anthropic's setup guide</a>.</span></p>
+  <p class="small"><span lang="ko">Apple 공증을 받은 앱이에요. 무엇을 읽고 무엇을 안 하는지는 <a href="../index.html#trust" data-keeplang>여기</a>에 있어요.</span><span lang="en">Kana is notarized by Apple. See <a href="../index.html#trust" data-keeplang>what she reads and what she won't do</a>.</span></p>
+</div>
+</main>
+<script src="../site.js"></script>
+<script>
+(function () {
+  var a = document.getElementById('dmg');
+  function go(u) { a.href = u; setTimeout(function () { location.href = u; }, 700); }
+  fetch('/appcast.xml', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+    var x = new DOMParser().parseFromString(t, 'application/xml'), e = x.getElementsByTagName('enclosure')[0], u = e && e.getAttribute('url');
+    go(u && /^https:\/\/github\.com\/.+\.dmg$/.test(u) ? u : a.href);
+  }).catch(function () { go(a.href); });
+})();
+</script>
+</body>
+</html>
