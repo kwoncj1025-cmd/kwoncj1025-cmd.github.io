@@ -30,7 +30,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- 12-02 배포: 히어로 C(불 꺼진 남보라 벽)가 확정 방향이라 기본값. 다른 시안은 ?h=a·?h=b, 옛 흰 히어로는 ?h=0 -->
-<script>document.documentElement.dataset.hv=((location.search.match(/h=(\w)/)||[])[1]||"c");</script>
+<script>document.documentElement.dataset.hv=((location.search.match(/[?&]h=([abc0])(?:&|$)/)||[])[1]||"c");</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* SUIT: 페이지에 쓰인 글자(한글 699자·ASCII·기호)만 남긴 woff2(10-21 최적화, 350KB×2 → 57KB×2). 글자 모양은 원본과 같다.
@@ -586,6 +586,32 @@ html[data-hv="c"] .copy .hmeta dd i{display:inline-block;width:6px;height:6px;bo
 html[data-hv="c"] .copy .intro,html[data-hv="c"] .copy .meta{margin-right:48px}
 html[data-hv="c"] .copy .meta{color:transparent}
 html[data-hv="c"] .copy .meta > i{display:none}
+/* C 휴대폰(12-02 대표님 「모바일은 완전 망가졌잖아」): 데스크톱 C를 세로 구도(위 제목 · 사원증 · 아래 이름·단추)에 맞춘다.
+   벽색은 데스크톱에선 folder-index.js가 --bg로 넘기지만 휴대폰은 그 장면이 없으니 여기서 어두운 벽으로 고정.
+   오른쪽 칸 글(eyebrow-r·hmeta)은 휴대폰에선 둘째 열을 만들어 제목·단추를 한 글자 폭으로 눌렀으므로 뺀다 */
+@media (max-width:820px){
+  html[data-hv="c"]{--bg:rgb(19,18,36)}
+  html[data-hv="c"] body{background:rgb(19,18,36)}
+  html[data-hv="c"] .hero::before{background:radial-gradient(70% 46% at 50% 44%,rgba(214,216,255,.18) 0%,rgba(214,216,255,.06) 50%,rgba(214,216,255,0) 80%)}
+  html[data-hv="c"] .copy .eyebrow-r,html[data-hv="c"] .copy .hmeta{display:none}
+  html[data-hv="c"] .copy h1{grid-row:2;align-self:start;margin:14px 0 0;font-size:27px;line-height:1.16;letter-spacing:-.045em;max-width:9.2em}
+  html[data-hv="c"] .copy .mark{color:#2c2a4e}
+  html[data-hv="c"] .gn-ko{color:rgba(238,240,250,.66)}
+  html[data-hv="c"] .gn-btn{color:#f4f5fb;box-shadow:inset 0 0 0 1px rgba(238,240,250,.28)}
+  html[data-hv="c"] .gn-btn.gn-pri{background:#f4f5fb;color:#14132a;box-shadow:none}
+}
+/* C 좁은 데스크톱·가로 태블릿(821~1360): 사원증이 오른쪽 칸까지 차지해 정보 칸(hmeta)을 덮고, 소개 문단과도 겹쳤다.
+   정보 칸은 빼고(내용은 소개 문단과 같다), 소개 문단을 왼쪽 큰 문장 아래로 옮긴다. 낮은 화면(760 이하)은 소개도 뺀다 */
+@media (min-width:821px) and (max-width:1360px){
+  html[data-hv="c"] .copy .hmeta{display:none}
+  html[data-hv="c"] .copy h1{font-size:clamp(40px,5vw,56px);max-width:7.6em}
+  html[data-hv="c"] .copy .intro{grid-column:1;grid-row:3;justify-self:start;align-self:end;margin:0 0 18px;max-width:320px}
+  html[data-hv="c"] .copy .intro .ko{font-size:14px}
+  html[data-hv="c"] .copy .eyebrow-r,html[data-hv="c"] .copy .meta{margin-right:32px}
+}
+@media (min-width:821px) and (max-height:760px){
+  html[data-hv="c"] .copy .intro{display:none}
+}
 /* 무대 골격: 문서 스크롤을 없애고 100dvh 무대 하나에 장면 층을 쌓는다.
    stage-off(움직임 줄이기, GSAP 실패)에서는 무대 요소가 보통 블록이라 지금의 문서 스크롤 판이 그대로 보인다 */
 html.stage-on, html.stage-on body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -4443,7 +4469,7 @@ window.ticker = (() => {
   const N = IX.length;
   const BODY = ['indigo', 'light', 'dark'];                  // One of each
   const PEEK = /peek/.test(location.search);   // 확인용: 모든 폴더를 연 채로
-  const V = ((location.search.match(/v=(\w)/) || [])[1] || 'a');   // 정거장 구성 시안: a 레퍼런스 무대 · b 책상 위 · c 큰 가로 제목
+  const V = ((location.search.match(/[?&]v=([abc])(?:&|$)/) || [])[1] || 'a');   // 정거장 구성 시안: a 레퍼런스 무대 · b 책상 위 · c 큰 가로 제목
   const AP = { aspect: .72, tab: .62, notch: 30, radius: 28, frame: 7, subTop: .04, subH: .5, drop: .46, scale: .69, closed: .20, open: .53, ref: 240 };
   const WEB = Stage.config.stations.findIndex(s => s.name === 'web');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
