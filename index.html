@@ -427,7 +427,9 @@ html.stage-on .mb .mb-screen > :not(.q){opacity:calc(1 - var(--ixh,0))}
   box-shadow:0 calc(18px * var(--u)) calc(34px * var(--u)) calc(-14px * var(--u)) rgba(20,18,50,.38),0 2px 4px rgba(20,18,50,.08);
   will-change:transform;--txt:#fff;--sub:rgba(255,255,255,.55)}
 .fd-indigo{--body:#1c1866}
-.fd-light{--body:#eef1f6;--txt:#121218;--sub:rgba(18,18,24,.5);box-shadow:inset 0 0 0 var(--fw) #c9d6e6,0 calc(18px * var(--u)) calc(34px * var(--u)) calc(-14px * var(--u)) rgba(20,18,50,.28)}
+.fd-light{--body:#eef1f6;--txt:#121218;--sub:rgba(18,18,24,.5);box-shadow:0 calc(18px * var(--u)) calc(34px * var(--u)) calc(-14px * var(--u)) rgba(20,18,50,.28)}
+/* 12-03 대표님 「얘만 테두리 이상」: 테두리를 폴더 바탕(inset 그림자)에 그리면 아래가 각진 덮개가 그 위를 덮어 아래 테두리와 아래 두 모서리가 끊겼다. 맨 위 층에 한 바퀴 그린다 */
+.fd-light::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--fw) #c9d6e6;pointer-events:none;z-index:5}
 .fd-dark{--body:#121419}
 .fd .f, .fd{opacity:calc(var(--sink,1) * 1)}
 .fd-pocket{position:absolute;left:var(--fw);right:var(--fw);top:var(--fw);height:62%;border-radius:calc(var(--r) - var(--fw)) calc(var(--r) - var(--fw)) 0 0;overflow:hidden;
@@ -436,7 +438,6 @@ html.stage-on .mb .mb-screen > :not(.q){opacity:calc(1 - var(--ixh,0))}
   box-shadow:0 calc(10px * var(--u)) calc(22px * var(--u)) rgba(0,0,0,.35);transition:none}
 .fd-subj img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 0 0 calc(3px * var(--u)) rgba(255,255,255,.92)}
 .fd-flap{position:absolute;left:0;right:0;top:0;height:100%;background:var(--body);will-change:transform}
-.fd-light .fd-flap{box-shadow:inset var(--fw) 0 0 #c9d6e6,inset calc(var(--fw) * -1) 0 0 #c9d6e6}
 .fd-no{position:absolute;left:calc(16px * var(--u) + var(--fw));top:calc(22px * var(--u));font:700 calc(46px * var(--u))/1 var(--f-en);letter-spacing:-.03em;color:var(--txt)}
 .fd-go{position:absolute;right:calc(18px * var(--u) + var(--fw));top:calc(34px * var(--u));width:calc(14px * var(--u));height:calc(14px * var(--u));color:var(--txt);opacity:.8}
 .fd-go svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -445,7 +446,7 @@ html.stage-on .mb .mb-screen > :not(.q){opacity:calc(1 - var(--ixh,0))}
 .fd-txt span{font:500 calc(12.5px * var(--u))/1.4 var(--f-ko);color:var(--sub);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fd:focus-visible{outline:2px solid var(--dot);outline-offset:4px}
 /* 00 폴더: 사원증(연락처 면 복제)이 주머니에 꽂힌다 */
-.fd-me .fd-subj{width:52%;aspect-ratio:300/430;box-shadow:0 calc(8px * var(--u)) calc(18px * var(--u)) rgba(0,0,0,.3);border-radius:calc(10px * var(--u));overflow:hidden;background:#fff}
+.fd-me .fd-subj{width:var(--bw,52%);aspect-ratio:300/430;box-shadow:0 calc(8px * var(--u)) calc(18px * var(--u)) rgba(0,0,0,.3);border-radius:calc(10px * var(--u));overflow:hidden;background:#fff}
 .fd-badge{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .fd-bin{position:absolute;left:0;top:0;width:300px;height:430px;transform-origin:0 0;pointer-events:none}
 .fd-bin>.face,.bdfly>.face{position:absolute;inset:0;transform:none!important;backface-visibility:visible!important;opacity:1!important}
@@ -488,7 +489,39 @@ html.badge-in .carry,html.badge-in .carry *{visibility:hidden!important}
 .fd-obj.icon img{aspect-ratio:1;width:auto;border-radius:22%!important;object-fit:cover;margin-top:-6%}
 
 /* 12-02: 불이 꺼질 때 폴더는 투명해지지 않고 어두워진다(회색 안개 위에 유령처럼 떴다). --sink는 world.js가 불빛만큼 1 → 0 */
-html.stage-on [data-scene="table"] .fd{opacity:1;filter:brightness(calc(0.12 + 0.88 * var(--sink,1)))}
+html.stage-on [data-scene="table"] .fd{opacity:1;filter:brightness(calc((0.12 + 0.88 * var(--sink,1)) * var(--dim,1)))}
+/* 12-03 대표님 「선택된 것과 아닌 것이 구분되는 레이어」: 고른 폴더(맥북에서 열릴 것)는 그림자가 깊어지며 들리고(folder-index.js가 들어 올림), 나머지는 --dim만큼 물러난다 */
+.fd.fd-sel{box-shadow:0 calc(34px * var(--u)) calc(58px * var(--u)) calc(-18px * var(--u)) rgba(20,18,50,.5),0 4px 10px rgba(20,18,50,.12)}
+.fd-light.fd-sel{box-shadow:0 calc(34px * var(--u)) calc(58px * var(--u)) calc(-18px * var(--u)) rgba(20,18,50,.4)}
+/* 큰 폴더 줄은 책상 판(.table) 밖까지 이어진다: 카메라가 맥북 쪽으로 미끄러질 때 판 경계에서 폴더가 잘려 보였다(12-03) */
+.table.arc.big{overflow:visible}
+/* 12-03 사원증 폴더: 사원증이 진짜 서류철처럼 폴더 위로 삐져나온다. 옆·아래만 폴더 모양으로 자르고 위는 열어 둔다(덮개는 여전히 사원증 위에 그려진다) */
+.table.big .fd-me{overflow:visible;clip-path:inset(-80% 0 0 0 round 0 0 var(--r) var(--r))}
+.table.big .fd-me .fd-pocket{overflow:visible}
+
+/* 12-03 목차 방(folder-index.js .fdroom): 「배경이 허전」 → 어둑한 방 + 폴더 줄에 떨어지는 빛 + 바닥에 새긴 고른 프로젝트 이름 + 고른 폴더 색 번짐.
+   모두 책상 판 안의 층(z 2, 폴더 줄 .fdw z 3 아래)이라 카메라와 함께 움직인다 */
+@property --g1{syntax:'<color>';inherits:true;initial-value:#8b8ade}
+@property --g2{syntax:'<color>';inherits:true;initial-value:#3a2f8f}
+.fdroom{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:--g1 .7s ease,--g2 .7s ease}
+/* 빛: 위에서 떨어진 타원 웅덩이. 가운데는 밝은 라벤더 회색, 가장자리는 방의 어둠으로 */
+.fdpool{position:absolute;left:-15%;right:-15%;top:calc(var(--rowY) - var(--fh) * .9);height:calc(var(--fh) * 1.8);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(232,233,244,.95) 0%,rgba(212,214,234,.72) 38%,rgba(120,120,168,.22) 66%,rgba(60,58,96,0) 88%)}
+/* 색 번짐: 고른 폴더 아래, 그 프로젝트 두 색 */
+.fdglow{position:absolute;left:0;top:0;width:calc(var(--fw2) * 1.8);height:calc(var(--fh) * 1.5);border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in oklab,var(--g1) 70%,transparent) 0%,color-mix(in oklab,var(--g2) 40%,transparent) 48%,transparent 100%);
+  filter:blur(calc(var(--fw2) * .08));opacity:.95;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* 바닥 큰 글자: 히어로 이름과 같은 서체. 화면보다 커서 오른쪽이 잘리고, 폴더 줄 뒤에 깔린다 */
+.fdbig{position:absolute;left:-1.5vw;top:calc(var(--rowY) - var(--fh) * .78);margin:0;height:calc(var(--fh) * .62);width:200vw;overflow:visible}
+.fdbig span{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:.12em;white-space:nowrap;font:500 calc(var(--fh) * .62)/.8 var(--f-disp);letter-spacing:-.055em;
+  color:rgb(58,56,96);opacity:0;transform:translateY(18%);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.fdbig span b{font-weight:500;color:color-mix(in oklab,var(--g1) 38%,rgb(58,56,96))}
+.fdbig span.on{opacity:1;transform:none}
+.fdbig span:not(.on){transform:translateY(-14%)}
+/* 어두운 방이 된 가장자리 위의 작은 글은 밝게 */
+.table.big .ixhead,.table.big ~ * .tmeta,.table.big .tmeta,html.stage-on .table.big .tmeta a{color:rgba(238,240,250,.78)}
+.table.big .ixhead .n,.table.big .ixhead span:last-child{color:rgba(238,240,250,.5)}
+html.fd-big .desk .lamp{display:none}
 /* ── B안 구도: 명함이 화면 가운데에서 내려오고, 아래에 이름을 화면 폭 가득 깐다. 글은 네 구석으로 ── */
 .page{display:block;position:relative;max-width:none;min-height:0;padding:0}
 .stage{min-height:max(700px,100vh)}
@@ -1477,9 +1510,12 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
   // 쓸기 단위 멈춤(10-30 대표님: 트랙패드가 의도와 달리 자꾸 넘어가고 안 멈춘다): 쓸기 하나(관성 포함)가 정거장을 지나치면 거기서 멈추고,
   // 같은 쓸기의 남은 델타는 버린다. 새 쓸기 = 휠이 swipeGapMs 넘게 끊김 · 방향이 바뀜 · 잦아들던 델타가 다시 커짐(관성 위에 새로 쓸기)
   // 「다시 커짐」은 멈춘 뒤 델타가 한 번이라도 줄어든 다음(관성 구간)부터 센다: 손가락이 아직 가속 중일 때 멈추면 그 가속을 새 쓸기로 읽지 않게
-  let lastWheelT = 0, wheelDir = 0, parked = false, prevA = 0, floor = Infinity;
-  const swipeGapMs = 180;
-  const newSwipe = (d, gap) => gap > swipeGapMs || Math.sign(d) !== wheelDir || (Math.abs(d) > 10 && Math.abs(d) >= floor * 1.5);
+  // 12-03 대표님 「트랙패드로 길게 쓸면 장면마다 멈추지 않고 그냥 가버린다. 브레이크가 반드시 필요」: 실측 손가락을 길게 끌면 맥북 정거장을 지나쳤다(2.22까지).
+  //  멈춘 뒤 델타가 줄었다 다시 커지는 흔들림(10 → 26, 맥 관성 꼬리도 8 → 12처럼 흔들린다)을 새 쓸기로 읽어 바로 풀었다.
+  //  이제 정거장에 걸리면 brakeMs(0.7초)는 반드시 서 있고, 그 뒤에도 손을 떼거나(swipeGapMs 끊김) 방향을 바꾸거나 확실히 새로 세게 쓸어야(델타 30 넘게, 가장 약했던 값의 2.5배) 다시 간다
+  let lastWheelT = 0, wheelDir = 0, parked = false, prevA = 0, floor = Infinity, parkT = 0;
+  const swipeGapMs = 220, brakeMs = 700;
+  const newSwipe = (d, gap, now) => Math.sign(d) !== wheelDir || (now - parkT > brakeMs && (gap > swipeGapMs || (Math.abs(d) > 30 && Math.abs(d) >= floor * 2.5)));
   const ownWheel = e => !holds.size && !e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX);
   function onWheel(e){
     if (holds.size && !e.buttons) dropGrips();   // 아무것도 누르지 않은 휠인데 잡기 잠금이 남아 있으면 남은 것이다
@@ -1489,11 +1525,11 @@ html.stage-on .mb .hv-play b{font:600 calc(28 * var(--u))/1.1 var(--f-disp);lett
     const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
     const notch = e.deltaMode === 1 || (gap > 60 && Math.abs(d) >= 50 && Number.isInteger(e.deltaY) && e.deltaY % 25 === 0);
     const a = Math.abs(d);
-    if (parked && newSwipe(d, gap)) parked = false;
+    if (parked && newSwipe(d, gap, now)) parked = false;
     if (parked && a < prevA) floor = Math.min(floor, a);
     wheelDir = Math.sign(d); prevA = a;
     if (parked) return;
-    if (input(notch ? d * config.notchGain : d, true)) { parked = true; floor = Infinity; }
+    if (input(notch ? d * config.notchGain : d, true)) { parked = true; floor = Infinity; parkT = now; }
   }
 
   // 터치(아이폰): 끌 수 있는 요소([data-stage-ignore]) 위에서 시작한 손가락은 무대 입력이 아니다.
@@ -2612,7 +2648,7 @@ window.ticker = (() => {
   // 값은 배치(창 크기·책상 깊이)에만 달려 있으므로 창 크기·책상 깊이가 바뀌거나 load·글꼴 준비 때만 다시 잰다
   let geoC = null, geoK = '';
   const geo = () => {
-    const Wd = Stage.world && Stage.world.dims, k = innerWidth + 'x' + innerHeight + ':' + (Wd && Wd.Dt);
+    const Wd = Stage.world && Stage.world.dims, k = innerWidth + 'x' + innerHeight + ':' + (Wd && Wd.Dt) + ':' + (window.Index && Index.badgeW ? Math.round(Index.badgeW) : 0);
     if (!geoC || geoK !== k) { geoC = geoRaw(); geoK = k; }
     return geoC;
   };
@@ -2625,7 +2661,8 @@ window.ticker = (() => {
     const pa = window.Table ? Table.pileAt : { x: TW / 2, y: Dt * 0.62 };
     // 책상에 닿은 명함은 카드와 같은 크기 계열(폭 = 카드 폭의 1.04배)로 보인다(01 A안: 덱 맨 위의 한 장).
     // 숙이는 동안(0.24~0.72) 서서히 줄어 원근으로 읽힌다
-    const pc = document.querySelector('#work .pc'), cw = pc ? pc.offsetWidth : 200, sd = Math.min(1, cw * 1.04 / (300 * KS));
+    // 12-03 목차 큰 폴더: 사원증은 00 주머니 속 크기(Index.badgeW)로 내려앉는다(작은 카드 크기로 내려앉아 폴더 옆에서 작아 보였다)
+    const pc = document.querySelector('#work .pc'), cw = pc ? pc.offsetWidth : 200, bw = window.Index && Index.badgeW, sd = Math.min(1, bw ? bw / (300 * KS) : cw * 1.04 / (300 * KS));
     const mk = tb && tb.querySelector('.tmark'), mTop = mk ? offs(mk, tb).y : Dt - 0.2 * innerHeight;
     // 「Selected Work」 인쇄에 걸리지 않는 끝(기울기 여유 12%). 인쇄가 책상 위쪽에 있으면(세로 화면: 맨 위 가로 인쇄) 아래 끝은 책상 끝이다
     const hw = 150 * KS * sd, hh = 215 * KS * sd, zMax = (mTop > Dt * 0.5 ? mTop : Dt) - hh * 1.12 - 10;
@@ -4580,10 +4617,22 @@ window.ticker = (() => {
   const BODY = ['indigo', 'light', 'dark'];                  // One of each
   const PEEK = /peek/.test(location.search);   // 확인용: 모든 폴더를 연 채로
   const V = ((location.search.match(/[?&]v=([abc])(?:&|$)/) || [])[1] || 'a');   // 정거장 구성 시안: a 레퍼런스 무대 · b 책상 위 · c 큰 가로 제목
+  // 12-03 대표님 「카드가 작아 미감이 없다. 감각적이려면 잘려 있거나, 모션이 기대되거나, 건들고 싶어야 하는데 너무 정갈하다」:
+  //  폴더를 화면 높이의 56%로 키워 한 줄로 잇는다(한 화면에 3장 반, 오른쪽은 화면 밖으로 잘린다). 크기는 모두 같고 기울기·높이만 조금씩 흩뜨린다.
+  //  가만히 있어도 덮개가 차례로 들썩이고(기척), 커서가 다가가면 몸을 기울이며 들리고, 끌거나 트랙패드 가로 쓸기로 줄이 관성 있게 미끄러진다.
+  //  옛 한 줄 일곱 장 배치는 ?row=1
+  const ROW = /[?&]row=1/.test(location.search);
   const AP = { aspect: .72, tab: .62, notch: 30, radius: 28, frame: 7, subTop: .04, subH: .5, drop: .46, scale: .69, closed: .20, open: .53, ref: 240 };
   const WEB = Stage.config.stations.findIndex(s => s.name === 'web');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
+  // 12-03 대표님 「카드 화면 배경이 너무 허전」 → 1+2+3안: ① 방은 히어로처럼 어둑하고 위에서 떨어지는 빛 한 줄기가 폴더 줄에만 닿는다
+  //  ② 폴더 뒤 바닥에 지금 고른 프로젝트 번호·이름을 화면보다 크게 새긴다(히어로 바닥 이름과 같은 서체·남보라) ③ 고른 폴더 아래로 그 프로젝트 색이 번진다.
+  //  셋 다 책상 판(.table) 안의 층이라 카메라와 함께 움직인다(화면 위 판이 아니다). 큰 폴더 줄일 때만(?row=1이면 없음)
+  const room = document.createElement('div'); room.className = 'fdroom'; room.setAttribute('aria-hidden', 'true');
+  room.innerHTML = '<i class="fdpool"></i><i class="fdglow"></i><p class="fdbig"><span></span><span></span></p>';
+  table.appendChild(room);
+  const pool = room.querySelector('.fdpool'), glow = room.querySelector('.fdglow'), bigEls = [...room.querySelectorAll('.fdbig span')];
   const wrap = document.createElement('div'); wrap.className = 'fdw'; table.appendChild(wrap);
   const corners = '<i class="q tl"></i><i class="q tr"></i><i class="q br"></i><i class="q bl"></i>';
   const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
@@ -4605,6 +4654,9 @@ window.ticker = (() => {
 
   // 치수: 일곱 개가 「Selected Work」 세운 글자 오른쪽부터 정거장 점 앞까지 한 줄로
   let TW = 0, TH = 0, W = 150, H = 208, X0 = 0, GAP = 16, Y = 0;
+  let track = 0, trackV = 0, trackMin = 0, trackGoal = null, dragging = false;   // 줄의 가로 밀림(px, 0 = 첫 폴더가 왼쪽 여백에)
+  // 흩뜨림(폴더마다 고정): 기울기 ±1.6°, 높이 ±2.2%. 크기는 그대로
+  const TILT = IX.map((_, k) => ((k * 37) % 7 - 3) / 3 * 1.6 * Math.PI / 180), JIT = IX.map((_, k) => ((k * 53) % 9 - 4) / 4 * 0.022);
   const flapPath = (w, h) => {
     const s = w / AP.ref, step = 18 * s, tw = w * AP.tab, n = AP.notch * s, r = 6 * s;
     return `path('M0 ${r} Q0 0 ${r} 0 L${tw - n / 2} 0 C${tw} 0 ${tw} ${step} ${tw + n / 2} ${step} L${w} ${step} L${w} ${h} L0 ${h} Z')`;
@@ -4612,9 +4664,17 @@ window.ticker = (() => {
   const measure = () => {
     TW = table.clientWidth; TH = table.clientHeight;
     const left = 72, right = TW - 72;
-    GAP = Math.round(clamp(TW * 0.011, 12, 22));
-    W = Math.floor(Math.min((right - left - GAP * (N - 1)) / N, 230)); H = Math.round(W / AP.aspect);
-    X0 = left + ((right - left) - (W * N + GAP * (N - 1))) / 2; Y = TH * ({ a: 0.53, b: 0.57, c: 0.63 }[V] || 0.55);
+    if (ROW) {
+      GAP = Math.round(clamp(TW * 0.011, 12, 22));
+      W = Math.floor(Math.min((right - left - GAP * (N - 1)) / N, 230)); H = Math.round(W / AP.aspect);
+      X0 = left + ((right - left) - (W * N + GAP * (N - 1))) / 2; Y = TH * ({ a: 0.53, b: 0.57, c: 0.63 }[V] || 0.55); trackMin = 0;
+    } else {
+      // 12-03 대표님 「너무 큰 것 같다, 살짝만 줄이자」: 화면 높이의 56% → 48%
+      H = Math.round(clamp(TH * 0.48, 320, 640)); W = Math.round(H * AP.aspect); GAP = Math.round(W * 0.085);
+      X0 = left; Y = TH * 0.56;
+      trackMin = Math.min(0, right - (X0 + N * W + (N - 1) * GAP));
+      track = clamp(track, trackMin, 0);
+    }
     const s = W / AP.ref;
     cards.forEach(c => {
       const st = c.el.style;
@@ -4622,6 +4682,11 @@ window.ticker = (() => {
       st.setProperty('--r', (AP.radius * s) + 'px'); st.setProperty('--fw', (AP.frame * s) + 'px'); st.setProperty('--u', s);
       c.flap.style.clipPath = flapPath(W, H);
     });
+    // 12-03 「사원증 카드가 작아서 이상」: 큰 폴더에서는 사원증이 주머니 폭의 64%(예전 52%). 책상에 내려앉는 크기도 이 폭이다(hero.js가 Index.badgeW를 읽는다)
+    room.style.setProperty('--rowY', Y + 'px'); room.style.setProperty('--fh', H + 'px'); room.style.setProperty('--fw2', W + 'px');
+    const meC = cards.find(c => !IX[c.k][4]); if (meC) meC.el.style.setProperty('--bw', ROW ? '52%' : '64%');
+    table.classList.toggle('big', !ROW);
+    document.documentElement.classList.toggle('fd-big', !ROW);   // 큰 폴더: 원래 카드 책상의 큰 조명(world.js .lamp)은 끄고 .fdpool만(방이 어둑해야 빛 한 줄기가 읽힌다)
   };
   measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
 
@@ -4631,7 +4696,12 @@ window.ticker = (() => {
   const applyOpen = (c, o) => {
     const fTop = (AP.closed + (AP.open - AP.closed) * o) * H;
     c.flap.style.transform = `translateY(${fTop.toFixed(1)}px)`;
-    if (!IX[c.k][4]) { c.subj.style.transform = `translate(-50%, ${((1 - o) * 0.09 * H).toFixed(1)}px)`; return; }   // 사원증: 주머니에 꽂혀 윗부분이 보이고, 열면 솟는다
+    if (!IX[c.k][4]) {   // 사원증: 주머니에 꽂혀 윗부분이 보이고, 열면 솟는다
+      if (ROW) { c.subj.style.transform = `translate(-50%, ${((1 - o) * 0.09 * H).toFixed(1)}px)`; return; }
+      // 큰 폴더(12-03): 열린 자세 = 아래 끝이 열린 덮개 끝(0.53H)에 닿게 폴더 위로 솟음, 꽂힌 자세 = 위 끝이 폴더 위로 4% 삐져나옴
+      const g = badgeGeo(), cssTop = 2 * (AP.frame * W / AP.ref) + 0.62 * H * 0.04, raised = AP.open * H - g.h, seated = -0.04 * H;
+      c.subj.style.transform = `translate(-50%, ${(seated + (raised - seated) * o - cssTop).toFixed(1)}px)`; return;
+    }
     c.subj.style.transform = `translate(-50%, ${((1 - o) * AP.drop * H).toFixed(1)}px) scale(${(AP.scale + (1 - AP.scale) * o).toFixed(4)})`;
   };
   const pick = k => { const w = Stage.web; if (w && w.select) w.select(IX[k][0], { instant: true, noHash: true }); };
@@ -4657,9 +4727,40 @@ window.ticker = (() => {
   // 카드 위에서 시작한 누르기는 무대 끌기가 아니다(클릭이 폴더로 가게)
   table.addEventListener('pointerdown', e => { if (atWork() && e.target.closest('.fd')) e.stopPropagation(); }, true);
 
+  // ── 줄 밀기(12-03): 끌기·트랙패드 가로 쓸기. 끝을 넘으면 고무줄처럼 버티다 돌아온다. 끈 뒤의 클릭은 폴더 열기가 아니다 ──
+  const rubber = t => t > 0 ? t * 0.35 : t < trackMin ? trackMin + (t - trackMin) * 0.35 : t;
+  let dragX = 0, dragT0 = 0, dragMoved = false, lastMX = 0, lastMT = 0;
+  if (!ROW) {
+    table.addEventListener('pointerdown', e => {
+      if (!atWork() || e.button !== 0 || e.pointerType === 'touch') return;
+      dragging = true; dragMoved = false; dragX = e.clientX; dragT0 = track; lastMX = e.clientX; lastMT = performance.now(); trackV = 0; trackGoal = null;
+    }, true);
+    addEventListener('pointermove', e => {
+      ptr = [e.clientX, e.clientY];
+      if (!dragging) return;
+      const dx = e.clientX - dragX; if (Math.abs(dx) > 6) dragMoved = true;
+      track = rubber(dragT0 + dx);
+      const now = performance.now(), dt = Math.max(1, now - lastMT); trackV = 0.7 * trackV + 0.3 * ((e.clientX - lastMX) / dt * 16.67); lastMX = e.clientX; lastMT = now;
+    });
+    addEventListener('pointerup', () => { if (dragging) { dragging = false; table.classList.remove('fd-drag'); } });
+    table.addEventListener('click', e => { if (dragMoved) { e.stopPropagation(); e.preventDefault(); dragMoved = false; } }, true);
+    // 트랙패드 가로 쓸기(무대는 가로 휠을 받지 않는다). 브라우저 뒤로 가기 몸짓이 되지 않게 여기서 막는다
+    addEventListener('wheel', e => {
+      if (!atWork() || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); trackGoal = null; track = rubber(track - e.deltaX); trackV = -e.deltaX * 0.6;
+    }, { passive: false });
+  }
+  let ptr = null;
+  // 키보드 초점이 화면 밖 폴더로 가면 그 폴더가 보이게 민다
+  const ensureVisible = k => {
+    if (ROW) return; const x0 = X0 + k * (W + GAP), lo = 72, hi = TW - 72;
+    if (x0 + track < lo) trackGoal = clamp(lo - x0, trackMin, 0); else if (x0 + W + track > hi) trackGoal = clamp(hi - x0 - W, trackMin, 0);
+  };
+  cards.forEach(c => c.el.addEventListener('focus', () => ensureVisible(c.k)));
+
   // 자리: 더미(명함이 치는 자리) → 줄
   const pileAt = k => ({ x: TW / 2 - k * 1.4, y: TH * 0.62 + k * 1.8, r: (k ? ((k * 37) % 11 - 5) / 5 * 4 : 0) * Math.PI / 180 });
-  const slotAt = k => ({ x: X0 + W / 2 + k * (W + GAP), y: Y, r: 0 });
+  const slotAt = k => ROW ? { x: X0 + W / 2 + k * (W + GAP), y: Y, r: 0 } : { x: X0 + W / 2 + k * (W + GAP) + track, y: Y + JIT[k] * H, r: TILT[k] };
   const spreadIn = p => p <= 1 ? sm((p - 0.5) / 0.36) : 1;
   const foldOut = p => p <= 1 ? 0 : sm((p - 1.0) / 0.12);
   // 맥북으로 들어가기(12-02 「어설프다」 → 측정: 맥북 카메라는 화면 유리에 붙어 있다가(1.5에서 유리 폭 1,617px) 뒤로 빠진다).
@@ -4696,16 +4797,20 @@ window.ticker = (() => {
   const fitBadge = () => { const b = me && me.el.querySelector('.fd-bin'); if (!b) return; b.style.transform = `scale(${(me.subj.offsetWidth / BW).toFixed(4)})`; };
   addEventListener('resize', () => requestAnimationFrame(fitBadge)); requestAnimationFrame(fitBadge);
   const IN = [0.84, 0.98];   // 폴더가 다 놓인 뒤(0.86), 미끄러져 멈춘 사원증이 마지막으로 꽂힌다
+  // 12-03 「폴더에 들어가는 모션이 이상」: 00 폴더는 덮개를 연 채 기다리고(0.55~), 사원증이 열린 주머니 위 자리(솟은 자세)로 날아와(0.84~0.93)
+  // 폴더 속 사원증으로 넘겨진 뒤, 주머니로 가라앉으며 덮개가 닫힌다(0.93~0.98). 날아오는 판만 화면 층이고, 꽂히는 동작은 폴더 안에서 덮개 밑으로 들어간다
+  const SEAT0 = ROW ? IN[1] : 0.93;
+  const meOpen = p => ROW || p < 0.55 || p >= IN[1] ? null : p < SEAT0 ? 1 : 1 - sm((p - SEAT0) / (IN[1] - SEAT0));
   // 12-02 스크롤 사용감: 모서리 읽기를 장면들이 transform을 쓴 뒤(이 tick)에 하면 매번 배치를 강제 계산해 한 프레임이 최대 20ms였다.
   // 날아가는 동안은 GSAP ticker 맨 앞(지난 프레임 배치)에서 미리 읽어 둔다. 한 프레임 늦지만 사원증은 0.86부터 멈춰 있어 보이지 않는다
   let bqPre = null;
   if (card && me && window.gsap) gsap.ticker.add(() => {
-    const p = Stage.state.p, t = (p - IN[0]) / (IN[1] - IN[0]);
+    const p = Stage.state.p, t = (p - IN[0]) / (SEAT0 - IN[0]);
     bqPre = t > -0.15 && t < 1.05 ? { a: bq.map(pt), b: me.q.map(pt) } : null;
   }, false, true);
   function badgeTick(p){
     if (!card || !me) return;
-    const t = (p - IN[0]) / (IN[1] - IN[0]), inFolder = p >= IN[1] && p < 1.35, moving = t > 0 && t < 1;
+    const t = (p - IN[0]) / (SEAT0 - IN[0]), inFolder = p >= SEAT0 && p < 1.35, moving = t > 0 && t < 1;
     document.documentElement.classList.toggle('badge-in', inFolder || moving);   // 사원증과 그 그림자(.carry 안 .dsh)를 함께 감춘다
     me.subj.style.visibility = inFolder ? '' : 'hidden';
     if (moving) {
@@ -4719,11 +4824,15 @@ window.ticker = (() => {
   head.innerHTML = V === 'c'
     ? `<h2>Selected work</h2><p><span>00 — 07</span>Hover a folder to peek. Click to open it on the MacBook.</p>`
     : V === 'b' ? `<p><b>Selected work</b><span>00 — 07 · Hover a folder, click to open</span></p>`
-    : `<p><span class="n">02</span><b>Selected work</b><span>Hover a folder · click to open</span></p>`;
+    : `<p><span class="n">02</span><b>Selected work</b><span>${ROW ? 'Hover a folder · click to open' : 'Drag · hover a folder · click to open'}</span></p>`;
   table.appendChild(head); table.classList.add('v-' + V);
   const placeHead = () => { head.style.setProperty('--x0', X0 + 'px'); head.style.setProperty('--y0', (Y - H / 2) + 'px'); };
 
   let picked = -1, last = performance.now(), bgNow = '', heroO = '';
+  let peekAt = 0, peekI = -1, peekT0 = -1e9;
+  let bigK = -1;
+  const lean = new Array(N).fill(0), lift = new Array(N).fill(0), sel = new Array(N).fill(0), dimK = new Array(N).fill(0);
+  const szK = new Array(N).fill(1), layX = new Array(N).fill(0), xU = new Array(N).fill(0); let mixW = 0;
   const heroTxt = [...document.querySelectorAll('.copy > :not(.mark)')];
   function tick(){
     if (innerWidth <= 820) return;
@@ -4732,26 +4841,89 @@ window.ticker = (() => {
     // 공간 바탕: 첫 화면 흰 벽(#fff)에서 카드 정거장의 레퍼런스 무대 회색(#eceef2)으로, 숙이는 동안(0.2~0.9) 공간 전체가 함께 물든다.
     // 벽·책상·허공이 모두 같은 바탕(body)을 쓰므로 경계가 생기지 않는다. 맥북 쪽 어둠은 Stage.tone이 이 색 위에 섞는다
     // 히어로 시안(?h=): a·b는 처음부터 무대 회색, c는 불 꺼진 남보라 벽에서 불이 켜지며 회색으로
-    if (V === 'a') { const hv = document.documentElement.dataset.hv, S0 = hv === 'c' ? [19, 18, 36] : hv === 'a' || hv === 'b' ? [240, 242, 245] : [255, 255, 255], k = sm((p - 0.2) / 0.7), c = [0, 1, 2].map(j => S0[j] + ([240, 242, 245][j] - S0[j]) * k).map(Math.round); const v = `rgb(${c})`; if (v !== bgNow) { bgNow = v; document.documentElement.style.setProperty('--bg', v); } }
+    // 12-03 큰 폴더: 방은 히어로보다 조금 밝은 어둑한 남보라(S1)에 머물고, 빛은 .fdpool이 폴더 줄에만 떨어진다
+    if (V === 'a') { const hv = document.documentElement.dataset.hv, S0 = hv === 'c' ? [19, 18, 36] : hv === 'a' || hv === 'b' ? [240, 242, 245] : [255, 255, 255], S1 = ROW ? [240, 242, 245] : [34, 33, 56], k = sm((p - 0.2) / 0.7), c = [0, 1, 2].map(j => S0[j] + (S1[j] - S0[j]) * k).map(Math.round); const v = `rgb(${c})`; if (v !== bgNow) { bgNow = v; document.documentElement.style.setProperty('--bg', v); } }
     // 히어로 C(?h=c): 벽이 밝아지기 전에(0.2~0.34) 글은 먼저 걷힌다. 바닥 이름은 남아 밝아지는 벽에 새긴 글자가 된다
     if (document.documentElement.dataset.hv === 'c') { const o = (1 - sm((p - 0.2) / 0.14)).toFixed(3); if (o !== heroO) { heroO = o; heroTxt.forEach(e => { e.style.opacity = o; }); } }
     placeHead(); badgeTick(p); head.style.opacity = (p <= 1 ? sm((p - 0.7) / 0.2) : 1 - sm((p - 1.02) / 0.06)).toFixed(3);
     if (p > 1.03 && picked !== idx) { picked = idx; pick(idx); }
     if (p < 1.0) picked = -1;
     const uIn = spreadIn(p), uOut = foldOut(p);
+    // 줄 관성: 놓으면 미끄러지다 멈추고, 끝을 넘었으면 돌아온다. 키보드 초점은 목표로 부드럽게
+    // 목차에서 위(히어로 쪽)로 벗어나면 줄은 제자리(00이 왼쪽)로 돌아간다: 내려올 때 사원증이 00 주머니에 꽂혀야 한다
+    if (!ROW && p < 0.97 && !dragging && track !== 0 && trackGoal === null) { trackGoal = 0; trackV = 0; }
+    if (!ROW && !dragging) {
+      if (trackGoal !== null) { track += (trackGoal - track) * Math.min(1, 0.14 * dt); if (Math.abs(trackGoal - track) < 0.5) { track = trackGoal; trackGoal = null; } }
+      else {
+        track += trackV * dt; trackV *= Math.pow(0.93, dt);
+        if (track > 0) { track += (0 - track) * Math.min(1, 0.18 * dt); trackV *= 0.5; }
+        else if (track < trackMin) { track += (trackMin - track) * Math.min(1, 0.18 * dt); trackV *= 0.5; }
+        if (Math.abs(trackV) < 0.05) trackV = 0;
+      }
+    }
+    // 기척: 손이 없을 때 화면 안의 폴더가 왼쪽부터 차례로 덮개를 살짝 들었다 놓는다(3.4초마다 한 장, 1.3초 동안)
+    if (!ROW) {
+      const here = atWork() && hov < 0 && !dragging;
+      if (!here) peekAt = now + 1200;
+      else if (now >= peekAt) {
+        const vis = cards.filter(c => { const x = X0 + c.k * (W + GAP) + track; return x > -W * 0.3 && x + W < TW + W * 0.3; }).map(c => c.k);
+        if (vis.length) { peekI = vis[(vis.indexOf(peekI) + 1) % vis.length] ?? vis[0]; peekT0 = now; }
+        peekAt = now + 3400;
+      }
+    }
+    // 크기(12-03 대표님 「선택된 것만 지금 크기, 비선택은 줄여야 인터랙션이 자연스럽다」. 10-21 「크기 균일」을 이번에 바꿨다):
+    //  목차에 머무는 동안 고른 폴더는 그대로, 나머지는 82%. 줄은 줄어든 폭만큼 좁혀 Dock처럼 밀리고, 고른 폴더(선택 가중 평균)는 제자리에 둔다(커서 밑에서 움직이지 않게)
+    if (!ROW) {
+      mixW += ((p > 0.97 && p < 1.04 ? 1 : 0) - mixW) * Math.min(1, 0.14 * dt);
+      let acc = X0, sw = 0, off = 0;
+      for (let i = 0; i < N; i++) {
+        szK[i] = 1 - 0.18 * mixW * (1 - sel[i]);
+        const w = W * szK[i], xu = X0 + W / 2 + i * (W + GAP), xc = acc + w / 2; acc += w + GAP;
+        layX[i] = xc; off += sel[i] * (xu - xc); sw += sel[i]; xU[i] = xu;
+      }
+      off = sw > 0.05 ? off / sw : 0;
+      for (let i = 0; i < N; i++) layX[i] = xU[i] + mixW * (layX[i] + off - xU[i]) + track;
+    }
+    // 방 층: 빛·큰 글자·색 번짐. 폴더가 놓이는 동안(0.6~0.9) 켜지고, 맥북으로 떠나며(1.0~1.2) 불과 함께 꺼진다
+    if (!ROW) {
+      const on = (p <= 1 ? sm((p - 0.6) / 0.3) : 1 - sm((p - 1.0) / 0.2)), onS = on.toFixed(3);
+      if (room._on !== onS) { room._on = onS; room.style.opacity = onS; room.style.visibility = on < 0.002 ? 'hidden' : ''; }
+      const gx = layX[idx], gs = `translate3d(${(gx - W * 0.9).toFixed(1)}px,${(Y - H * 0.75).toFixed(1)}px,0)`;
+      if (glow._t !== gs) { glow._t = gs; glow.style.transform = gs; }
+      if (bigK !== idx) {   // 큰 글자: 고른 것이 바뀌면 새 이름이 아래에서 떠오르고 옛 이름은 위로 빠진다
+        bigK = idx; const [a0, b0] = bigEls, cur = a0.classList.contains('on') ? a0 : b0.classList.contains('on') ? b0 : null, nxt = cur === a0 ? b0 : a0;
+        nxt.innerHTML = `<b>${String(idx).padStart(2, '0')}</b>${IX[idx][1]}`; nxt.classList.add('on'); if (cur) cur.classList.remove('on');
+        const [c1, c2] = IX[idx][5]; room.style.setProperty('--g1', c1); room.style.setProperty('--g2', c2);
+      }
+    }
+    const peekO = k => { if (ROW || k !== peekI) return 0; const u = (now - peekT0) / 1300; return u > 0 && u < 1 ? 0.42 * Math.sin(Math.PI * u) ** 2 : 0; };
     cards.forEach((c, i) => {
       // 열림: 손으로 올린 폴더는 레퍼런스 속도(스프링)로, 떠날 때 고른 폴더는 스크롤을 따라 열린다
       const leave = i === idx ? sm((p - 1.0) / 0.08) : 0;
-      openT[i] = Math.max(atWork() && (hov === i || PEEK) ? 1 : 0, leave);
+      // 커서 가까이: 폴더가 커서 쪽으로 몸을 기울이며 조금 들리고, 덮개도 살짝 들린다(거리에 따라 부드럽게)
+      let near = 0, leanT = 0;
+      if (!ROW && ptr && atWork() && !dragging) {
+        const sx = layX[i], dx = ptr[0] - sx, dy = ptr[1] - Y, d2 = (dx * dx) / (W * W) + (dy * dy) / (H * H * 0.6);
+        near = Math.exp(-d2 * 1.4); leanT = clamp(dx / W, -1, 1) * near;
+      }
+      lean[i] += (leanT - lean[i]) * Math.min(1, 0.12 * dt); lift[i] += (near - lift[i]) * Math.min(1, 0.12 * dt);
+      openT[i] = Math.max(atWork() && (hov === i || PEEK) ? 1 : 0, leave, peekO(i), 0.16 * lift[i]);
       openK[i] += (openT[i] - openK[i]) * (p > 1.0 ? 1 : Math.min(1, 0.16 * dt));
+      if (c === me) { const mo = meOpen(p); if (mo !== null) openK[i] = mo; }
       applyOpen(c, openK[i]);
+      // 고른 것과 아닌 것(12-03): 목차에 머무는 동안 고른 폴더(idx, 올린 폴더가 곧 고른 것)는 들리고 그림자가 깊어지며, 나머지는 어둡게 물러난다
+      const selT = !ROW && p > 0.97 && p < 1.04 ? (i === idx ? 1 : 0) : 0, dimT = !ROW && p > 0.97 && p < 1.04 && i !== idx ? 1 : 0;   // 사원증이 다 꽂힌 뒤(0.97)부터
+      sel[i] += (selT - sel[i]) * Math.min(1, 0.14 * dt); dimK[i] += (dimT - dimK[i]) * Math.min(1, 0.14 * dt);
+      const dv = (1 - 0.26 * dimK[i]).toFixed(3); if (c._dv !== dv) { c._dv = dv; c.el.style.setProperty('--dim', dv); }
+      c.el.classList.toggle('fd-sel', sel[i] > 0.5);
       // 자리: 들어올 때는 가운데에서 바깥으로 차례로 놓인다. 나갈 때 다른 폴더는 양옆으로 비켜나며 옅어진다(더미로 모으지 않는다)
       const mid = (N - 1) / 2, pa = pileAt(Math.round(Math.abs(i - mid))), sl = slotAt(i), order = Math.abs(i - mid) / mid;
+      if (!ROW) sl.x = layX[i];
       // 12-02 「전환 자체가 잘못됨」: 나갈 때 폴더는 책상 위 제자리에 남는다. 카메라가 오른쪽(맥북 쪽)으로 미끄러지며 고개를 들면 화면 왼쪽으로 흘러 나가고, 불이 낮아지며 어둠에 잠긴다(world.js)
       const e = sm(uIn * 1.35 - order * 0.35), away = 0;
-      const x = pa.x + (sl.x - pa.x) * e + Math.sign(i - idx) * away * (W * 0.6), y = pa.y + (sl.y - pa.y) * e + away * H * 0.06, r = pa.r * (1 - e), s = 0.8 + 0.2 * e - away * 0.04;
+      const x = pa.x + (sl.x - pa.x) * e + Math.sign(i - idx) * away * (W * 0.6), y = pa.y + (sl.y - pa.y) * e + away * H * 0.06, r = pa.r * (1 - e) + sl.r * e + lean[i] * 0.045 * e, s = (0.8 + 0.2 * e - away * 0.04) * (ROW ? 1 : szK[i]);
       c.el.style.opacity = '';
-      const hoverLift = 0;
+      const hoverLift = (lift[i] * 0.018 + sel[i] * 0.03) * H * e;
       c.el.style.transform = `translate3d(${(x - W / 2).toFixed(1)}px,${(y - H / 2 - hoverLift).toFixed(1)}px,0) rotate(${r.toFixed(4)}rad) scale(${s.toFixed(4)})`;
       c.el.style.zIndex = i === idx ? 20 : 10 - Math.round(Math.abs(i - mid));
       const gone = (p < 0.5 && Math.abs(i - mid) > 0.6) || (i !== idx && away >= 0.999);
@@ -4785,7 +4957,12 @@ window.ticker = (() => {
     if (mbEl) mbEl.style.setProperty('--ixh', hold.toFixed(3));
   }
   Stage.ticker.add(tick);
-  window.Index = { get badgeSpot(){ return me ? { x: X0 + W / 2, y: Y - H * 0.12 } : null; }, open, get idx(){ return idx; }, set idx(k){ idx = clamp(k, 0, N - 1); } };
+  // 사원증이 책상에 내려앉는 자리·크기: 큰 폴더에서는 00 주머니 위 솟은 자세의 가운데와 폭(날아오는 거리가 짧고 크기가 같다)
+  // 날아오는 끝 = 열린 자세(아래 끝이 열린 덮개 끝에 닿음): 넘겨받은 뒤 덮개에 가려지는 부분이 없어 끊기지 않는다
+  function badgeGeo(){ const fw = AP.frame * W / AP.ref, bw = (W - 2 * fw) * 0.64, bh = bw * BH / BW, top = Y + JIT[me.k] * H - H / 2 + AP.open * H - bh;
+    return { x: X0 + W / 2 + me.k * (W + GAP), y: top + bh / 2, w: bw, h: bh }; }
+  window.Index = { get badgeSpot(){ if (!me) return null; if (!ROW) { const g = badgeGeo(); return { x: g.x, y: g.y }; } return { x: slotAt(me.k).x, y: Y - H * 0.12 }; },
+    get badgeW(){ return me && !ROW ? badgeGeo().w : 0; }, open, get idx(){ return idx; }, set idx(k){ idx = clamp(k, 0, N - 1); } };
 })();
 </script>
 <script type="module">
