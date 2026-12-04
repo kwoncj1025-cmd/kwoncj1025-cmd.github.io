@@ -1243,6 +1243,7 @@ html.stage-on body .web-info .wi-meta>[data-k="outcome"] dd{color:rgba(244,245,2
     <div class="gate-note"><p class="gn-ko">채용 제안과 프로젝트 문의를 모두 받습니다.</p><div class="gn-act"><a class="gn-btn gn-pri" href="https://www.linkedin.com/in/chanjun-kwon-miyajuni/" target="_blank" rel="noopener">LinkedIn</a><button class="gn-btn" id="mOpen" type="button" aria-controls="mSheet" aria-expanded="false">작업 보기<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
     <p class="eyebrow-r" aria-hidden="true">Seoul · 2026</p>
     <dl class="hmeta">
+      <div><dt>Role</dt><dd>Product Designer · Design Engineer</dd></div>
       <div><dt>Now</dt><dd>카나 — 유료 맥 앱 출시</dd></div>
       <div><dt>Work</dt><dd>브랜드 · 웹사이트 · 제품</dd></div>
       <div><dt>Based</dt><dd>서울</dd></div>
@@ -3918,7 +3919,9 @@ window.ticker = (() => {
   // 고른 칸 표시: 지금 화면 칸 하나
   const markDock = sid => {
     cols.forEach(c => { const own = c.dataset.id === sid, k = c.querySelector('.wd-k'); c.classList.toggle('on', own); k.setAttribute('aria-selected', own); k.tabIndex = own ? 0 : -1; });
-    const i = cols.findIndex(c => c.dataset.id === sid); info.style.setProperty('--n', i + 1); info.style.setProperty('--t', cols.length);   // 11-30 시안: 작업 번호(02 / 10)
+    // 12-04: 번호는 화면 칸(10)이 아니라 작업(7) 기준. 폴더 목차 「7 projects」와 맞춘다(카나·척모드·Monthlens는 화면 두 칸이 한 작업)
+    const WORKNO = { kana: 1, 'kana-store': 1, ourz: 2, bewhysee: 3, picketing: 4, bible: 5, chuck: 6, 'chuck-case': 6, monthlens: 7, 'monthlens-dark': 7 };
+    info.style.setProperty('--n', WORKNO[sid] || 1); info.style.setProperty('--t', 7);
   };
   addEventListener('web:select', e => markDock(e.detail ? e.detail.id : Stage.web.hash));
 
