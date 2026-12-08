@@ -420,7 +420,8 @@ html.stage-on [data-scene="table"] .table.arc .pc .f{opacity:calc(var(--sink,1) 
 .ixinfo .ai-open{all:unset;position:absolute;left:50%;top:76%;transform:translateX(-50%);pointer-events:auto;cursor:pointer;height:30px;padding:0 15px;border-radius:99px;background:#16161a;color:#fff;font:500 12px/30px var(--f-en)}
 .ixinfo .ai-open svg{width:10px;height:10px;margin-left:4px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* 목차 카드가 맥북 화면으로 오는 동안 화면 내용을 비운다(arc-index.js --ixh 1 → 0) */
-html.stage-on .mb .mb-screen > :not(.q){opacity:calc(1 - var(--ixh,0))}
+/* 12-08 대표님 「Click to try it이 화면을 보는 상태에서 안 없어진다」: 이 규칙이 우선순위가 더 높아 써 보기 덮개(.hv-play)의 opacity 0을 늘 1로 덮었다(마우스를 올린 순간만 걷힘). 덮개는 뺀다 */
+html.stage-on .mb .mb-screen > :not(.q):not(.hv-play){opacity:calc(1 - var(--ixh,0))}
 /* 목차 폴더(12-02, folder-index.js): 레퍼런스 Card — Folder 그대로. 몸통 한 색 + 테(--fw) · 위 주머니(그라데이션과 빛줄기) · 왼쪽 62%가 높은 탭 덮개 */
 .fdw{position:absolute;inset:0;z-index:3;pointer-events:none}
 .fd{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;outline:none;border-radius:var(--r);background:var(--body);overflow:hidden;
@@ -4940,7 +4941,9 @@ window.ticker = (() => {
   table.appendChild(head); table.classList.add('v-' + V);
   const placeHead = () => { head.style.setProperty('--x0', X0 + 'px'); head.style.setProperty('--y0', (Y - H / 2) + 'px'); };
 
-  let picked = -1, last = performance.now(), bgNow = '', heroO = '';
+  // 12-08: 서비스 주소(#chuck-case 등)로 바로 들어오면 그 서비스가 이미 골라져 있다. 손으로 다른 폴더를 고르기 전에는 덮어쓰지 않는다(예전: 늘 Kana로 바뀜)
+  const startSvc = Stage.config.startHash && !['work', 'contact', 'web'].includes(Stage.config.startHash);
+  let picked = startSvc ? idx : -1, last = performance.now(), bgNow = '', heroO = '';
   let peekAt = 0, peekI = -1, peekT0 = -1e9;
   let bigK = -1;
   const lean = new Array(N).fill(0), lift = new Array(N).fill(0), sel = new Array(N).fill(0), dimK = new Array(N).fill(0);
