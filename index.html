@@ -4161,10 +4161,10 @@ window.ticker = (() => {
       line: 'A concept rebrand for BYC, a Korean innerwear label since 1946.', role: 'Naming · Identity · Packaging', year: '2026' },
     { id: 'picketing', name: 'Picketing', ko: '픽켓팅', url: 'web/picketing/v2/', site: 'https://picketing-brand.pages.dev/v2/',
       line: 'The brand system shared by Picketing and its AI agent, Picket.', role: 'Brand system · Logo · Guidelines', year: '2026' },
-    { id: 'bible', name: 'Bible Typing', ko: '바이블타이핑', url: 'https://kingjesus.kr/', external: true,
+    { id: 'bible', name: 'Bible Typing', ko: '바이블타이핑', url: 'https://kingjesus.kr/', external: true, escMsg: true,
       line: 'A quiet place to type the King James Bible, one verse a day.', role: 'Product · Design · Build', year: '2026' },
     // 12-08 대표님 「척모드 사이트 완전 개편, 앱 말고 척모드닷컴으로」: 화면은 개편된 chuckmode.com(에이전트 운영 대시보드), 소개 줄도 새 컨셉으로
-    { id: 'chuck', name: 'CHUCK MODE', ko: '척모드', url: 'https://chuckmode.com/?theme=light', external: true, bg: '#ECEAE5',   // 12-08 대표님 「라이트 모드가 기본으로」: 척모드가 첫 방문을 라이트로 바꿨다(척모드 세션). ?theme=light는 지금 무시되지만 나중을 위해 둔다. 불러오는 동안 바탕도 라이트 --bg
+    { id: 'chuck', name: 'CHUCK MODE', ko: '척모드', url: 'https://chuckmode.com/?theme=light', external: true, escMsg: true, bg: '#ECEAE5',   // 12-08 대표님 「라이트 모드가 기본으로」: 척모드가 첫 방문을 라이트로 바꿨다(척모드 세션). ?theme=light는 지금 무시되지만 나중을 위해 둔다. 불러오는 동안 바탕도 라이트 --bg
       line: 'An AI agent operations dashboard: agents do the work, people decide.', role: 'Product · Design · Build', year: '2026' },
     // 척모드 케이스 스터디(10-31): 제출 PDF를 그림으로 이은 문서. 척모드의 하위 화면이라 같은 작업 글을 보인다
     { id: 'chuck-case', name: 'Case study', ko: '척모드 케이스 스터디', url: 'web/chuck-case/', site: 'https://chuckmode.com/',
@@ -4331,7 +4331,7 @@ window.ticker = (() => {
   // 정착(settle)과 같은 조건을 매 프레임 본다: 해시로 맥북 정거장에 바로 들어오면 settle 이벤트가 오지 않는다
   let atStr = '';
   Stage.ticker.add(() => { const at = !pillDone && !using && Stage.state.settled && Stage.state.station === 'web' && Math.abs(Stage.state.p - WEB) < 0.02; if (String(at) !== atStr) { atStr = String(at); mb.classList.toggle('hv-at', at); } });
-  const noteText = () => { note.textContent = using ? (!HOVER.matches ? '화면 밖을 탭하면 나가기' : using.sv.external ? '화면 밖을 클릭하면 나가기' : 'Esc 또는 화면 밖을 클릭하면 나가기') : '탭해서 직접 사용해 보기'; note.classList.toggle('is-using', !!using); };
+  const noteText = () => { note.textContent = using ? (!HOVER.matches ? '화면 밖을 탭하면 나가기' : (using.sv.external && !using.sv.escMsg) ? '화면 밖을 클릭하면 나가기' : 'Esc 또는 화면 밖을 클릭하면 나가기') : '탭해서 직접 사용해 보기'; note.classList.toggle('is-using', !!using); };
   note.addEventListener('animationend', () => note.classList.remove('is-cue'));
   let dimKey = '';
   function placeDim(){
@@ -4391,7 +4391,9 @@ window.ticker = (() => {
     if (narrow()) { if (!fs) fsBegin(x); else fs.x = x; }
     noteText(); note.classList.remove('is-cue'); void note.offsetWidth; note.classList.add('is-cue');
     animUse(1, narrow() ? 560 : 600);
-    setTimeout(() => { if (using === x && x.frame) x.frame.focus(); }, 60);
+    // 12-08 대표님 「확대 상태에서 Esc로 안 나가짐(바이블타이핑·척모드)」: 바깥 사이트 iframe에 초점을 넘기면 Esc가 부모에 오지 않는다.
+    // 그래서 바깥 사이트는 확대만 하고 초점은 포폴에 둔다(Esc 바로 됨). 방문자가 화면 안을 눌러 쓰기 시작한 뒤의 Esc는 두 사이트가 postMessage로 알려 준다(아래 message)
+    if (!x.sv.external) setTimeout(() => { if (using === x && x.frame) x.frame.focus(); }, 60);
   }
   function exitUse(){
     const x = using; if (!x) return; using = null;
@@ -4410,6 +4412,9 @@ window.ticker = (() => {
   // 화면 밖 아무 곳: iframe 안 클릭은 부모에 오지 않으므로, 부모가 받는 클릭은 모두 「밖」이다
   addEventListener('pointerdown', e => { if (using && !e.target.closest('.mb-screen')) exitUse(); }, true);
   addEventListener('keydown', e => { if (using && e.key === 'Escape') { e.preventDefault(); exitUse(); } });
+  // 12-08 대표님 「바이블타이핑·척모드만 Esc로 안 나가짐」: 바깥 사이트 iframe은 다른 출처라 초점이 그 안에 있으면 Esc가 부모에 오지 않는다.
+  // 두 사이트가 ?from=portfolio로 열렸을 때 Esc를 {type:'portfolio:escape'}로 부모에 알린다(각 사이트 쪽 처리). 지금 쓰는 화면의 iframe에서 온 것만 받는다
+  addEventListener('message', e => { if (using && using.frame && e.source === using.frame.contentWindow && e.data && e.data.type === 'portfolio:escape') exitUse(); });
 
   Stage.web = { services, panes, update, select, enterUse, exitUse, get using(){ return !!using; }, get useK(){ return useK.v; }, get index(){ return sel; }, get hash(){ return services[sel].id; } };
   // 처음 고른 서비스(해시 또는 첫 서비스)를 목록에 알린다. 목록(macbook.js)이 이 파일보다 먼저 읽히므로 바로 보낸다
