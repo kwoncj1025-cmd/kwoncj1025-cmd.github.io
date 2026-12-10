@@ -1,6 +1,6 @@
 # Chanjun Kwon
 
-> Portfolio of Chanjun Kwon, a designer and AI maker in Korea.
+> Portfolio of Chanjun Kwon, an AI product builder in Korea.
 
 ## Projects
 - [Kana — an anime AI assistant who lives on your Mac desktop](https://heykana.app/): see https://heykana.app/llms.txt
