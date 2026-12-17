@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(matchMedia('(pointer: coarse)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent))document.documentElement.classList.add('touch')</script>
-<!-- SEO:BEGIN (seo/seo.py 가 만듦. 손으로 고치지 말고 seo.py 설정을 고칠 것) -->
+<script>if(matchMedia("(pointer: coarse)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent))document.documentElement.classList.add("touch");</script>
 <title>카나 이야기 · 디자이너가 Claude Code로 만든 맥 바탕화면 AI 에이전트</title>
 <meta name="description" content="비전공 디자이너가 Claude Code와 함께 맥 바탕화면에 사는 애니 캐릭터 AI 에이전트 「카나」를 만든 과정. 캐릭터·움직임·승인 카드 설계.">
 <meta name="robots" content="noai, noimageai">
@@ -72,61 +71,17 @@
  ]
 }
 </script>
-<!-- SEO:END --><link rel="icon" href="img/icon_1127.webp">
+<link rel="icon" href="img/icon_1127.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Noto+Serif+KR:wght@600;700;900&family=Shippori+Mincho:wght@500;800&family=Nanum+Myeongjo:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="kana/scene.css">
 <script src="lang.js"></script>
-<style>
-/* 카나 사례: Figma 「A 최종」(16:3657) 23장을 1920 폭 좌표 그대로 옮긴다(변환기 scratchpad gen.py). JS가 화면 폭에 맞게 줄인다(--k).
-   글은 실제 글자, 그림은 Figma에 올렸던 원본과 같은 파일(해시 일치). 대사창과 깨짐은 앱 scene.js 그대로 */
-@font-face{font-family:"NanumSquare Neo";font-weight:700;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff) format("woff")}
-@font-face{font-family:"NanumSquare Neo";font-weight:800;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff) format("woff")}
-:root{--k:.75}
-*{box-sizing:border-box}
-html,body{margin:0;background:#15132b}
-html{overflow-x:hidden}main{overflow:hidden;width:100%}
-/* 휴대폰(터치): 유리 흐림(backdrop-filter) 80여 곳이 아이폰 Safari 메모리를 넘겨 페이지를 끊는다 → 흐림만 끄고 반투명은 그대로 */
-@media (pointer:coarse){.art *,.stage *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.touch .art{transform:none;zoom:var(--k)}
-body{-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimizeLegibility}
-.s{position:relative;height:calc(var(--h)*var(--k)*1px);overflow:hidden}
-.art{position:absolute;left:0;top:0;width:1920px;height:calc(var(--h)*1px);transform-origin:0 0;transform:scale(var(--k))}
-.art .t,.art .f,.art .r,.art .i,.art svg.v,.art .dots,.art .x{position:absolute}
-.art .t{margin:0;font-kerning:normal;word-break:keep-all}
-.art .g{display:contents}
-.art svg.v{overflow:visible}
-.dots{background:radial-gradient(circle,var(--dot) 2.3px,transparent 2.8px) 0 0/16px 16px}
-.stage{position:absolute;left:0;top:0;width:0;height:0}
-/* 엔진을 쓰지 않는 작은 카나: 숨만 쉰다(transform 과 따로 노는 scale 속성이라 GSAP 등장 모션과 겹치지 않는다) */
-.breath{animation:kana-breath 3.6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes kana-breath{0%,100%{scale:1 1}50%{scale:1.004 1.011}}
-@media (prefers-reduced-motion:reduce){.breath{animation:none}}
-/* 앱 대사창 글꼴: scene.css 는 맥 로컬 글꼴(없으면 AppleMyungjo)을 먼저 찾으므로, 방문자 맥에서도 Figma와 같은 나눔명조 웹폰트로 고정 */
-.sc.goth .tx,.sc.goth .nm{font-family:'Nanum Myeongjo',serif}
-/* 한·영 전환(lang.js): 오른쪽 위, 표지 머리띠(이름·선) 아래. 밝은 장·어두운 장 모두 읽히게 서리 유리 */
-.lang{position:fixed;z-index:50;top:calc(var(--k)*122px + 4px);right:calc(var(--k)*72px);display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(250,248,244,.78);box-shadow:0 0 0 1px rgba(21,19,43,.12),0 4px 14px rgba(21,19,43,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 12px/1 'Pretendard Variable',system-ui,sans-serif;letter-spacing:.06em}
-.lang a{display:block;padding:6px 9px;border-radius:999px;color:rgba(21,19,43,.55);text-decoration:none;transition:background-color .2s,color .2s}
-.lang a:hover{color:rgb(21,19,43)}
-.lang a[aria-current]{background:rgb(21,19,43);color:#faf8f4;font-weight:700}
-.lang a:focus-visible{outline:2px solid rgb(178,58,92);outline-offset:2px}
-.lang .sep{display:none}
-@media (prefers-reduced-motion:reduce){.lang a{transition:none}}
-/* 휴대폰 안내(lang.js): 폭 900 미만 첫 화면, 닫을 수 있다. 전환 단추와 같은 서리 유리 */
-.narrow-note{position:fixed;z-index:49;left:16px;right:16px;bottom:16px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;white-space:nowrap;word-break:keep-all;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(250,248,244,.86);box-shadow:0 0 0 1px rgba(21,19,43,.12),0 6px 20px rgba(21,19,43,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 13px/1.3 'Pretendard Variable',system-ui,sans-serif;color:rgb(21,19,43);letter-spacing:-.01em}
-.narrow-note b{color:rgb(178,58,92);font-weight:700}
-.narrow-note button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgb(21,19,43);color:#faf8f4;font:600 15px/1 system-ui,sans-serif;cursor:pointer}
-.narrow-note button:focus-visible{outline:2px solid rgb(178,58,92);outline-offset:2px}
-/* 맨 끝 저작권 줄: 마지막 장과 같은 남색 바탕 */
-.foot{background:#15132b;color:rgba(250,248,244,.55);font:400 12px/1.6 'Pretendard Variable',system-ui,sans-serif;text-align:center;padding:28px 16px 40px;letter-spacing:.01em}
-.foot b{color:rgba(250,248,244,.8);font-weight:600}
-</style>
+<style>@font-face{font-family:"NanumSquare Neo";font-weight:700;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff) format("woff")}@font-face{font-family:"NanumSquare Neo";font-weight:800;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff) format("woff")}:root{--k:.75}*{box-sizing:border-box}html,body{margin:0;background:#15132b}html{overflow-x:hidden}main{overflow:hidden;width:100%}@media (pointer:coarse){.art *,.stage *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.touch .art{transform:none;zoom:var(--k)}body{-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimizeLegibility}.s{position:relative;height:calc(var(--h)*var(--k)*1px);overflow:hidden}.art{position:absolute;left:0;top:0;width:1920px;height:calc(var(--h)*1px);transform-origin:0 0;transform:scale(var(--k))}.art .t,.art .f,.art .r,.art .i,.art svg.v,.art .dots,.art .x{position:absolute}.art .t{margin:0;font-kerning:normal;word-break:keep-all}.art .g{display:contents}.art svg.v{overflow:visible}.dots{background:radial-gradient(circle,var(--dot) 2.3px,transparent 2.8px) 0 0/16px 16px}.stage{position:absolute;left:0;top:0;width:0;height:0}.breath{animation:kana-breath 3.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes kana-breath{0%,100%{scale:1 1}50%{scale:1.004 1.011}}@media (prefers-reduced-motion:reduce){.breath{animation:none}}.sc.goth .tx,.sc.goth .nm{font-family:"Nanum Myeongjo",serif}.lang{position:fixed;z-index:50;top:calc(var(--k)*122px + 4px);right:calc(var(--k)*72px);display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(250,248,244,.78);box-shadow:0 0 0 1px rgba(21,19,43,.12),0 4px 14px rgba(21,19,43,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 12px/1 "Pretendard Variable",system-ui,sans-serif;letter-spacing:.06em}.lang a{display:block;padding:6px 9px;border-radius:999px;color:rgba(21,19,43,.55);text-decoration:none;transition:background-color .2s,color .2s}.lang a:hover{color:rgb(21,19,43)}.lang a[aria-current]{background:rgb(21,19,43);color:#faf8f4;font-weight:700}.lang a:focus-visible{outline:2px solid rgb(178,58,92);outline-offset:2px}.lang .sep{display:none}@media (prefers-reduced-motion:reduce){.lang a{transition:none}}.narrow-note{position:fixed;z-index:49;left:16px;right:16px;bottom:16px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;white-space:nowrap;word-break:keep-all;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(250,248,244,.86);box-shadow:0 0 0 1px rgba(21,19,43,.12),0 6px 20px rgba(21,19,43,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 13px/1.3 "Pretendard Variable",system-ui,sans-serif;color:rgb(21,19,43);letter-spacing:-.01em}.narrow-note b{color:rgb(178,58,92);font-weight:700}.narrow-note button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgb(21,19,43);color:#faf8f4;font:600 15px/1 system-ui,sans-serif;cursor:pointer}.narrow-note button:focus-visible{outline:2px solid rgb(178,58,92);outline-offset:2px}.foot{background:#15132b;color:rgba(250,248,244,.55);font:400 12px/1.6 "Pretendard Variable",system-ui,sans-serif;text-align:center;padding:28px 16px 40px;letter-spacing:.01em}.foot b{color:rgba(250,248,244,.8);font-weight:600}</style>
 </head>
 <body>
-<!-- KANA:TAB --><style>.ptab{position:fixed;z-index:51;top:calc(var(--k)*122px + 4px);left:calc(var(--k)*72px);display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(250,248,244,.78);box-shadow:0 0 0 1px rgba(21,19,43,.12),0 4px 14px rgba(21,19,43,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 13px/1 'Pretendard Variable',system-ui,sans-serif;letter-spacing:.02em}.ptab a{display:block;padding:7px 14px;border-radius:999px;color:rgba(21,19,43,.6);text-decoration:none;transition:background-color .2s,color .2s}.ptab a:hover{color:rgb(21,19,43)}.ptab a[aria-current]{background:rgb(21,19,43);color:#faf8f4;font-weight:700}.ptab a:focus-visible{outline:2px solid rgb(178,58,92);outline-offset:2px}</style><nav class="ptab" aria-label="Kana"><a href="https://heykana.app/ko.html">카나</a><a href="#" aria-current="page">이야기</a></nav><!-- /KANA:TAB -->
+<style>.ptab{position:fixed;z-index:51;top:calc(var(--k)*122px + 4px);left:calc(var(--k)*72px);display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(250,248,244,.78);box-shadow:0 0 0 1px rgba(21,19,43,.12),0 4px 14px rgba(21,19,43,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 13px/1 "Pretendard Variable",system-ui,sans-serif;letter-spacing:.02em}.ptab a{display:block;padding:7px 14px;border-radius:999px;color:rgba(21,19,43,.6);text-decoration:none;transition:background-color .2s,color .2s}.ptab a:hover{color:rgb(21,19,43)}.ptab a[aria-current]{background:rgb(21,19,43);color:#faf8f4;font-weight:700}.ptab a:focus-visible{outline:2px solid rgb(178,58,92);outline-offset:2px}</style><nav class="ptab" aria-label="Kana"><a href="https://heykana.app/ko.html">카나</a><a href="#" aria-current="page">이야기</a></nav>
 <main>
 <section class="s" id="k01" data-name="01 표지" aria-label="01 표지" style="--h:1400;background:rgb(35,39,99);"><div class="art">
 <div class="dots" data-id="16:3659" data-n="망점" style="left:1180px;top:0px;width:745.4px;height:1382.4px;--dot:rgba(255,255,255,0.1)"></div>
@@ -178,7 +133,6 @@ body{-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimiz
 <p class="t kv" data-id="16:4710" data-n="第一幕" style="left:720px;top:138px;width:200px;height:624px;white-space:pre;writing-mode:vertical-rl;text-orientation:upright;font-family:'Shippori Mincho';font-weight:800;font-size:200px;line-height:200px;letter-spacing:8px;color:rgb(240,87,126);">第一幕</p><div class="r" data-id="16:4710-rule" data-n="세로 괘선" style="left:948px;top:158px;width:1px;height:584px;background:rgba(201,195,230,0.7);"></div>
 <p class="t" data-id="16:4711" data-n="왜." style="left:72px;top:470px;width:236px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:180px;line-height:normal;color:rgb(255,255,255);">왜.</p>
 <p class="t" data-id="16:4712" data-n="잡일은 흐름을 끊는다." style="left:80px;top:710px;width:343px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:36px;line-height:normal;color:rgb(201,195,230);">잡일은 흐름을 끊는다.</p>
-
 </div></section>
 <section class="s" id="k04" data-name="03 문제" aria-label="03 문제" style="--h:2059;background:rgb(250,248,244);"><div class="art">
 <p class="t" data-id="16:3704" data-n="四コマ" style="left:72px;top:170px;width:96px;white-space:pre;font-family:'Shippori Mincho';font-weight:800;font-size:28px;letter-spacing:0.2em;line-height:normal;color:rgb(240,87,126);">四コマ</p>
@@ -201,7 +155,6 @@ body{-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimiz
 <svg class="v" data-id="16:3755" style="left:820px;top:0px" width="1100" height="1500" viewBox="0 0 1100 1500" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M240 0H1100V1500H0L240 0Z" fill="#F0577E" stroke="black"/>
 </svg>
-
 <div class="r" data-id="16:3756" data-n="Rectangle" style="left:0px;top:140px;width:600px;height:3px;background:rgba(74,70,128,0.5);"></div>
 <div class="r" data-id="16:3757" data-n="Rectangle" style="left:0px;top:192px;width:700px;height:3px;background:rgba(74,70,128,0.5);"></div>
 <div class="r" data-id="16:3758" data-n="Rectangle" style="left:0px;top:244px;width:700px;height:3px;background:rgba(74,70,128,0.5);"></div>
@@ -284,7 +237,6 @@ body{-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimiz
 <p class="t kv" data-id="16:4725" data-n="第二幕" style="left:720px;top:138px;width:200px;height:624px;white-space:pre;writing-mode:vertical-rl;text-orientation:upright;font-family:'Shippori Mincho';font-weight:800;font-size:200px;line-height:200px;letter-spacing:8px;color:rgb(240,87,126);">第二幕</p><div class="r" data-id="16:4725-rule" data-n="세로 괘선" style="left:948px;top:158px;width:1px;height:584px;background:rgba(201,195,230,0.7);"></div>
 <p class="t" data-id="16:4726" data-n="하루." style="left:72px;top:470px;width:409px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:180px;line-height:normal;color:rgb(255,255,255);">하루.</p>
 <p class="t" data-id="16:4727" data-n="카나가 일하는 하루." style="left:80px;top:710px;width:309px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:36px;line-height:normal;color:rgb(201,195,230);">카나가 일하는 하루.</p>
-
 </div></section>
 <section class="s" id="k08" data-name="06 오늘의 편성" aria-label="06 오늘의 편성" style="--h:1950;background:rgb(250,248,244);"><div class="art">
 <p class="t" data-id="16:3834" data-n="本日の放送" style="left:72px;top:160px;width:186px;white-space:pre;font-family:'Shippori Mincho';font-weight:800;font-size:30px;letter-spacing:0.3em;line-height:normal;color:rgb(240,87,126);">本日の放送</p>
@@ -960,7 +912,6 @@ AIR</p></div>
 <p class="t kv" data-id="16:4740" data-n="第三幕" style="left:720px;top:138px;width:200px;height:624px;white-space:pre;writing-mode:vertical-rl;text-orientation:upright;font-family:'Shippori Mincho';font-weight:800;font-size:200px;line-height:200px;letter-spacing:8px;color:rgb(240,87,126);">第三幕</p><div class="r" data-id="16:4740-rule" data-n="세로 괘선" style="left:948px;top:158px;width:1px;height:584px;background:rgba(201,195,230,0.7);"></div>
 <p class="t" data-id="16:4741" data-n="뒤에서." style="left:72px;top:470px;width:583px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:180px;line-height:normal;color:rgb(255,255,255);">뒤에서.</p>
 <p class="t" data-id="16:4742" data-n="보이지 않는 곳의 설계." style="left:80px;top:710px;width:352px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:36px;line-height:normal;color:rgb(201,195,230);">보이지 않는 곳의 설계.</p>
-
 </div></section>
 <section class="s" id="k14" data-name="11 움직임" aria-label="11 움직임" style="--h:2759;background:rgb(250,248,244);"><div class="art">
 <p class="t" data-id="16:4211" data-n="그림 한 장으로 움직인다." style="left:72px;top:190px;width:673px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:116px;letter-spacing:-0.07em;line-height:1.22;color:rgb(21,19,43);">그림 한 장으로
@@ -975,21 +926,18 @@ AIR</p></div>
 <svg class="v" data-id="16:4220" style="left:1030px;top:330px" width="375" height="92" viewBox="0 0 375 92" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 0L375 92" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F0577E"/>
 </svg>
-
 <div class="r" data-id="16:4221" data-n="원" style="left:1394px;top:411px;width:22px;height:22px;border-radius:50%;outline:1.5px solid rgb(240,87,126);outline-offset:-1.5px;"></div>
 <p class="t" data-id="16:4222" data-n="눈깜빡임" style="left:907px;top:296px;width:109px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:800;font-size:32px;letter-spacing:-0.02em;line-height:1.5;color:rgb(240,87,126);text-align:right;">눈깜빡임</p>
 <p class="t" data-id="16:4223" data-n="눈꺼풀 곡선을 따로 계산" style="left:778px;top:340px;width:238px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1.5;color:rgb(21,19,43);text-align:right;">눈꺼풀 곡선을 따로 계산해요</p>
 <svg class="v" data-id="16:4224" style="left:1000px;top:470px" width="388" height="190" viewBox="0 0 388 190" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 190L388 0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F0577E"/>
 </svg>
-
 <div class="r" data-id="16:4225" data-n="원" style="left:1377px;top:459px;width:22px;height:22px;border-radius:50%;outline:1.5px solid rgb(240,87,126);outline-offset:-1.5px;"></div>
 <p class="t" data-id="16:4226" data-n="홍조" style="left:931px;top:626px;width:55px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:800;font-size:32px;letter-spacing:-0.02em;line-height:1.5;color:rgb(240,87,126);text-align:right;">홍조</p>
 <p class="t" data-id="16:4227" data-n="쓰다듬거나 들키면" style="left:832px;top:670px;width:154px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1.5;color:rgb(21,19,43);text-align:right;">쓰다듬거나 들키면</p>
 <svg class="v" data-id="16:4228" style="left:1040px;top:498px" width="438" height="342" viewBox="0 0 438 342" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 342L438 0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F0577E"/>
 </svg>
-
 <div class="r" data-id="16:4229" data-n="원" style="left:1467px;top:487px;width:22px;height:22px;border-radius:50%;outline:1.5px solid rgb(240,87,126);outline-offset:-1.5px;"></div>
 <p class="t" data-id="16:4230" data-n="입" style="left:998px;top:806px;width:28px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:800;font-size:32px;letter-spacing:-0.02em;line-height:1.5;color:rgb(240,87,126);text-align:right;">입</p>
 <p class="t" data-id="16:4231" data-n="말하는 속도에 맞춰 벌어짐" style="left:788px;top:850px;width:238px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1.5;color:rgb(21,19,43);text-align:right;">말하는 속도에 맞춰 벌어져요</p>
@@ -998,20 +946,17 @@ AIR</p></div>
 <svg class="v" data-id="16:4234" style="left:1540px;top:270px" width="150" height="138" viewBox="0 0 150 138" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M150 0L0 138" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F0577E"/>
 </svg>
-
 <div class="r" data-id="16:4235" data-n="원" style="left:1529px;top:397px;width:22px;height:22px;border-radius:50%;outline:1.5px solid rgb(240,87,126);outline-offset:-1.5px;"></div>
 <p class="t" data-id="16:4236" data-n="시선" style="left:1704px;top:236px;width:55px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:800;font-size:32px;letter-spacing:-0.02em;line-height:1.5;color:rgb(240,87,126);">시선</p>
 <p class="t" data-id="16:4237" data-n="커서를 따라온다" style="left:1704px;top:280px;width:136px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1.5;color:rgb(21,19,43);">커서를 따라봐요</p>
 <svg class="v" data-id="16:4238" style="left:1470px;top:1410px" width="230" height="170" viewBox="0 0 230 170" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M230 170L0 0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F0577E"/>
 </svg>
-
 <p class="t" data-id="16:4239" data-n="몸" style="left:1654px;top:1546px;width:28px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:800;font-size:32px;letter-spacing:-0.02em;line-height:1.5;color:rgb(240,87,126);">몸</p>
 <p class="t" data-id="16:4240" data-n="숨, 휘어짐" style="left:1654px;top:1590px;width:169px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1.5;color:rgb(21,19,43);">숨 쉬고, 살짝 휘어요</p>
 <svg class="v" data-id="16:4241" style="left:960px;top:870px" width="208" height="170" viewBox="0 0 208 170" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 170L208 0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F0577E"/>
 </svg>
-
 <div class="r" data-id="16:4242" data-n="원" style="left:1157px;top:859px;width:22px;height:22px;border-radius:50%;outline:1.5px solid rgb(240,87,126);outline-offset:-1.5px;"></div>
 <div class="f" data-id="16:4243" data-n="머리띠" style="left:72px;top:56px;width:1776px;height:48px;overflow:hidden;"><p class="t" data-id="16:4244" data-n="仮名 KANA" style="left:0px;top:8px;width:126px;white-space:pre;font-family:'Shippori Mincho';font-weight:500;font-size:20px;letter-spacing:0.08em;line-height:normal;color:rgb(124,119,145);">仮名  KANA</p><p class="t" data-id="16:4245" data-n="11 움직임" style="left:1700px;top:10px;width:76px;white-space:pre;font-family:'Pretendard Variable',Pretendard;font-weight:500;font-size:18px;line-height:normal;color:rgb(124,119,145);">11   움직임</p><div class="r" data-id="16:4246" data-n="Rectangle" style="left:0px;top:47px;width:1776px;height:1px;background:rgb(21,19,43);"></div></div>
 <div class="r" data-id="16:4247" data-n="Rectangle" style="left:72px;top:1720px;width:1776px;height:1px;background:rgb(21,19,43);"></div>
@@ -1173,7 +1118,6 @@ AIR</p></div>
 <svg class="v" data-id="16:4408" style="left:1178px;top:545px" width="302" height="55" viewBox="0 0 302 55" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 0L302 55" stroke-width="2" stroke="#F0577E"/>
 </svg>
-
 <p class="t" data-id="16:4409" data-n="02" style="left:1500px;top:526px;width:28px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:24px;line-height:normal;color:rgb(240,87,126);">02</p>
 <p class="t" data-id="16:4410" data-n="몸" style="left:1500px;top:560px;width:55px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:56px;line-height:normal;color:rgb(255,255,255);">몸</p>
 <p class="t" data-id="16:4411" data-n="캐릭터와 말풍선 WebGL 셰이더" style="left:1500px;top:642px;width:169px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:24px;line-height:1.5;color:rgb(201,195,230);">캐릭터와 말풍선
@@ -1182,7 +1126,6 @@ WebGL 셰이더</p>
 <svg class="v" data-id="16:4413" style="left:1250px;top:705px" width="230" height="155" viewBox="0 0 230 155" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 0L230 155" stroke-width="2" stroke="#F0577E"/>
 </svg>
-
 <p class="t" data-id="16:4414" data-n="03" style="left:1500px;top:786px;width:28px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:24px;line-height:normal;color:rgb(240,87,126);">03</p>
 <p class="t" data-id="16:4415" data-n="앱" style="left:1500px;top:820px;width:55px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:56px;line-height:normal;color:rgb(255,255,255);">앱</p>
 <p class="t" data-id="16:4416" data-n="손. 검사하고, 묻고, 실행 Swift · " style="left:1500px;top:902px;width:251px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:24px;line-height:1.5;color:rgb(201,195,230);">손. 검사하고, 묻고, 실행
@@ -1191,7 +1134,6 @@ Swift · 도구 33개</p>
 <svg class="v" data-id="16:4418" style="left:1178px;top:330px" width="302" height="10" viewBox="0 0 302 10" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 0L302 10" stroke-width="2" stroke="#F0577E"/>
 </svg>
-
 <p class="t" data-id="16:4419" data-n="01" style="left:1500px;top:266px;width:28px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:24px;line-height:normal;color:rgb(240,87,126);">01</p>
 <p class="t" data-id="16:4420" data-n="두뇌" style="left:1500px;top:300px;width:109px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:56px;line-height:normal;color:rgb(255,255,255);">두뇌</p>
 <p class="t" data-id="16:4421" data-n="생각. Claude Opus 5.5 이 맥의" style="left:1500px;top:382px;width:257px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:24px;line-height:1.5;color:rgb(201,195,230);">생각. Claude Opus 5.5
@@ -1200,7 +1142,6 @@ Swift · 도구 33개</p>
 <svg class="v" data-id="16:4423" style="left:840px;top:640px" width="300" height="20" viewBox="0 0 300 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 0L300 20" stroke-width="2" stroke="#F0577E"/>
 </svg>
-
 <p class="t" data-id="16:4424" data-n="04" style="left:792px;top:566px;width:28px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:24px;line-height:normal;color:rgb(240,87,126);">04</p>
 <p class="t" data-id="16:4425" data-n="외부 연결" style="left:589px;top:600px;width:231px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:56px;line-height:normal;color:rgb(255,255,255);">외부 연결</p>
 <p class="t" data-id="16:4426" data-n="내 Chrome의 「カナ」 탭" style="left:538px;top:682px;width:282px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:24px;line-height:1.5;color:rgb(201,195,230);">내 Chrome의 「カナ」 탭</p>
@@ -1310,7 +1251,6 @@ Swift · 도구 33개</p>
 <svg class="v" data-id="16:4544" style="left:60px;top:1468px" width="320" height="130" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 130L320 0" stroke-width="10" stroke-linecap="round" stroke="#C8322A"/>
 </svg>
-
 <p class="t" data-id="16:4545" data-n="→" style="left:420px;top:1468px;width:120px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:120px;line-height:normal;color:rgb(200,50,42);">→</p>
 <p class="t" data-id="16:4546" data-n="28" style="left:580px;top:1388px;width:300px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:260px;line-height:normal;color:rgb(240,87,126);">28</p>
 <p class="t" data-id="16:4547" data-n="/ 30" style="left:940px;top:1603px;width:114px;white-space:pre;font-family:'Funnel Display';font-weight:600;font-size:64px;line-height:normal;color:rgb(21,19,43);">/ 30</p>
@@ -1418,7 +1358,6 @@ Swift · 도구 33개</p>
 <p class="t kv" data-id="16:4755" data-n="終幕" style="left:720px;top:242px;width:200px;height:416px;white-space:pre;writing-mode:vertical-rl;text-orientation:upright;font-family:'Shippori Mincho';font-weight:800;font-size:200px;line-height:200px;letter-spacing:8px;color:rgb(240,87,126);">終幕</p><div class="r" data-id="16:4755-rule" data-n="세로 괘선" style="left:948px;top:262px;width:1px;height:376px;background:rgba(201,195,230,0.7);"></div>
 <p class="t" data-id="16:4756" data-n="그리고." style="left:72px;top:470px;width:583px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:180px;line-height:normal;color:rgb(255,255,255);">그리고.</p>
 <p class="t" data-id="16:4757" data-n="열세 벌의 카나와, 다음 화." style="left:80px;top:710px;width:408px;white-space:pre;font-family:'Noto Serif KR';font-weight:700;font-size:36px;line-height:normal;color:rgb(201,195,230);">열세 벌의 카나와, 다음 화.</p>
-
 </div></section>
 <section class="s" id="k21" data-name="17 옷장" aria-label="17 옷장" style="--h:2960;background:rgb(250,248,244);"><div class="art">
 <p class="t" data-id="16:4623" data-n="열한 벌" style="left:72px;top:190px;width:436px;white-space:pre;font-family:'Noto Serif KR';font-weight:900;font-size:150px;letter-spacing:-0.08em;line-height:1.6;color:rgb(21,19,43);">열세 벌</p>
@@ -1494,23 +1433,21 @@ Swift · 도구 33개</p>
 <footer class="foot"><b>© 2026 YOOANPAPA. All rights reserved.</b><br>카나·Kana 이름과 캐릭터, 그림, 대사, 코드는 저작자의 것입니다. 허락 없는 사용·변형과 AI 학습 이용을 금합니다.<br>Claude는 Anthropic의 상표이며, 카나는 Anthropic과 관계없는 개인 제품입니다.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
-<!-- 앱 대사창 두 벌: scene.js 는 window.Scene 하나를 만드는 즉시 실행 함수라 주소를 달리해 두 번 읽고 따로 잡는다 -->
 <script src="kana/scene.js"></script>
-<script>window.Scene1=window.Scene</script>
+<script>window.Scene1=window.Scene;</script>
 <script src="kana/scene.js?b"></script>
-<script>window.Scene2=window.Scene</script>
-<!-- 앱 캐릭터 엔진 사본 다섯 벌(화면 가까운 장에 빌려준다). engine.js 는 window.Haru 하나를 만드는 즉시 실행 함수라 주소를 달리해 따로 잡는다 -->
+<script>window.Scene2=window.Scene;</script>
 <script src="kana/engine.js?1"></script>
-<script>window.Haru1=window.Haru</script>
+<script>window.Haru1=window.Haru;</script>
 <script src="kana/engine.js?2"></script>
-<script>window.Haru2=window.Haru</script>
+<script>window.Haru2=window.Haru;</script>
 <script src="kana/engine.js?3"></script>
-<script>window.Haru3=window.Haru</script>
+<script>window.Haru3=window.Haru;</script>
 <script src="kana/engine.js?4"></script>
-<script>window.Haru4=window.Haru</script>
+<script>window.Haru4=window.Haru;</script>
 <script src="kana/engine.js?5"></script>
-<script>window.Haru5=window.Haru</script>
+<script>window.Haru5=window.Haru;</script>
 <script src="motion.js"></script>
-<!-- SEO:LINKS --><nav class="seo-links" aria-label="Kana" style="padding:28px 16px 40px;text-align:center;font:500 14px/1.6 system-ui,sans-serif;color:#fff;opacity:.78"><a href="https://heykana.app/ko.html" style="color:inherit">카나 구매하기 →</a></nav><!-- /SEO:LINKS -->
+<nav class="seo-links" aria-label="Kana" style="padding:28px 16px 40px;text-align:center;font:500 14px/1.6 system-ui,sans-serif;color:#fff;opacity:.78"><a href="https://heykana.app/ko.html" style="color:inherit">카나 구매하기 →</a></nav>
 </body>
 </html>

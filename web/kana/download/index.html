@@ -39,15 +39,6 @@
 </div>
 </main>
 <script src="../site.js"></script>
-<script>
-(function () {
-  var a = document.getElementById('dmg');
-  function go(u) { a.href = u; setTimeout(function () { location.href = u; }, 700); }
-  fetch('/appcast.xml', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
-    var x = new DOMParser().parseFromString(t, 'application/xml'), e = x.getElementsByTagName('enclosure')[0], u = e && e.getAttribute('url');
-    go(u && /^https:\/\/github\.com\/.+\.dmg$/.test(u) ? u : a.href);
-  }).catch(function () { go(a.href); });
-})();
-</script>
+<script>(function(){var a=document.getElementById("dmg");function go(u){a.href=u;setTimeout(function(){location.href=u},700)}fetch("/appcast.xml",{cache:"no-store"}).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){var x=new DOMParser().parseFromString(t,"application/xml"),e=x.getElementsByTagName("enclosure")[0],u=e&&e.getAttribute("url");go(u&&/^https:\/\/github\.com\/.+\.dmg$/.test(u)?u:a.href)}).catch(function(){go(a.href)})})();</script>
 </body>
 </html>
